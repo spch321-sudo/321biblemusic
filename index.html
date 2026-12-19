@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2a3a"><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon192.png"><title>摩西五經讀經音樂</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#101b28;color:#f2ead6;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.6}
+#app{max-width:640px;margin:0 auto;padding:0 0 90px}
+.top{position:sticky;top:0;z-index:10;background:#1b2a3a;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #2c4057}
+.top h1{margin:0;font-size:20px;color:#f3d98b;flex:1}
+.top a{color:#f3d98b;text-decoration:none;font-size:18px;padding:6px 10px}
+.hero{padding:16px 14px 6px;text-align:center}
+.hero img{width:62%;max-width:300px;border-radius:14px;box-shadow:0 6px 20px #0008}
+.hero p{margin:10px 0 0;color:#cfc6ad;font-size:16px}
+.btnrow{display:flex;gap:10px;padding:10px 14px}
+.btn{flex:1;border:0;border-radius:14px;padding:14px 8px;font-size:19px;background:#b8902f;color:#fff;font-weight:600}
+.btn.alt{background:#2c4057;color:#f2ead6}
+.book{margin:18px 14px 6px;color:#f3d98b;font-size:21px;border-bottom:1px solid #2c4057;padding-bottom:4px}
+.row{display:flex;align-items:center;gap:12px;margin:0 10px;padding:14px 10px;border-radius:12px;color:inherit;text-decoration:none}
+.row:active{background:#1b2a3a}
+.no{width:34px;height:34px;border-radius:50%;background:#2c4057;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;color:#f3d98b}
+.row.on .no{background:#b8902f;color:#fff}
+.tt{flex:1;min-width:0}.tt b{display:block;font-size:20px}.tt span{font-size:15px;color:#a9a18b}
+.st{font-size:14px;color:#8d8670;flex:none}.st.ok{color:#8fd1a1}
+.card{background:#1b2a3a;border-radius:16px;margin:12px 14px;padding:16px}
+.card h3{margin:0 0 6px;color:#f3d98b;font-size:18px}
+.verse{font-size:22px;color:#fff3cf;margin:8px 0 2px;line-height:1.7}
+.vref{color:#a9a18b;font-size:16px}
+.big{font-size:26px;margin:0;color:#f3d98b}
+.meta{color:#a9a18b;font-size:15px;margin:2px 0}
+.player{padding:6px 0}
+.ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
+.ctl button{border:0;color:#fff;background:#2c4057;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.ctl button.play{width:84px;height:84px;background:#b8902f}
+.ctl svg{width:28px;height:28px;fill:#fff}.ctl .play svg{width:38px;height:38px}
+input[type=range]{width:100%;accent-color:#f3d98b;height:34px}
+.time{display:flex;justify-content:space-between;color:#a9a18b;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:0;border-radius:20px;padding:9px 14px;font-size:16px;background:#2c4057;color:#f2ead6}
+.chip.on{background:#b8902f;color:#fff}
+.read{font-size:var(--fs,22px);line-height:1.95;color:#f6efdc}
+.read p{margin:0 0 .4em}.read sup{font-size:.55em;color:#d2a84a;margin-right:3px}
+.sm{font-size:15px;color:#a9a18b}
+.nav{display:flex;gap:10px;margin-top:12px}
+.note{font-size:16px;color:#cfc6ad}
+.mini{position:fixed;bottom:0;left:0;right:0;background:#1b2a3a;border-top:1px solid #2c4057;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;z-index:20}
+.mini.show{display:flex}.mini a{flex:1;color:#f2ead6;text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
+.mini button{border:0;background:#b8902f;color:#fff;border-radius:50%;width:48px;height:48px;font-size:20px}
+</style></head><body><div id="app"></div>
+<div class="mini" id="mini"><a id="mt" href="#/"></a><button id="mb">▶</button></div>
+<script src="data/songs.js"></script>
+<script>
+var VER="2026.12.19.0958";
+var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
+var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
+var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function fmt(t){if(!isFinite(t))t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s}
+var au=new Audio();au.preload="metadata";
+var cur=0,mode=ls("mode")||"one",timerEnd=0,timerId=null,fs=parseInt(ls("fs")||"22",10);
+function song(n){return SONGS[n-1]}
+function avail(){var a=[],i;for(i=0;i<SONGS.length;i++)if(SONGS[i].a)a.push(SONGS[i].n);return a}
+var MODES={one:"單曲循環",seq:"順序連播",shuf:"隨機連播"};
+function loadSong(n,play){var s=song(n);if(!s||!s.a)return;if(cur!==n){cur=n;au.src=s.f;}
+ if(play){var p=au.play();if(p&&p.catch)p.catch(function(){})}
+ ms();ui()}
+function toggle(){if(!cur)return;if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()}
+function step(d){var a=avail();if(!a.length)return;var i=a.indexOf(cur);if(mode==="shuf"&&a.length>1){var j;do{j=Math.floor(Math.random()*a.length)}while(a[j]===cur);loadSong(a[j],true);return}
+ i=(i+d+a.length)%a.length;loadSong(a[i],true)}
+au.addEventListener("ended",function(){if(mode==="one"){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}else step(1)});
+au.addEventListener("play",ui);au.addEventListener("pause",ui);
+au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
+ if(timerEnd){var left=timerEnd-Date.now();var tl=$("tl");if(tl)tl.textContent=left>0?"還有 "+Math.ceil(left/60000)+" 分鐘停止":"";if(left<=0){au.pause();setTimer(0)}else if(left<8000)au.volume=Math.max(0,left/8000)}});
+function setTimer(m){timerEnd=m?Date.now()+m*60000:0;au.volume=1;var tl=$("tl");if(tl)tl.textContent=m?"還有 "+m+" 分鐘停止":"";ls("timer",m);ui()}
+function ms(){if(!("mediaSession" in navigator)||!cur)return;var s=song(cur);try{navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:"摩西五經讀經音樂・"+s.book+" "+s.ch+" 章",album:"摩西五經讀經音樂",artwork:[{src:"img/icon512.png",sizes:"512x512",type:"image/png"}]});
+ navigator.mediaSession.setActionHandler("play",function(){toggle()});navigator.mediaSession.setActionHandler("pause",function(){toggle()});
+ navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)});navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});
+ navigator.mediaSession.setActionHandler("seekbackward",function(){au.currentTime=Math.max(0,au.currentTime-15)});navigator.mediaSession.setActionHandler("seekforward",function(){au.currentTime=Math.min(au.duration||1e9,au.currentTime+15)})}catch(e){}}
+var IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',prev:'<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg>'};
+function ui(){var mb=$("mb"),mi=$("mini");if(cur){mi.className="mini show";$("mt").textContent=(au.paused?"":"♪ ")+song(cur).title;$("mt").href="#/t/"+cur;mb.textContent=au.paused?"▶":"❚❚"}
+ var pb=$("pb");if(pb)pb.innerHTML=(cur===curView&&!au.paused)?IC.pause:IC.play;
+ var r=document.querySelectorAll(".row");for(var i=0;i<r.length;i++){r[i].className="row"+(parseInt(r[i].getAttribute("data-n"),10)===cur&&!au.paused?" on":"")}}
+$("mb").onclick=toggle;
+var curView=0,rdCh=0;
+function home(){curView=0;var h='<div class="top"><h1>摩西五經讀經音樂</h1><a href="#/about">關於</a></div>';
+ h+='<div class="hero"><img src="img/cover.jpg" alt=""><p>讀到哪裡，就放哪一首。音樂是僕人，經文是主人。</p></div>';
+ h+='<div class="btnrow"><button class="btn" id="pa">▶ 從頭連播</button><button class="btn alt" id="pm">'+MODES[mode]+'</button></div>';
+ var b,i;for(b=0;b<5;b++){h+='<div class="book">'+BOOKS[b]+' <span class="sm">'+BOOKDESC[b]+'</span></div>';
+  for(i=0;i<SONGS.length;i++){var s=SONGS[i];if(s.book!==BOOKS[b])continue;
+   h+='<a class="row" data-n="'+s.n+'" href="#/t/'+s.n+'"><div class="no">'+s.n+'</div><div class="tt"><b>'+esc(s.title)+'</b><span>'+s.ch+' 章</span></div><div class="st'+(s.a?' ok':'')+'">'+(s.a?fmt(s.d):'製作中')+'</div></a>'}}
+ $("app").innerHTML=h;
+ $("pa").onclick=function(){mode=mode==="one"?"seq":mode;ls("mode",mode);loadSong(avail()[0],true);$("pm").textContent=MODES[mode]};
+ $("pm").onclick=function(){mode=mode==="one"?"seq":mode==="seq"?"shuf":"one";ls("mode",mode);$("pm").textContent=MODES[mode]};ui()}
+function chNums(s){var p=s.ch.split("–"),a=parseInt(p[0],10),z=parseInt(p[1]||p[0],10),r=[];for(;a<=z;a++)r.push(a);return r}
+function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var bi=BOOKS.indexOf(s.book);
+ var h='<div class="top"><a href="#/">‹ 曲目</a><h1>'+esc(s.book)+' '+s.ch+' 章</h1></div>';
+ h+='<div class="card"><p class="big">'+s.n+'．'+esc(s.title)+'</p><p class="meta">'+esc(s.en)+'</p><div class="verse">「'+esc(s.verse)+'」</div><div class="vref">'+esc(s.vref)+'</div></div>';
+ if(s.a){h+='<div class="card player"><input type="range" id="sk" min="0" max="'+(au.duration||s.d)+'" step="1" value="'+(cur===n?au.currentTime:0)+'"><div class="time"><span id="tm">'+fmt(cur===n?au.currentTime:0)+' / '+fmt(s.d)+'</span><span id="tl"></span></div>'+
+  '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
+  '<div class="btnrow" style="padding:0"><button class="btn alt" id="pm">'+MODES[mode]+'</button></div>'+
+  '<div class="chips"><span class="sm" style="align-self:center">定時停止</span><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
+ else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。這段經文可以先用旁邊已完成的曲子襯底，或直接讀經。</p></div>';
+ h+='<div class="card"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><div class="chips" id="chs"></div><div id="rd" class="read" style="margin-top:14px"></div>'+
+  '<div class="nav"><button class="btn alt" id="rp">‹ 上一章</button><button class="btn alt" id="rn">下一章 ›</button></div>'+
+  '<div class="chips"><span class="sm" style="align-self:center">字體</span><button class="chip" id="f1">小</button><button class="chip" id="f2">大</button><button class="chip" id="f3">特大</button></div></div>';
+ h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(s.pic)+'</p><h3 style="margin-top:12px">朗讀建議</h3><p class="note">'+esc(s.tips)+'</p><h3 style="margin-top:12px">音樂設計</h3><p class="note">'+esc(s.design)+'</p><p class="meta">'+esc(s.key)+' · '+esc(s.meter)+' · '+s.bpm+' BPM · 主奏：'+esc(s.lead)+' · 襯底：'+esc(s.bed)+'</p></div>';
+ $("app").innerHTML=h;window.scrollTo(0,0);
+ var ch=chNums(s);if(!rdCh||ch.indexOf(rdCh)<0||rdBook!==bi)rdCh=ch[0];rdBook=bi;
+ function drawChips(){var c="";for(var i=0;i<ch.length;i++)c+='<button class="chip'+(ch[i]===rdCh?" on":"")+'" data-c="'+ch[i]+'">'+ch[i]+'</button>';$("chs").innerHTML=c;var bs=$("chs").querySelectorAll("button");for(i=0;i<bs.length;i++)bs[i].onclick=function(){rdCh=parseInt(this.getAttribute("data-c"),10);drawChips();draw()}}
+ function draw(){var v=(window.TORAH&&TORAH[bi]&&TORAH[bi][rdCh-1])||null;var d=$("rd");d.style.setProperty("--fs",fs+"px");
+  if(!v){d.innerHTML='<p class="sm">經文載入中…</p>';return}var t='<p class="sm">'+esc(s.book)+' 第 '+rdCh+' 章（和合本）</p>';for(var i=0;i<v.length;i++)t+='<p><sup>'+(i+1)+'</sup>'+esc(v[i])+'</p>';d.innerHTML=t}
+ function jump(d){var i=ch.indexOf(rdCh)+d;if(i<0||i>=ch.length)return;rdCh=ch[i];drawChips();draw();$("rd").scrollIntoView({block:"start"})}
+ $("rp").onclick=function(){jump(-1)};$("rn").onclick=function(){jump(1)};
+ $("f1").onclick=function(){fs=19;ls("fs",fs);draw()};$("f2").onclick=function(){fs=24;ls("fs",fs);draw()};$("f3").onclick=function(){fs=30;ls("fs",fs);draw()};
+ drawChips();draw();
+ if(!window.TORAH){var sc=document.createElement("script");sc.src="data/torah.js";sc.onload=draw;document.body.appendChild(sc)}
+ if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
+  $("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};
+  $("pm").onclick=function(){mode=mode==="one"?"seq":mode==="seq"?"shuf":"one";ls("mode",mode);$("pm").textContent=MODES[mode]};
+  var sk=$("sk");sk.oninput=function(){sk._d=1};sk.onchange=function(){if(cur===n)au.currentTime=parseFloat(sk.value);sk._d=0};
+  var cs=document.querySelectorAll(".chip[data-m]");for(var i=0;i<cs.length;i++)cs[i].onclick=function(){setTimer(parseInt(this.getAttribute("data-m"),10))}}
+ ui()}
+var rdBook=-1;
+function about(){curView=0;var h='<div class="top"><a href="#/">‹ 曲目</a><h1>關於</h1></div><div class="card"><h3>摩西五經讀經音樂</h3><p class="note">創世記到申命記，二十首純音樂，讀到哪一卷哪一章，就放對應的那一首。沒有人聲、沒有鼓組，音樂放在經文底下，小到「關掉才發現剛才有音樂」。</p>'+
+ '<p class="note">有些曲子在 Suno 生成了兩個版本，這裡把同曲名的兩個版本接在一起連續播放，中間輕輕交疊。</p><p class="note">耶和華啊，你的話安定在天，直到永遠。（詩篇 119:89）</p></div>'+
+ '<div class="card"><h3>更新</h3><p class="note">版本 '+VER+'</p><button class="btn" id="up">檢查更新</button><p class="note" id="us"></p></div>'+
+ '<div class="card"><p class="sm">貴格會新埔教會（Xinpu Friend Church）<br>國度321空中團契（Kingdom 321 Air Fellowship）</p><p class="sm">音樂由 AI 工具生成，經人工挑選。</p></div>';
+ $("app").innerHTML=h;$("up").onclick=function(){$("us").textContent="檢查中…";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v!==VER){$("us").textContent="有新版本 "+j.v+"，更新中…";var done=function(){location.reload()};if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done,done)}else done()}else $("us").textContent="已是最新版"}).catch(function(){$("us").textContent="沒有網路，稍後再試"})};ui()}
+function route(){var h=location.hash||"#/";var m=h.match(/^#\/t\/(\d+)/);if(m)track(parseInt(m[1],10));else if(h==="#/about")about();else home()}
+window.onhashchange=route;route();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});
+</script></body></html>
