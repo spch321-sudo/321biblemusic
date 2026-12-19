@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.2000";
+var VER="2026.12.19.2020";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -204,7 +204,7 @@ function tJoin(){var k=tk();return (k==="hant"||k==="hans"||k==="ja")?"":" "}
 function tLabel(){var k=tk();return k==="hant"||k==="hans"?"和合本":(k==="en"?"WEB":BTK[k][1])}
 function lz(t){return UL?uiX(t):L==="hans"?hs(t):(L==="en"?ens(t):t)}
 function nlOK(n){for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode)if(p.getAttribute&&p.getAttribute("data-nl"))return true;return false}
-var BOR="ja ko id ms tl ceb he my th fr de es it ar".split(" ");
+var BOR="ja ko id tl ceb he my th fr de es it ar".split(" ");
 function bOrd(o){var j,i;for(j=0;j<BOR.length;j++)if(BTK[BOR[j]])o.push([BOR[j],BTK[BOR[j]][1]]);for(i=0;i<BTL.length;i++)if(BOR.indexOf(BTL[i][0])<0)o.push([BTL[i][0],BTL[i][1]])}
 function blOpts(sel){var o=[["ui",lz("跟隨介面語言")],["hant",lz("繁體中文和合本")],["hans",lz("简体中文和合本")],["en","English (WEB)"]],i,h="";
  if(L==="en"){o[0][1]="Follow interface language";o[1][1]="Chinese Union Version (Traditional)";o[2][1]="Chinese Union Version (Simplified)"}
@@ -403,12 +403,15 @@ var PRON321 = (function () {
 var TTS_API="https://azure-tts.spch321.workers.dev",VOICES={"zh":[["雲哲","zh-TW-YunJheNeural"],["曉臻","zh-TW-HsiaoChenNeural"],["曉雨","zh-TW-HsiaoYuNeural"]],"zs":[["云帆","zh-CN-Yunfan:DragonHDLatestNeural"],["晓辰","zh-CN-Xiaochen:DragonHDLatestNeural"],["云哲","zh-TW-YunJheNeural"]],"en":[["Andrew","en-US-AndrewNeural"],["Emma","en-US-EmmaNeural"],["Brian","en-US-BrianNeural"]],"ru":[["Svetlana","ru-RU-SvetlanaNeural"],["Dmitry","ru-RU-DmitryNeural"]],"it":[["Elsa","it-IT-ElsaNeural"],["Diego","it-IT-DiegoNeural"]],"de":[["Katja","de-DE-KatjaNeural"],["Conrad","de-DE-ConradNeural"]],"fr":[["Denise","fr-FR-DeniseNeural"],["Henri","fr-FR-HenriNeural"]],"es":[["Dalia","es-MX-DaliaNeural"],["Jorge","es-MX-JorgeNeural"],["Elvira","es-ES-ElviraNeural"]],"ceb":[["Angelo","fil-PH-AngeloNeural"],["Blessica","fil-PH-BlessicaNeural"]],"ne":[["Hemkala","ne-NP-HemkalaNeural"],["Sagar","ne-NP-SagarNeural"]],"hi":[["Madhur","hi-IN-MadhurNeural"],["Swara","hi-IN-SwaraNeural"]],"bn":[["Nabanita","bn-BD-NabanitaNeural"],["Pradeep","bn-BD-PradeepNeural"]],"uk":[["Polina","uk-UA-PolinaNeural"],["Ostap","uk-UA-OstapNeural"]],"am":[["Mekdes","am-ET-MekdesNeural"],["Ameha","am-ET-AmehaNeural"]],"ta":[["Pallavi","ta-IN-PallaviNeural"],["Valluvar","ta-IN-ValluvarNeural"]],"sw":[["Zuri","sw-KE-ZuriNeural"],["Rafiki","sw-KE-RafikiNeural"]],"fa":[["Dilara","fa-IR-DilaraNeural"],["Farid","fa-IR-FaridNeural"]],"pt":[["Francisca","pt-BR-FranciscaNeural"],["Antonio","pt-BR-AntonioNeural"]],"el":[["Athina","el-GR-AthinaNeural"],["Nestoras","el-GR-NestorasNeural"]],"he":[["Avri","he-IL-AvriNeural"],["Hila","he-IL-HilaNeural"]],"ar":[["Hamed","ar-SA-HamedNeural"],["Zariyah","ar-SA-ZariyahNeural"]],"th":[["Niwat","th-TH-NiwatNeural"],["Premwadee","th-TH-PremwadeeNeural"]],"vi":[["Nam Minh","vi-VN-NamMinhNeural"],["Hoài My","vi-VN-HoaiMyNeural"]],"my":[["Thiha","my-MM-ThihaNeural"],["Nilar","my-MM-NilarNeural"]],"tl":[["Angelo","fil-PH-AngeloNeural"],["Blessica","fil-PH-BlessicaNeural"]],"id":[["Ardi","id-ID-ArdiNeural"],["Gadis","id-ID-GadisNeural"]],"ja":[["ケイタ","ja-JP-KeitaNeural"],["ナナミ","ja-JP-NanamiNeural"],["ダイチ","ja-JP-DaichiNeural"]],"ko":[["인준","ko-KR-InJoonNeural"],["선희","ko-KR-SunHiNeural"]]};
 var MV=parseFloat(ls("mv")||"0.22");if(!(MV>=0&&MV<=0.6))MV=0.22;
 var aCtx=null,aGain=null;
-var volCap="";
-function setMusicVol(v){volCap="native";try{au.volume=v}catch(e){}
- if(Math.abs(au.volume-v)>0.01){volCap="gain";
-  if(!aGain&&!aGainTry){aGainTry=1;try{var C=window.AudioContext||window.webkitAudioContext;aCtx=new C();var sr=aCtx.createMediaElementSource(au);aGain=aCtx.createGain();sr.connect(aGain);aGain.connect(aCtx.destination)}catch(e){aGain=null}}
-  if(aGain){aGain.gain.value=v;try{if(aCtx.state!=="running")aCtx.resume()}catch(e){}}else volCap="none"}
+var volCap="",IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function ensureGraph(){if(aGain||aGainTry)return;aGainTry=1;try{var C=window.AudioContext||window.webkitAudioContext;aCtx=new C();var sr=aCtx.createMediaElementSource(au);aGain=aCtx.createGain();aGain.gain.value=1;sr.connect(aGain);aGain.connect(aCtx.destination)}catch(e){aGain=null}}
+function gResume(){try{if(aCtx&&aCtx.state!=="running")aCtx.resume()}catch(e){}}
+function setMusicVol(v){
+ if(IOS){ensureGraph();if(aGain){aGain.gain.value=v;gResume();volCap="gain"}else volCap="none"}
+ else{volCap="native";try{au.volume=v}catch(e){}
+  if(Math.abs(au.volume-v)>0.01){ensureGraph();if(aGain){aGain.gain.value=v;gResume();volCap="gain"}else volCap="none"}}
  var e=document.getElementById("mvp");if(e)e.textContent=Math.round(v*100)+"%"+(volCap==="none"?" ⚠ 此裝置無法調整，請用手機音量鍵":"")}
+if(IOS){["touchend","click"].forEach(function(n){document.addEventListener(n,function(){ensureGraph();gResume()},true)});document.addEventListener("visibilitychange",gResume)}
 var aGainTry=0;
 var V={on:false,gen:0,q:[],i:0,chs:[],ci:0,bi:0,va:new Audio(),hook:null,err:0};
 function vKey(){var k=tk();return k==="hans"?"zs":(k==="hant"?"zh":k)}
