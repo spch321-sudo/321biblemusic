@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.2130";
+var VER="2026.12.19.2150";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -161,7 +161,7 @@ var EXACT={"字體大小":"Text size","從創世記到啟示錄，分成九個�
 "耶和華啊，你的話安定在天，直到永遠。（詩篇 119:89）":"“LORD, your word is settled in heaven forever.” (Psalm 119:89)",
 "貴格會新埔教會（Xinpu Friend Church）":"Xinpu Friend Church","國度321空中團契（Kingdom 321 Air Fellowship）":"Kingdom 321 Air Fellowship","音樂由 AI 工具生成，經人工挑選。":"Music generated with AI tools and selected by hand.",
 "音檔完成後會放在這裡。可以先用已完成的曲子襯底，或直接讀經。":"The audio will appear here when it is ready. Meanwhile you can read with a finished piece underneath."};
-var SUB=[["這一首還在製作中","This piece is still being made"],["讀到哪裡，就放哪一首","Wherever you read, play its piece"],["☀ 沉浸式讀經（沒有章節與節號）","☀ Immersive reading (no chapter or verse numbers)"],["音樂繼續播放","Music keeps playing"],["▶ 從頭連播","▶ Play from the start"],["‹ 上一章","‹ Previous"],["下一章 ›","Next ›"],["✕ 關閉","✕ Close"],["‹ 曲目","‹ Tracks"],["♪ 暫停","♪ Pause"],["▶ 播放","▶ Play"],["（沒有音樂）","(no music)"],["自動捲動","Auto-scroll"],["主奏：","Lead: "],["襯底：","Accompaniment: "],["可聽 ","Ready "],[" 卷"," books"],["版本 ","Version "],["創世記","Genesis"],["出埃及記","Exodus"],["利未記","Leviticus"],["民數記","Numbers"],["申命記","Deuteronomy"],["詩篇","Psalm"]];
+var SUB=[["約書亞記","Joshua"],["士師記","Judges"],["路得記","Ruth"],["撒母耳記上","1 Samuel"],["撒母耳記下","2 Samuel"],["列王紀上","1 Kings"],["列王紀下","2 Kings"],["歷代志上","1 Chronicles"],["歷代志下","2 Chronicles"],["以斯拉記","Ezra"],["尼希米記","Nehemiah"],["以斯帖記","Esther"],["這一首還在製作中","This piece is still being made"],["讀到哪裡，就放哪一首","Wherever you read, play its piece"],["☀ 沉浸式讀經（沒有章節與節號）","☀ Immersive reading (no chapter or verse numbers)"],["音樂繼續播放","Music keeps playing"],["▶ 從頭連播","▶ Play from the start"],["‹ 上一章","‹ Previous"],["下一章 ›","Next ›"],["✕ 關閉","✕ Close"],["‹ 曲目","‹ Tracks"],["♪ 暫停","♪ Pause"],["▶ 播放","▶ Play"],["（沒有音樂）","(no music)"],["自動捲動","Auto-scroll"],["主奏：","Lead: "],["襯底：","Accompaniment: "],["可聽 ","Ready "],[" 卷"," books"],["版本 ","Version "],["創世記","Genesis"],["出埃及記","Exodus"],["利未記","Leviticus"],["民數記","Numbers"],["申命記","Deuteronomy"],["詩篇","Psalm"]];
 SUB.sort(function(a,b){return b[0].length-a[0].length});
 function ens(t){var k=t.replace(/^\s+|\s+$/g,"");if(EXACT.hasOwnProperty(k))return t.replace(k,EXACT[k]);
  t=t.replace(/還有 (\d+) 分鐘停止/g,"$1 min left").replace(/有新版本 (\S+)，更新中…/g,"New version $1, updating…").replace(/第 (\d+) 章 ・ 和合本/g,"$1 · WEB").replace(/第 (\d+) 首/g,"No. $1").replace(/(\d+)–(\d+) 章/g,"ch. $1–$2").replace(/(\d+) 章/g,"ch. $1").replace(/(\d+) 分(?!鐘)/g,"$1 min");
