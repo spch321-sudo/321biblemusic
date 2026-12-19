@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.2020";
+var VER="2026.12.19.2030";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -204,7 +204,7 @@ function tJoin(){var k=tk();return (k==="hant"||k==="hans"||k==="ja")?"":" "}
 function tLabel(){var k=tk();return k==="hant"||k==="hans"?"和合本":(k==="en"?"WEB":BTK[k][1])}
 function lz(t){return UL?uiX(t):L==="hans"?hs(t):(L==="en"?ens(t):t)}
 function nlOK(n){for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode)if(p.getAttribute&&p.getAttribute("data-nl"))return true;return false}
-var BOR="ja ko id tl ceb he my th fr de es it ar".split(" ");
+var BOR="ja ko id tl ceb he el my th fr de es it ar".split(" ");
 function bOrd(o){var j,i;for(j=0;j<BOR.length;j++)if(BTK[BOR[j]])o.push([BOR[j],BTK[BOR[j]][1]]);for(i=0;i<BTL.length;i++)if(BOR.indexOf(BTL[i][0])<0)o.push([BTL[i][0],BTL[i][1]])}
 function blOpts(sel){var o=[["ui",lz("跟隨介面語言")],["hant",lz("繁體中文和合本")],["hans",lz("简体中文和合本")],["en","English (WEB)"]],i,h="";
  if(L==="en"){o[0][1]="Follow interface language";o[1][1]="Chinese Union Version (Traditional)";o[2][1]="Chinese Union Version (Simplified)"}
