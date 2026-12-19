@@ -10,7 +10,7 @@ var BIBLE=[
 ["啟示錄","Revelation",22]];
 var PARTS=[
 {n:"摩西五經",e:"The Five Books of Moses",a:0,z:4,c:"#f0c565",ot:1,live:1},
-{n:"歷史書",e:"Historical Books",a:5,z:16,c:"#ee9a5c",ot:1},
+{n:"歷史書",e:"Historical Books",a:5,z:16,c:"#ee9a5c",ot:1,live:1},
 {n:"詩歌智慧書",e:"Poetry & Wisdom",a:17,z:21,c:"#b79bea",ot:1},
 {n:"大先知書",e:"Major Prophets",a:22,z:26,c:"#78cc9a",ot:1},
 {n:"小先知書",e:"Minor Prophets",a:27,z:38,c:"#e8806f",ot:1},

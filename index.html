@@ -28,9 +28,9 @@ a{color:inherit}
 .seg button{flex:1;border:0;background:transparent;color:#d8cfb8;font-size:16px;padding:10px 4px;border-radius:11px}
 .seg button.on{background:linear-gradient(135deg,#f6d47c,#c9953a);color:#2b1d05;font-weight:700}
 .card .seg{margin:12px 0 0}
-.book{display:flex;align-items:baseline;gap:10px;margin:26px 18px 8px;font-family:var(--serif);font-size:23px;color:var(--bc)}
+.book{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:26px 18px 8px;font-family:var(--serif);font-size:23px;color:var(--bc)}
 .book i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bc);box-shadow:0 0 12px var(--bc)}
-.book span{font-family:-apple-system,"PingFang TC",sans-serif;font-size:14px;color:#bfb69f}
+.book span{flex-basis:100%;line-height:1.5;font-family:-apple-system,"PingFang TC",sans-serif;font-size:14px;color:#bfb69f}
 .row{display:flex;align-items:center;gap:13px;margin:8px 14px;padding:14px 14px;border-radius:18px;text-decoration:none;color:inherit;background:var(--glass);border:1px solid var(--line);position:relative;overflow:hidden}
 .row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bc)}
 .row:active{background:rgba(255,255,255,.13)}
@@ -144,13 +144,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.2050";
-var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
-var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
+var VER="2026.12.19.2110";
+var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}var HK="丟並乾亂亞佈佔併來倉個們倫偉側偽備傳債傷傾僅僕價儘償優兒內兩冊別刪則剛剝創劃劍動務勝勞勢勵勻區卻厭厲參叢吳員唸問啞啟喚喪單嗎嘆噴嚀嚇嚴囑國圍園圓圖團執堅報場塊塗塵墜墮墳壇壓壘壞壯壽夠夢夥奪妝姦婦媽嬌嬪嬰孌孫學宮寢實寧審寫寬寵寶將專尋對導屍層屬島崙嶺巖師帳帶幫幹幾庫廢廣張強彈彌彎彿後從復恆恥悅悶惡惱愛慘慟慮慾憂憊憐憑憤憫憶懇應懲懶懷懸懼戀戰戲戶拋捨捫捲掃掙掛揀揚換損搖搗搶摟摶摺撐撥撫撻撿擁擄擇擊擋擔據擠擰擱擴擺擾攆攏攔攙攜攪敗敵數斂斬斷於時晝暢暫曆曉曠曬書會東條棄楊楓業極榮構槍槓樂樑標樣樹機橫檔檢櫃欄權欖歎歡歲歷歸殘殮殺毀毆氣氾決沒沖況涼淚淨淪淵減渾湧湯準溝溫滅滾滿漢漸潑潔潤澆濃濫濱瀆瀉灑灣災為烏無煉煙煩熱燈燒營爐爛爭爾牆牽犢犧狀狹猶獄獅獎獨獵獸獻現瑣瑪環璽產甦畢畫異當疊瘋瘡瘧癆癒癟癤癬癲發盜盞盡監盤眾睜瞞確碼磚祕禍禮禱禿稅稟種稱穀穌積穡穢穩窩窪窮窯窺竊競筆節築篩簍簡簫簾籃籌籠糞糧糴糶紀約紅紋納純紙紡紮細紹終組絆結絕絡給統絲綁經綠維網綹綽綿緊線緣編緩緬緯練緻縛縫縮縱總織繞繡繩繫繸繼續罰罵罷羅義習聖聞聯聰聲聶職聽聾肅脫脹腎腫腳腸膽臉臘臟臥臨臺與興舉舊艱荊莊莢華萊萬葉蒼蓋蓮蔥蔭蕩薩藍藥蘆蘇蘭處虛號虧蝸螞螢蟲蠅蠍蠟蠶術衛補裝裡製複褲褻襯見規視親覺觀觸訂計討訓託記訟訪設許訴詐詛詞試詩詫詭話該詳誇認誘誚語誠誡誤誦說誰調諄談請論諭諸諾謀謊謎謗謙講謝謠謹證譏識譜譯議護讀變讓讚豈豎豐豬貓貞負財貢貧貨貪責貴買貸費貼賀賂賄賊賜賞賠賣賤質賺賽贖趕跡蹟車軋軍軛軟較載輕輛輝輩輪輯轄轉轟辦辭農這連進遊運過達違遜遞遠適遲遷選遺邁還邊邏鄉鄰醜醫釀釋釘針釧鈕鈴鉛鉤銀銅銜鋪鋼錄錐錘錢錫錯鍊鍋鍤鍬鍼鎖鎧鎮鏟鏡鏨鐘鐮鐲鐵鐺鑄鑒鑲鑿長門閂閃閉開閒間閤閹闊闖關陣陰陳陸陽隊階際隨險隱隻雖雙雛雜離難雲電霧靈靜韋響頁頂項順須頌預頑頓領頭頸題額顏願顛類顧顫顯風颳飄飛飢飯飲飽飾餅養餓餘餵饑饒馬馱駐駒駕駝駭駱騎騙騰騸驕驗驚驢髒體髮鬆鬍鬚鬢鬥鬧鬨鬮魚魯鮮鱗鳥鳩鴉鴕鴞鴟鴻鴿鵜鵪鵰鶉鶘鶴鶿鷂鷙鷥鷹鷺鸇鸕鸛鹵鹽麗麥麵麼黃點黨齊齒龍",HV="丢并干乱亚布占并来仓个们伦伟侧伪备传债伤倾仅仆价尽偿优儿内两册别删则刚剥创划剑动务胜劳势励匀区却厌厉参丛吴员念问哑启唤丧单吗叹喷咛吓严嘱国围园圆图团执坚报场块涂尘坠堕坟坛压垒坏壮寿够梦伙夺妆奸妇妈娇嫔婴娈孙学宫寝实宁审写宽宠宝将专寻对导尸层属岛仑岭岩师帐带帮干几库废广张强弹弥弯佛后从复恒耻悦闷恶恼爱惨恸虑欲忧惫怜凭愤悯忆恳应惩懒怀悬惧恋战戏户抛舍扪卷扫挣挂拣扬换损摇捣抢搂抟折撑拨抚挞捡拥掳择击挡担据挤拧搁扩摆扰撵拢拦搀携搅败敌数敛斩断于时昼畅暂历晓旷晒书会东条弃杨枫业极荣构枪杠乐梁标样树机横档检柜栏权榄叹欢岁历归残殓杀毁殴气泛决没冲况凉泪净沦渊减浑涌汤准沟温灭滚满汉渐泼洁润浇浓滥滨渎泻洒湾灾为乌无炼烟烦热灯烧营炉烂争尔墙牵犊牺状狭犹狱狮奖独猎兽献现琐玛环玺产苏毕画异当叠疯疮疟痨愈瘪疖癣癫发盗盏尽监盘众睁瞒确码砖秘祸礼祷秃税禀种称谷稣积穑秽稳窝洼穷窑窥窃竞笔节筑筛篓简箫帘篮筹笼粪粮籴粜纪约红纹纳纯纸纺扎细绍终组绊结绝络给统丝绑经绿维网绺绰绵紧线缘编缓缅纬练致缚缝缩纵总织绕绣绳系䍁继续罚骂罢罗义习圣闻联聪声聂职听聋肃脱胀肾肿脚肠胆脸腊脏卧临台与兴举旧艰荆庄荚华莱万叶苍盖莲葱荫荡萨蓝药芦苏兰处虚号亏蜗蚂萤虫蝇蝎蜡蚕术卫补装里制复裤亵衬见规视亲觉观触订计讨训托记讼访设许诉诈诅词试诗诧诡话该详夸认诱诮语诚诫误诵说谁调谆谈请论谕诸诺谋谎谜谤谦讲谢谣谨证讥识谱译议护读变让赞岂竖丰猪猫贞负财贡贫货贪责贵买贷费贴贺赂贿贼赐赏赔卖贱质赚赛赎赶迹迹车轧军轭软较载轻辆辉辈轮辑辖转轰办辞农这连进游运过达违逊递远适迟迁选遗迈还边逻乡邻丑医酿释钉针钏钮铃铅钩银铜衔铺钢录锥锤钱锡错炼锅锸锹针锁铠镇铲镜錾钟镰镯铁铛铸鉴镶凿长门闩闪闭开闲间合阉阔闯关阵阴陈陆阳队阶际随险隐只虽双雏杂离难云电雾灵静韦响页顶项顺须颂预顽顿领头颈题额颜愿颠类顾颤显风刮飘飞饥饭饮饱饰饼养饿余喂饥饶马驮驻驹驾驼骇骆骑骗腾骟骄验惊驴脏体发松胡须鬓斗闹哄阄鱼鲁鲜鳞鸟鸠鸦鸵鸮鸱鸿鸽鹈鹌雕鹑鹕鹤鹚鹞鸷鸶鹰鹭鹯鸬鹳卤盐丽麦面么黄点党齐齿龙";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}var HK="丟並乾亂亞佈佔併來倉個們倫偉側偽備傳債傷傾僅僕價儘償優兒內兩冊別刪則剛剝創劃劍動務勝勞勢勵勻區卻厭厲參叢吳員唸問啞啟喚喪單嗎嘆噴嚀嚇嚴囑國圍園圓圖團執堅報場塊塗塵墜墮墳壇壓壘壞壯壽夠夢夥奪妝姦婦媽嬌嬪嬰孌孫學宮寢實寧審寫寬寵寶將專尋對導屍層屬島崙嶺巖師帳帶幫幹幾庫廢廣張強彈彌彎彿後從復恆恥悅悶惡惱愛慘慟慮慾憂憊憐憑憤憫憶懇應懲懶懷懸懼戀戰戲戶拋捨捫捲掃掙掛揀揚換損搖搗搶摟摶摺撐撥撫撻撿擁擄擇擊擋擔據擠擰擱擴擺擾攆攏攔攙攜攤攪敗敵數斂斬斷於時晝暢暫曆曉曠曬書會東條棄楊楓業極榮構槍槓樂樑標樣樸樹機橫檔檢櫃欄權欖歎歡歲歷歸殘殮殺毀毆氣氾決沒沖況涼淚淨淪淵減渾湧湯準溝溫滅滾滿漢漸潑潔潤澆濃濫濱瀆瀉灑灣災為烏無煉煙煩熱燈燒營爐爛爭爾牆牽犢犧狀狹猶獄獅獎獨獵獸獻現瑣瑪環璽產甦畢畫異當疊瘋瘡瘧癆癒癟癤癬癲發盜盞盡監盤眾睜瞞確碼磚祕禍禮禱禿稅稟種稱穀穌積穡穢穩窩窪窮窯窺竊競筆節築篩簍簡簫簾籃籌籠籤糞糧糴糶紀約紅紋納純紙級紡紮細紹終組絆結絕絡給統絲綁經綠維綱網綹綽綿緊緒線緣編緩緬緯練緻縛縫縮縱縵總織繞繡繩繫繸繼續罰罵罷羅義習聖聞聯聰聲聶職聽聾肅脫脹腎腫腳腸膽臉臘臟臥臨臺與興舉舊艱荊莊莢華萊萬葉蒼蓋蓮蔥蔭蕩薩藍藥蘆蘇蘭處虛號虧蝸螞螢蟲蠅蠍蠟蠶術衛補裝裡製複褲褻襯見規視親覺觀觸訂計討訓託記訟訪設許訴詐詛詞試詩詫詭話該詳誇認誘誚語誠誡誤誦說誰誼調諄談請論諭諸諾謀謊謎謗謙講謝謠謹證譏識譜譯議護讀變讓讚豈豎豐豬貓貞負財貢貧貨貪責貴買貸費貼賀賂賄賊賜賞賠賣賤質賺賽贖趕跡蹟車軋軍軛軟較載輕輛輝輩輪輯轄轉轟辦辭農這連進遊運過達違遜遞遠適遲遷選遺邁還邊邏鄉鄰醜醫釀釋釘針釧鈕鈴鉛鉤銀銅銜鋪鋼錄錐錘錢錫錯鍊鍋鍤鍬鍵鍼鎖鎧鎮鏟鏡鏨鐘鐮鐲鐵鐺鑄鑒鑲鑿長門閂閃閉開閒間閤閹闊闖關陣陰陳陸陽隊階際隨險隱隻雖雙雛雜離難雲電霧靈靜韋響頁頂項順須頌預頑頓領頭頸題額顏願顛類顧顫顯風颳飄飛飢飯飲飽飾餅養餓餘餵饑饒馬馱駐駒駕駝駭駱騎騙騰騸驕驗驚驢髒體髮鬆鬍鬚鬢鬥鬧鬨鬮魚魯鮮鱗鳥鳩鴉鴕鴞鴟鴻鴿鵜鵪鵰鶉鶘鶴鶿鷂鷙鷥鷹鷺鸇鸕鸛鹵鹽麗麥麵麼黃點黨齊齒龍",HV="丢并干乱亚布占并来仓个们伦伟侧伪备传债伤倾仅仆价尽偿优儿内两册别删则刚剥创划剑动务胜劳势励匀区却厌厉参丛吴员念问哑启唤丧单吗叹喷咛吓严嘱国围园圆图团执坚报场块涂尘坠堕坟坛压垒坏壮寿够梦伙夺妆奸妇妈娇嫔婴娈孙学宫寝实宁审写宽宠宝将专寻对导尸层属岛仑岭岩师帐带帮干几库废广张强弹弥弯佛后从复恒耻悦闷恶恼爱惨恸虑欲忧惫怜凭愤悯忆恳应惩懒怀悬惧恋战戏户抛舍扪卷扫挣挂拣扬换损摇捣抢搂抟折撑拨抚挞捡拥掳择击挡担据挤拧搁扩摆扰撵拢拦搀携摊搅败敌数敛斩断于时昼畅暂历晓旷晒书会东条弃杨枫业极荣构枪杠乐梁标样朴树机横档检柜栏权榄叹欢岁历归残殓杀毁殴气泛决没冲况凉泪净沦渊减浑涌汤准沟温灭滚满汉渐泼洁润浇浓滥滨渎泻洒湾灾为乌无炼烟烦热灯烧营炉烂争尔墙牵犊牺状狭犹狱狮奖独猎兽献现琐玛环玺产苏毕画异当叠疯疮疟痨愈瘪疖癣癫发盗盏尽监盘众睁瞒确码砖秘祸礼祷秃税禀种称谷稣积穑秽稳窝洼穷窑窥窃竞笔节筑筛篓简箫帘篮筹笼签粪粮籴粜纪约红纹纳纯纸级纺扎细绍终组绊结绝络给统丝绑经绿维纲网绺绰绵紧绪线缘编缓缅纬练致缚缝缩纵缦总织绕绣绳系䍁继续罚骂罢罗义习圣闻联聪声聂职听聋肃脱胀肾肿脚肠胆脸腊脏卧临台与兴举旧艰荆庄荚华莱万叶苍盖莲葱荫荡萨蓝药芦苏兰处虚号亏蜗蚂萤虫蝇蝎蜡蚕术卫补装里制复裤亵衬见规视亲觉观触订计讨训托记讼访设许诉诈诅词试诗诧诡话该详夸认诱诮语诚诫误诵说谁谊调谆谈请论谕诸诺谋谎谜谤谦讲谢谣谨证讥识谱译议护读变让赞岂竖丰猪猫贞负财贡贫货贪责贵买贷费贴贺赂贿贼赐赏赔卖贱质赚赛赎赶迹迹车轧军轭软较载轻辆辉辈轮辑辖转轰办辞农这连进游运过达违逊递远适迟迁选遗迈还边逻乡邻丑医酿释钉针钏钮铃铅钩银铜衔铺钢录锥锤钱锡错炼锅锸锹键针锁铠镇铲镜錾钟镰镯铁铛铸鉴镶凿长门闩闪闭开闲间合阉阔闯关阵阴陈陆阳队阶际随险隐只虽双雏杂离难云电雾灵静韦响页顶项顺须颂预顽顿领头颈题额颜愿颠类顾颤显风刮飘飞饥饭饮饱饰饼养饿余喂饥饶马驮驻驹驾驼骇骆骑骗腾骟骄验惊驴脏体发松胡须鬓斗闹哄阄鱼鲁鲜鳞鸟鸠鸦鸵鸮鸱鸿鸽鹈鹌雕鹑鹕鹤鹚鹞鸷鸶鹰鹭鹯鸬鹳卤盐丽麦面么黄点党齐齿龙";
 
 var L=ls("L");if(L!=="hant"&&L!=="hans"&&L!=="en"){var nl=(navigator.language||"zh-TW");L=nl.indexOf("zh")===0?(/CN|SG|Hans/i.test(nl)?"hans":"hant"):"en"}
 var HM={};(function(){for(var i=0;i<HK.length;i++)HM[HK.charAt(i)]=HV.charAt(i)})();
@@ -174,17 +173,18 @@ function locWalk(root){if(root.nodeType===3){locText(root);return}if(root.nodeTy
 var obs=null;function obsOn(){if(window.MutationObserver){obs=new MutationObserver(function(ms){obs.disconnect();var i,j;for(i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData"){if(m.target._t===undefined||m.target.nodeValue!==m.target._t)locText(m.target)}else for(j=0;j<m.addedNodes.length;j++)locWalk(m.addedNodes[j])}obs.observe(document.body,{childList:true,subtree:true,characterData:true})});obs.observe(document.body,{childList:true,subtree:true,characterData:true})}}
 function locAll(){if(obs)obs.disconnect();locWalk(document.body);if(obs)obs.observe(document.body,{childList:true,subtree:true,characterData:true});document.title=UL?UITR.T[UL][0]:L==="en"?"321 Bible Reading Music":(L==="hans"?hs("321 讀經音樂"):"321 讀經音樂");document.documentElement.lang=L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant")}
 function sfU(s,k){var r=/^(\S+) (\d+):(\d+)/.exec(s.vref||"");bkRe();
+ if(k==="title"&&s.n>20&&s.e)return s.e.title;
  if(k==="title"&&UITR.ST[UL])return UITR.ST[UL][s.n-1];
  if(r&&BKI[r[1]]!==undefined){var bi=BKI[r[1]];
   if(k==="vref")return UITR.B[UL][bi]+" "+r[2]+":"+r[3];
-  if(k==="verse"){try{var v=BT[UL].law[bi][+r[2]-1][+r[3]-1];if(v)return v}catch(e){}}}
+  if(k==="verse"){try{var v=BT[UL][pkOf(s)][bi][+r[2]-1][+r[3]-1];if(v)return v}catch(e){}}}
  return undefined}
 function sf(s,k){if(UL&&(k==="title"||k==="verse"||k==="vref")){var u=sfU(s,k);if(u)return u}
  if(L==="en"&&s.e&&s.e[k]!==undefined)return s.e[k];if(L==="hans"&&s.h&&s.h[k]!==undefined)return s.h[k];return s[k]}
 var BL=ls("BL")||"ui";var BTK={};(function(){for(var i=0;i<BTL.length;i++)BTK[BTL[i][0]]=BTL[i]})();if(BL!=="ui"&&BL!=="hant"&&BL!=="hans"&&BL!=="en"&&!BTK[BL])BL="ui";
 var L0=L,UL="",UK={};(function(){for(var i=0;i<UITR.K.length;i++)UK[UITR.K[i]]=i})();
 function applyBL(){UL="";L=L0;if(BL==="hant"||BL==="hans"||BL==="en")L=BL;else if(BTK[BL]&&UITR.T[BL]){UL=BL;L="en"}
- if(UL)setTimeout(function(){try{if(!(window.BT&&BT[UL]&&BT[UL].law))loadTorah(function(){if(UL)route()})}catch(e){}},0);
+ if(UL)setTimeout(function(){try{if(!(window.BT&&BT[UL]&&BT[UL][CPK]))loadTorah(function(){if(UL)route()})}catch(e){}},0);
  try{document.documentElement.lang=UL||(L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant"))}catch(e){}}
 function chw(T,n){return (UL==="ja"||UL==="ko")?n+T[20]:T[20]+" "+n}
 function uiX(o){var T=UITR.T[UL],m=/^(\s*(?:▶|‹|🔊|■|☀|✕|♪)?\s*)([\s\S]*?)(\s*›?\s*)$/.exec(o),k=m[2],i=UK[k],r;
@@ -198,7 +198,7 @@ function uiX(o){var T=UITR.T[UL],m=/^(\s*(?:▶|‹|🔊|■|☀|✕|♪)?\s*)([
 var BKI={},bkR=null;function bkRe(){if(bkR)return bkR;var a=[],i;for(i=0;i<BIBLE.length;i++){BKI[BIBLE[i][0]]=i;a.push(BIBLE[i][0])}a.sort(function(x,y){return y.length-x.length});bkR=new RegExp("^("+a.join("|")+")([\\s\\S]*)$");return bkR}
 applyBL();
 function tk(){return BL==="ui"?L:BL}
-function TD(){var k=tk();if(k==="hant")return window.TORAH;if(k==="hans")return window.TORAHHANS;if(k==="en")return window.TORAHEN;return window.BT&&BT[k]&&BT[k].law}
+function TD(){var k=tk(),h=CPK==="hist";if(k==="hant")return h?window.HIST:window.TORAH;if(k==="hans")return h?window.HISTHANS:window.TORAHHANS;if(k==="en")return h?window.HISTEN:window.TORAHEN;return window.BT&&BT[k]&&BT[k][CPK]}
 function tRtl(){var k=tk();return !!(BTK[k]&&BTK[k][2]===1)}
 function tJoin(){var k=tk();return (k==="hant"||k==="hans"||k==="ja")?"":" "}
 function tLabel(){var k=tk();return k==="hant"||k==="hans"?"和合本":(k==="en"?"WEB":BTK[k][1])}
@@ -212,7 +212,7 @@ function blOpts(sel){var o=[["ui",lz("跟隨介面語言")],["hant",lz("繁體�
  for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(o[i][0]===BL?" selected":"")+'>'+esc(o[i][1])+'</option>';
  sel.innerHTML=h;sel.setAttribute("data-nl","1")}
 function blBind(sel,cb){blOpts(sel);sel.onchange=function(){BL=sel.value;ls("BL",BL);applyBL();locAll();var o=document.querySelectorAll("select[data-nl]"),i;for(i=0;i<o.length;i++)if(o[i]!==sel)o[i].value=BL;if(!TD())loadTorah(cb);cb()}}
-function loadTorah(cb){if(TD()){cb();return}var sc=document.createElement("script");var k=tk();sc.src=k==="en"?"data/torah_en.js":(k==="hans"?"data/torah_hans.js":(k==="hant"?"data/torah.js":"data/bt/"+k+".law.js"));sc.onload=cb;document.body.appendChild(sc)}
+function loadTorah(cb){if(TD()){cb();return}var sc=document.createElement("script");var k=tk();var hh=CPK==="hist";sc.src=k==="en"?(hh?"data/hist_en.js":"data/torah_en.js"):(k==="hans"?(hh?"data/hist_hans.js":"data/torah_hans.js"):(k==="hant"?(hh?"data/hist.js":"data/torah.js"):"data/bt/"+k+"."+CPK+".js"));sc.onload=cb;document.body.appendChild(sc)}
 function blOptH(){var h='<option value="ui"'+(BL==="ui"?" selected":"")+'>🌐 '+(L==="en"?"Auto":lz("自動"))+'</option>',o=[["hant","繁體 和合本"],["hans","简体 和合本"],["en","English WEB"]],i;
  bOrd(o);
  for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(o[i][0]===BL?" selected":"")+'>'+esc(o[i][1])+'</option>';return h}
@@ -500,37 +500,37 @@ function segH(){var h='<div class="seg" id="sg">',k;for(k in MODES)h+='<button d
 function bindSeg(){var b=document.querySelectorAll("#sg button"),i;for(i=0;i<b.length;i++)b[i].onclick=function(){mode=this.getAttribute("data-md");ls("mode",mode);var x=document.querySelectorAll("#sg button"),j;for(j=0;j<x.length;j++)x[j].className=x[j].getAttribute("data-md")===mode?"on":""}}
 function bn(i){if(UL&&UITR.B[UL])return UITR.B[UL][i];return L==="en"?BIBLE[i][1]:BIBLE[i][0]}
 function pn(p){if(UL&&UITR.T[UL])return UITR.T[UL][5+PARTS.indexOf(p)];return L==="en"?p.e:p.n}
-function partSongs(pi){var a=[],i;for(i=0;i<SONGS.length;i++)if(PARTS[pi].live&&pi===0)a.push(SONGS[i]);return a}
+function partSongs(pi){var a=[],i;for(i=0;i<SONGS.length;i++)if((SONGS[i].p||0)===pi)a.push(SONGS[i]);return a}
 function home(){curView=0;var h='<div class="hero"><div class="bg"></div>'+lgH()+'<a class="about" href="#/about">關於</a><img src="img/cover.jpg" alt=""><h1>321 讀經音樂</h1><p class="en">Music for Reading the Whole Bible</p><p class="sub">讀到哪裡，就放哪一首</p></div>';
  h+='<div class="cta"><button class="btn" id="pa">▶ 播放已完成的曲子</button></div><div class="sec">舊約</div><div class="pg">';
  var i,p,k,n,tot=0,ok=0;
  for(i=0;i<PARTS.length;i++){p=PARTS[i];
   if(i===5)h+='</div><div class="sec">新約</div><div class="pg">';
-  tot=0;ok=0;if(i===0){tot=SONGS.length;for(k=0;k<SONGS.length;k++)if(SONGS[k].a)ok++}
+  tot=0;ok=0;if(p.live){var ps=partSongs(i);tot=ps.length;for(k=0;k<ps.length;k++)if(ps[k].a)ok++}
   n=p.z-p.a+1;
-  h+='<a class="pc'+(i===0?' live':'')+'" style="--bc:'+p.c+'" href="#/p/'+i+'"><em>'+(i===0?'可聽 '+ok+'/'+tot:'即將推出')+'</em><div class="pn">'+(i+1)+'</div><b>'+pn(p)+'</b><span>'+bn(p.a)+(n>1?' – '+bn(p.z):'')+'<br>'+n+' 卷</span></a>'}
+  h+='<a class="pc'+(p.live?' live':'')+'" style="--bc:'+p.c+'" href="#/p/'+i+'"><em>'+(p.live?'可聽 '+ok+'/'+tot:'即將推出')+'</em><div class="pn">'+(i+1)+'</div><b>'+pn(p)+'</b><span>'+bn(p.a)+(n>1?' – '+bn(p.z):'')+'<br>'+n+' 卷</span></a>'}
  h+='</div>';
  $("app").innerHTML=h;
  $("pa").onclick=function(){if(!avail().length)return;if(mode==="one"){mode="seq";ls("mode",mode)}loadSong(avail()[0],true)};
  ui()}
 function partPage(pi){curView=0;var p=PARTS[pi];if(!p){location.hash="#/";return}
- if(pi!==0){var h='<div class="top"><a href="#/">‹ 首頁</a><h1>'+pn(p)+'</h1></div><div class="lgrow">'+lgH()+'</div><div class="card"><h3>這一部分的讀經音樂籌備中</h3><p class="note">音樂完成後，會依書卷與章節放在這裡，讀到哪一章就播放對應的那一首。</p></div><div class="sec">書卷</div>',i;
+ if(!p.live){var h='<div class="top"><a href="#/">‹ 首頁</a><h1>'+pn(p)+'</h1></div><div class="lgrow">'+lgH()+'</div><div class="card"><h3>這一部分的讀經音樂籌備中</h3><p class="note">音樂完成後，會依書卷與章節放在這裡，讀到哪一章就播放對應的那一首。</p></div><div class="sec">書卷</div>',i;
   for(i=p.a;i<=p.z;i++)h+='<div class="pbk"><b style="font-weight:500">'+bn(i)+'</b><span>'+BIBLE[i][2]+' 章</span></div>';
   $("app").innerHTML=h;ui();return}
  var h='<div class="top"><a href="#/">‹ 首頁</a><h1>'+pn(p)+'</h1></div><div class="lgrow">'+lgH()+'</div>';
  h+='<div class="cta"><button class="btn" id="pa">▶ 從頭連播</button></div>'+segH();
- var b,i;for(b=0;b<5;b++){h+='<div class="book" style="--bc:'+BC[b]+'"><i></i>'+BOOKS[b]+' <span>'+(L==="en"?BOOKDESC_EN[b]:BOOKDESC[b])+'</span></div>';
+ var b,i;for(b=p.a;b<=p.z;b++){h+='<div class="book" style="--bc:'+bcol(b)+'"><i></i>'+bn(b)+' <span>'+(b<5?(L==="en"?BOOKDESC_EN[b]:BOOKDESC[b]):(L==="en"&&window.HBOOKDESC_EN?HBOOKDESC_EN[b-5]:HBOOKDESC[b-5]))+'</span></div>';
   for(i=0;i<SONGS.length;i++){var s=SONGS[i];if(s.book!==BOOKS[b])continue;
-   h+='<a class="row'+(s.a?'':' off')+'" style="--bc:'+BC[b]+'" data-n="'+s.n+'" href="#/t/'+s.n+'"><div class="no">'+s.n+'</div><div class="tt"><b>'+esc(sf(s,"title"))+'</b><span>'+s.ch+' 章</span></div><div class="eq"><b></b><b></b><b></b></div><div class="st'+(s.a?' ok':'')+'">'+(s.a?fmt(s.d):'製作中')+'</div></a>'}}
+   h+='<a class="row'+(s.a?'':' off')+'" style="--bc:'+bcol(b)+'" data-n="'+s.n+'" href="#/t/'+s.n+'"><div class="no">'+(s.no||s.n)+'</div><div class="tt"><b>'+esc(sf(s,"title"))+'</b><span>'+s.ch+' 章</span></div><div class="eq"><b></b><b></b><b></b></div><div class="st'+(s.a?' ok':'')+'">'+(s.a?fmt(s.d):'製作中')+'</div></a>'}}
  $("app").innerHTML=h;
- $("pa").onclick=function(){if(mode==="one"){mode="seq";ls("mode",mode);bindSegRefresh()}loadSong(avail()[0],true)};
+ $("pa").onclick=function(){if(mode==="one"){mode="seq";ls("mode",mode);bindSegRefresh()}var ps=partSongs(pi),f=0,q;for(q=0;q<ps.length;q++)if(ps[q].a){f=ps[q].n;break}if(f)loadSong(f,true)};
  function bindSegRefresh(){var x=document.querySelectorAll("#sg button"),j;for(j=0;j<x.length;j++)x[j].className=x[j].getAttribute("data-md")===mode?"on":""}
  bindSeg();ui()}
 function btlH(){var h="",i,b;for(i=0;i<BTL.length;i++){b=BTL[i];h+='<p class="sm" style="margin-top:6px"><b data-nl="1">'+esc(b[1])+'</b>　'+esc(L==="en"?b[4]:b[3])+'</p>'}return h}
 function chNums(s){var p=s.ch.split("–"),a=parseInt(p[0],10),z=parseInt(p[1]||p[0],10),r=[];for(;a<=z;a++)r.push(a);return r}
-function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var bi=BOOKS.indexOf(s.book);
- var h='<div class="top"><a href="#/p/0">‹ 曲目</a><h1>'+esc(s.book)+' '+s.ch+' 章</h1></div><div class="lgrow">'+lgH()+'</div>';
- h+='<div class="tcard" style="--bc:'+BC[bi]+'"><span class="no2">第 '+s.n+' 首</span><p class="big">'+esc(sf(s,"title"))+'</p><p class="meta">'+esc(L==="en"?s.title:s.en)+'</p><div class="verse">'+(L==="en"?'“'+esc(sf(s,"verse"))+'”':'「'+esc(s.verse)+'」')+'</div><div class="vref">— '+esc(sf(s,"vref"))+'</div></div>';
+function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=pkOf(s);var bi=BOOKS.indexOf(s.book);
+ var h='<div class="top"><a href="#/p/'+(s.p||0)+'">‹ 曲目</a><h1>'+esc(s.book)+' '+s.ch+' 章</h1></div><div class="lgrow">'+lgH()+'</div>';
+ h+='<div class="tcard" style="--bc:'+bcol(bi)+'"><span class="no2">第 '+(s.no||s.n)+' 首</span><p class="big">'+esc(sf(s,"title"))+'</p><p class="meta">'+esc(L==="en"?s.title:s.en)+'</p><div class="verse">'+(L==="en"?'“'+esc(sf(s,"verse"))+'”':'「'+esc(s.verse)+'」')+'</div><div class="vref">— '+esc(sf(s,"vref"))+'</div></div>';
  if(s.a){h+='<div class="card player"><input type="range" id="sk" min="0" max="'+(au.duration||s.d)+'" step="1" value="'+(cur===n?au.currentTime:0)+'"><div class="time"><span id="tm">'+fmt(cur===n?au.currentTime:0)+' / '+fmt(s.d)+'</span><span id="tl"></span></div>'+
   '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
   '<div class="lbl">播放方式</div>'+segH()+'<div class="lbl">定時停止</div><div class="tm"><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
