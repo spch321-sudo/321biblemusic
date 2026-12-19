@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.20.0750";
+var VER="2026.12.20.0800";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -501,10 +501,12 @@ au.addEventListener("play",function(){try{navigator.mediaSession.playbackState="
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&want&&au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}});
 au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime;sk.style.setProperty("--p",(au.currentTime/(au.duration||song(cur).d)*100)+"%")}try{if(navigator.mediaSession&&navigator.mediaSession.setPositionState&&isFinite(au.duration)&&(!au._ps||Date.now()-au._ps>2000)){au._ps=Date.now();navigator.mediaSession.setPositionState({duration:au.duration,position:Math.min(au.currentTime,au.duration),playbackRate:1})}}catch(e){}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
  if(timerEnd)tmTick()});
-var tmI=0,tmSel=0,AN=ls("an")!=="0",AUTOV=false,AUTOM=0;
+var tmI=0,tmSel=0,AN=ls("an")!=="0",AUTOV=false,AUTOM=0,AUTOIM=false;
 function anUI(){var l=$("anl"),b=$("anb");if(l)l.textContent=lt("自動接下一章","Auto next chapter");if(b){b.textContent=AN?lt("開","On"):lt("關","Off");b.style.opacity=AN?"1":".55"}}
-function vEnd(){var n=V.sn,hk=V.hook,s2=song(n+1);vStop();if(AN&&hk&&s2){AUTOV=true;AUTOM=s2.a?s2.n:0;location.hash="#/t/"+s2.n}}
-function autoStart(n){AUTOV=false;if(AUTOM===n){AUTOM=0;loadSong(n,true)}setTimeout(function(){var b=$("vb");if(b&&!V.on)b.onclick()},400)}
+function vEnd(){var n=V.sn,hk=V.hook,s2=song(n+1),iv=$("imv"),im=!!(iv&&/(^| )on( |$)/.test(iv.className));vStop();if(AN&&(hk||im)&&s2){AUTOV=true;AUTOIM=im;AUTOM=s2.a?s2.n:0;location.hash="#/t/"+s2.n}}
+function autoStart(n){AUTOV=false;if(AUTOM===n){AUTOM=0;loadSong(n,true)}
+ if(AUTOIM){AUTOIM=false;var s2=song(n);if(s2){try{$("imx").onclick()}catch(e){}immersive(s2,BOOKS.indexOf(s2.book));setTimeout(function(){var b=$("imvv");if(b&&!V.on)b.onclick()},500);return}}
+ setTimeout(function(){var b=$("vb");if(b&&!V.on)b.onclick()},400)}
 function tmUpd(){var tl=$("tl"),l,cs=document.querySelectorAll(".chip[data-m]"),k;if(tl){if(timerEnd){l=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));var mm=Math.floor(l/60),ss=l%60;tl.textContent=lt("⏲ 還有 "+mm+":"+(ss<10?"0":"")+ss+" 後停止","⏲ Stops in "+mm+":"+(ss<10?"0":"")+ss)}else tl.textContent=""}
  for(k=0;k<cs.length;k++)cs[k].className="chip"+(timerEnd&&parseInt(cs[k].getAttribute("data-m"),10)===tmSel?" on":"")}
 function tmTick(){if(!timerEnd)return;var left=timerEnd-Date.now();
