@@ -128,20 +128,22 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .lgrow{padding:10px 16px 0}.lgrow .lang{position:static;display:inline-flex}
 .tts{margin:6px 0 10px}.tts .btn{width:100%;padding:11px 12px;font-size:15px}.vrow{display:flex;align-items:center;gap:8px;margin-top:8px}.vrow select{flex:1;min-width:0;background:rgba(0,0,0,.08);color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:7px 6px;font-size:14px}.vrow input[type=range]{flex:1}
 .read p.vhl{background:rgba(240,197,101,.32);border-radius:8px;box-shadow:0 0 0 4px rgba(240,197,101,.32)}
+.imtx span.ivh{background:rgba(240,197,101,.38);border-radius:6px;box-shadow:0 0 0 3px rgba(240,197,101,.38)}
 </style></head><body><div id="app"></div>
 <div class="imv" id="imv"><div class="imbar"><button id="imx">✕ 關閉</button><span class="sp"></span><select id="imbl" data-nl="1"></select><button id="imt">背景</button><button id="ims">A−</button><button id="imb">A+</button></div><div class="imbody" id="imbody"><div class="imtx" id="imtx" data-nl="1"></div></div><div class="imfoot"><button id="imvv">🔊</button><button id="imp">♪ 暫停</button><span class="lb">自動捲動</span><button id="ia0">關</button><button id="ia1">慢</button><button id="ia2">中</button><button id="ia3">快</button></div></div>
 <div class="upd" id="upd">有新版本，點此更新</div>
 <div class="mini" id="mini"><a id="mt" href="#/"></a><button id="mb">▶</button></div>
 <script src="data/bible.js"></script>
 <script src="data/songs.js"></script>
+<script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.1700";
+var VER="2026.12.19.1810";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}var HK="丟並乾亂亞佈佔併來倉個們倫偉側偽備傳債傷傾僅僕價儘償兒內兩冊別刪剛剝創劃劍動務勝勞勢勵勻區卻厭厲叢吳員問啞啟喚喪單嗎嘆噴嚀嚇嚴囑國圍園圓圖團執堅報場塊塗塵墜墮墳壇壓壘壞壯壽夠夢夥奪妝姦婦媽嬌嬪嬰孌孫學宮寢實寧審寫寬寵寶將專尋對導屍層屬島崙嶺巖師帳帶幫幹幾庫廢廣張強彈彌彎彿後從復恆恥悅悶惡惱愛慘慟慾憂憊憐憑憤憫憶懇應懲懶懷懸懼戀戰戲戶拋捫捲掃掙掛揀揚換損搖搗搶摟摶摺撐撥撫撻撿擁擄擇擊擋擔據擠擰擱擴擺擾攆攏攔攙攪敗敵數斂斬斷於時晝暢暫曆曉曠曬書會東條棄楊楓業極榮槍槓樂樑標樣樹機橫檔檢櫃欄權欖歎歡歲歷歸殘殮殺毀毆氣氾決沒沖況涼淚淨淪淵減渾湧湯準溝溫滅滾滿漢漸潑潔潤澆濃濫濱瀆瀉灑災為烏無煉煙煩熱燈燒營爐爛爭爾牆牽犢狀狹猶獄獅獎獨獵獸獻現瑣瑪環璽產甦畢畫異當疊瘋瘡瘧癆癒癟癤癬癲發盜盞盡監盤眾睜瞞確碼磚祕禍禮禱禿稟種稱穀穌積穡穢穩窩窪窮窯窺竊競筆節築篩簍簫簾籃籌籠糞糧糴糶紀約紅紋納純紙紡紮細終組絆結絕絡給統絲綁經綠維網綹綽綿緊線緣編緩緬緯練緻縛縫縮縱總織繞繡繩繫繸繼續罰罵罷羅義習聖聞聯聰聲聶職聽聾肅脫脹腎腫腳腸膽臉臘臟臥臨臺與興舉舊艱荊莊莢華萊萬葉蒼蓋蓮蔥蔭蕩薩藍藥蘆蘇蘭處虛號虧螞螢蟲蠅蠍蠟蠶術衛補裝裡製複褲褻襯見規視親覺觀觸訂計討訓託記訟訪設許訴詐詛試詩詫詭話該詳誇認誘誚語誠誡誤誦說誰調諄談請論諭諸諾謀謊謎謗謙講謝謠謹證譏識譜譯議護讀變讓讚豈豎豐豬貓貞負財貢貧貨貪責貴買貸費貼賀賂賄賊賜賞賠賣賤質賽贖趕跡蹟車軋軍軛軟較載輕輛輝輪輯轄轉轟辦辭農這連進遊運過達違遜遞遠適遲遷選遺邁還邊鄉鄰醜醫釀釋釘針釧鈕鈴鉛鉤銀銅鋪鋼錄錐錘錢錫錯鍊鍋鍤鍬鍼鎖鎧鎮鏟鏡鏨鐘鐮鐲鐵鐺鑄鑒鑲鑿長門閂閃閉開閒間閤閹闊闖關陣陰陳陽隊階隨險隱隻雖雙雛雜離難雲電霧靈靜韋響頁頂項順須頌預頑頓領頭頸題額顏願顛類顧顫顯風颳飄飛飢飯飲飽飾餅養餓餘餵饑饒馬馱駐駒駕駝駭駱騎騙騰騸驕驗驚驢髒體髮鬆鬍鬚鬢鬥鬧鬨鬮魚魯鮮鱗鳥鳩鴉鴕鴞鴟鴻鴿鵜鵪鵰鶉鶘鶴鶿鷂鷙鷥鷹鷺鸇鸕鸛鹵鹽麗麥麵麼黃點黨齊齒龍",HV="丢并干乱亚布占并来仓个们伦伟侧伪备传债伤倾仅仆价尽偿儿内两册别删刚剥创划剑动务胜劳势励匀区却厌厉丛吴员问哑启唤丧单吗叹喷咛吓严嘱国围园圆图团执坚报场块涂尘坠堕坟坛压垒坏壮寿够梦伙夺妆奸妇妈娇嫔婴娈孙学宫寝实宁审写宽宠宝将专寻对导尸层属岛仑岭岩师帐带帮干几库废广张强弹弥弯佛后从复恒耻悦闷恶恼爱惨恸欲忧惫怜凭愤悯忆恳应惩懒怀悬惧恋战戏户抛扪卷扫挣挂拣扬换损摇捣抢搂抟折撑拨抚挞捡拥掳择击挡担据挤拧搁扩摆扰撵拢拦搀搅败敌数敛斩断于时昼畅暂历晓旷晒书会东条弃杨枫业极荣枪杠乐梁标样树机横档检柜栏权榄叹欢岁历归残殓杀毁殴气泛决没冲况凉泪净沦渊减浑涌汤准沟温灭滚满汉渐泼洁润浇浓滥滨渎泻洒灾为乌无炼烟烦热灯烧营炉烂争尔墙牵犊状狭犹狱狮奖独猎兽献现琐玛环玺产苏毕画异当叠疯疮疟痨愈瘪疖癣癫发盗盏尽监盘众睁瞒确码砖秘祸礼祷秃禀种称谷稣积穑秽稳窝洼穷窑窥窃竞笔节筑筛篓箫帘篮筹笼粪粮籴粜纪约红纹纳纯纸纺扎细终组绊结绝络给统丝绑经绿维网绺绰绵紧线缘编缓缅纬练致缚缝缩纵总织绕绣绳系䍁继续罚骂罢罗义习圣闻联聪声聂职听聋肃脱胀肾肿脚肠胆脸腊脏卧临台与兴举旧艰荆庄荚华莱万叶苍盖莲葱荫荡萨蓝药芦苏兰处虚号亏蚂萤虫蝇蝎蜡蚕术卫补装里制复裤亵衬见规视亲觉观触订计讨训托记讼访设许诉诈诅试诗诧诡话该详夸认诱诮语诚诫误诵说谁调谆谈请论谕诸诺谋谎谜谤谦讲谢谣谨证讥识谱译议护读变让赞岂竖丰猪猫贞负财贡贫货贪责贵买贷费贴贺赂贿贼赐赏赔卖贱质赛赎赶迹迹车轧军轭软较载轻辆辉轮辑辖转轰办辞农这连进游运过达违逊递远适迟迁选遗迈还边乡邻丑医酿释钉针钏钮铃铅钩银铜铺钢录锥锤钱锡错炼锅锸锹针锁铠镇铲镜錾钟镰镯铁铛铸鉴镶凿长门闩闪闭开闲间合阉阔闯关阵阴陈阳队阶随险隐只虽双雏杂离难云电雾灵静韦响页顶项顺须颂预顽顿领头颈题额颜愿颠类顾颤显风刮飘飞饥饭饮饱饰饼养饿余喂饥饶马驮驻驹驾驼骇骆骑骗腾骟骄验惊驴脏体发松胡须鬓斗闹哄阄鱼鲁鲜鳞鸟鸠鸦鸵鸮鸱鸿鸽鹈鹌雕鹑鹕鹤鹚鹞鸷鸶鹰鹭鹯鸬鹳卤盐丽麦面么黄点党齐齿龙";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}var HK="丟並乾亂亞佈佔併來倉個們倫偉側偽備傳債傷傾僅僕價儘償優兒內兩冊別刪則剛剝創劃劍動務勝勞勢勵勻區卻厭厲參叢吳員唸問啞啟喚喪單嗎嘆噴嚀嚇嚴囑國圍園圓圖團執堅報場塊塗塵墜墮墳壇壓壘壞壯壽夠夢夥奪妝姦婦媽嬌嬪嬰孌孫學宮寢實寧審寫寬寵寶將專尋對導屍層屬島崙嶺巖師帳帶幫幹幾庫廢廣張強彈彌彎彿後從復恆恥悅悶惡惱愛慘慟慮慾憂憊憐憑憤憫憶懇應懲懶懷懸懼戀戰戲戶拋捨捫捲掃掙掛揀揚換損搖搗搶摟摶摺撐撥撫撻撿擁擄擇擊擋擔據擠擰擱擴擺擾攆攏攔攙攜攪敗敵數斂斬斷於時晝暢暫曆曉曠曬書會東條棄楊楓業極榮構槍槓樂樑標樣樹機橫檔檢櫃欄權欖歎歡歲歷歸殘殮殺毀毆氣氾決沒沖況涼淚淨淪淵減渾湧湯準溝溫滅滾滿漢漸潑潔潤澆濃濫濱瀆瀉灑灣災為烏無煉煙煩熱燈燒營爐爛爭爾牆牽犢犧狀狹猶獄獅獎獨獵獸獻現瑣瑪環璽產甦畢畫異當疊瘋瘡瘧癆癒癟癤癬癲發盜盞盡監盤眾睜瞞確碼磚祕禍禮禱禿稅稟種稱穀穌積穡穢穩窩窪窮窯窺竊競筆節築篩簍簡簫簾籃籌籠糞糧糴糶紀約紅紋納純紙紡紮細紹終組絆結絕絡給統絲綁經綠維網綹綽綿緊線緣編緩緬緯練緻縛縫縮縱總織繞繡繩繫繸繼續罰罵罷羅義習聖聞聯聰聲聶職聽聾肅脫脹腎腫腳腸膽臉臘臟臥臨臺與興舉舊艱荊莊莢華萊萬葉蒼蓋蓮蔥蔭蕩薩藍藥蘆蘇蘭處虛號虧蝸螞螢蟲蠅蠍蠟蠶術衛補裝裡製複褲褻襯見規視親覺觀觸訂計討訓託記訟訪設許訴詐詛詞試詩詫詭話該詳誇認誘誚語誠誡誤誦說誰調諄談請論諭諸諾謀謊謎謗謙講謝謠謹證譏識譜譯議護讀變讓讚豈豎豐豬貓貞負財貢貧貨貪責貴買貸費貼賀賂賄賊賜賞賠賣賤質賺賽贖趕跡蹟車軋軍軛軟較載輕輛輝輩輪輯轄轉轟辦辭農這連進遊運過達違遜遞遠適遲遷選遺邁還邊邏鄉鄰醜醫釀釋釘針釧鈕鈴鉛鉤銀銅銜鋪鋼錄錐錘錢錫錯鍊鍋鍤鍬鍼鎖鎧鎮鏟鏡鏨鐘鐮鐲鐵鐺鑄鑒鑲鑿長門閂閃閉開閒間閤閹闊闖關陣陰陳陸陽隊階際隨險隱隻雖雙雛雜離難雲電霧靈靜韋響頁頂項順須頌預頑頓領頭頸題額顏願顛類顧顫顯風颳飄飛飢飯飲飽飾餅養餓餘餵饑饒馬馱駐駒駕駝駭駱騎騙騰騸驕驗驚驢髒體髮鬆鬍鬚鬢鬥鬧鬨鬮魚魯鮮鱗鳥鳩鴉鴕鴞鴟鴻鴿鵜鵪鵰鶉鶘鶴鶿鷂鷙鷥鷹鷺鸇鸕鸛鹵鹽麗麥麵麼黃點黨齊齒龍",HV="丢并干乱亚布占并来仓个们伦伟侧伪备传债伤倾仅仆价尽偿优儿内两册别删则刚剥创划剑动务胜劳势励匀区却厌厉参丛吴员念问哑启唤丧单吗叹喷咛吓严嘱国围园圆图团执坚报场块涂尘坠堕坟坛压垒坏壮寿够梦伙夺妆奸妇妈娇嫔婴娈孙学宫寝实宁审写宽宠宝将专寻对导尸层属岛仑岭岩师帐带帮干几库废广张强弹弥弯佛后从复恒耻悦闷恶恼爱惨恸虑欲忧惫怜凭愤悯忆恳应惩懒怀悬惧恋战戏户抛舍扪卷扫挣挂拣扬换损摇捣抢搂抟折撑拨抚挞捡拥掳择击挡担据挤拧搁扩摆扰撵拢拦搀携搅败敌数敛斩断于时昼畅暂历晓旷晒书会东条弃杨枫业极荣构枪杠乐梁标样树机横档检柜栏权榄叹欢岁历归残殓杀毁殴气泛决没冲况凉泪净沦渊减浑涌汤准沟温灭滚满汉渐泼洁润浇浓滥滨渎泻洒湾灾为乌无炼烟烦热灯烧营炉烂争尔墙牵犊牺状狭犹狱狮奖独猎兽献现琐玛环玺产苏毕画异当叠疯疮疟痨愈瘪疖癣癫发盗盏尽监盘众睁瞒确码砖秘祸礼祷秃税禀种称谷稣积穑秽稳窝洼穷窑窥窃竞笔节筑筛篓简箫帘篮筹笼粪粮籴粜纪约红纹纳纯纸纺扎细绍终组绊结绝络给统丝绑经绿维网绺绰绵紧线缘编缓缅纬练致缚缝缩纵总织绕绣绳系䍁继续罚骂罢罗义习圣闻联聪声聂职听聋肃脱胀肾肿脚肠胆脸腊脏卧临台与兴举旧艰荆庄荚华莱万叶苍盖莲葱荫荡萨蓝药芦苏兰处虚号亏蜗蚂萤虫蝇蝎蜡蚕术卫补装里制复裤亵衬见规视亲觉观触订计讨训托记讼访设许诉诈诅词试诗诧诡话该详夸认诱诮语诚诫误诵说谁调谆谈请论谕诸诺谋谎谜谤谦讲谢谣谨证讥识谱译议护读变让赞岂竖丰猪猫贞负财贡贫货贪责贵买贷费贴贺赂贿贼赐赏赔卖贱质赚赛赎赶迹迹车轧军轭软较载轻辆辉辈轮辑辖转轰办辞农这连进游运过达违逊递远适迟迁选遗迈还边逻乡邻丑医酿释钉针钏钮铃铅钩银铜衔铺钢录锥锤钱锡错炼锅锸锹针锁铠镇铲镜錾钟镰镯铁铛铸鉴镶凿长门闩闪闭开闲间合阉阔闯关阵阴陈陆阳队阶际随险隐只虽双雏杂离难云电雾灵静韦响页顶项顺须颂预顽顿领头颈题额颜愿颠类顾颤显风刮飘飞饥饭饮饱饰饼养饿余喂饥饶马驮驻驹驾驼骇骆骑骗腾骟骄验惊驴脏体发松胡须鬓斗闹哄阄鱼鲁鲜鳞鸟鸠鸦鸵鸮鸱鸿鸽鹈鹌雕鹑鹕鹤鹚鹞鸷鸶鹰鹭鹯鸬鹳卤盐丽麦面么黄点党齐齿龙";
 
 var L=ls("L");if(L!=="hant"&&L!=="hans"&&L!=="en"){var nl=(navigator.language||"zh-TW");L=nl.indexOf("zh")===0?(/CN|SG|Hans/i.test(nl)?"hans":"hant"):"en"}
 var HM={};(function(){for(var i=0;i<HK.length;i++)HM[HK.charAt(i)]=HV.charAt(i)})();
@@ -160,12 +162,23 @@ function ens(t){var k=t.replace(/^\s+|\s+$/g,"");if(EXACT.hasOwnProperty(k))retu
  for(var i=0;i<SUB.length;i++)if(t.indexOf(SUB[i][0])>-1)t=t.split(SUB[i][0]).join(SUB[i][1]);
  return t.replace(/　/g,"  ")}
 function locText(n){if(nlOK(n))return;var cur=n.nodeValue,o;if(n._t!==undefined&&cur===n._t)o=n._o;else{o=cur;n._o=cur}
- var r=L==="hans"?hs(o):L==="en"?ens(o):o;n._t=r;if(r!==cur)n.nodeValue=r}
+ var r=UL?uiX(o):L==="hans"?hs(o):L==="en"?ens(o):o;n._t=r;if(r!==cur)n.nodeValue=r}
 function locWalk(root){if(root.nodeType===3){locText(root);return}if(root.nodeType!==1)return;var tg=root.tagName;if(tg==="SCRIPT"||tg==="STYLE")return;var w=document.createTreeWalker(root,4,null,false),n,a=[];while((n=w.nextNode()))a.push(n);for(var i=0;i<a.length;i++)locText(a[i])}
 var obs=null;function obsOn(){if(window.MutationObserver){obs=new MutationObserver(function(ms){obs.disconnect();var i,j;for(i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData"){if(m.target._t===undefined||m.target.nodeValue!==m.target._t)locText(m.target)}else for(j=0;j<m.addedNodes.length;j++)locWalk(m.addedNodes[j])}obs.observe(document.body,{childList:true,subtree:true,characterData:true})});obs.observe(document.body,{childList:true,subtree:true,characterData:true})}}
-function locAll(){if(obs)obs.disconnect();locWalk(document.body);if(obs)obs.observe(document.body,{childList:true,subtree:true,characterData:true});document.title=L==="en"?"321 Bible Reading Music":(L==="hans"?hs("321 讀經音樂"):"321 讀經音樂");document.documentElement.lang=L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant")}
+function locAll(){if(obs)obs.disconnect();locWalk(document.body);if(obs)obs.observe(document.body,{childList:true,subtree:true,characterData:true});document.title=UL?UITR.T[UL][0]:L==="en"?"321 Bible Reading Music":(L==="hans"?hs("321 讀經音樂"):"321 讀經音樂");document.documentElement.lang=L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant")}
 function sf(s,k){if(L==="en"&&s.e&&s.e[k]!==undefined)return s.e[k];if(L==="hans"&&s.h&&s.h[k]!==undefined)return s.h[k];return s[k]}
 var BL=ls("BL")||"ui";var BTK={};(function(){for(var i=0;i<BTL.length;i++)BTK[BTL[i][0]]=BTL[i]})();if(BL!=="ui"&&BL!=="hant"&&BL!=="hans"&&BL!=="en"&&!BTK[BL])BL="ui";
+var L0=L,UL="",UK={};(function(){for(var i=0;i<UITR.K.length;i++)UK[UITR.K[i]]=i})();
+function applyBL(){UL="";L=L0;if(BL==="hant"||BL==="hans"||BL==="en")L=BL;else if(BTK[BL]&&UITR.T[BL]){UL=BL;L="en"}
+ try{document.documentElement.lang=UL||(L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant"))}catch(e){}}
+function uiX(o){var T=UITR.T[UL],m=/^(\s*(?:▶|‹|🔊|■|☀|✕|♪)?\s*)([\s\S]*?)(\s*›?\s*)$/.exec(o),k=m[2],i=UK[k],r;
+ if(i!==undefined&&T[i])return m[1]+T[i]+m[3];
+ if((r=/^(\d+) 卷$/.exec(k)))return r[1]+" "+T[19];
+ if((r=/^(\d+(?:–\d+)?) 章$/.exec(k)))return T[20]+" "+r[1];
+ if((r=/^可聽 (\d+\/\d+)$/.exec(k)))return T[15]+" "+r[1];
+ if((r=/^第 (\d+) 首$/.exec(k)))return "#"+r[1];
+ return ens(o)}
+applyBL();
 function tk(){return BL==="ui"?L:BL}
 function TD(){var k=tk();if(k==="hant")return window.TORAH;if(k==="hans")return window.TORAHHANS;if(k==="en")return window.TORAHEN;return window.BT&&BT[k]&&BT[k].law}
 function tRtl(){var k=tk();return !!(BTK[k]&&BTK[k][2]===1)}
@@ -178,12 +191,194 @@ function blOpts(sel){var o=[["ui",lz("跟隨介面語言")],["hant",lz("繁體�
  for(i=0;i<BTL.length;i++)o.push([BTL[i][0],BTL[i][1]]);
  for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(o[i][0]===BL?" selected":"")+'>'+esc(o[i][1])+'</option>';
  sel.innerHTML=h;sel.setAttribute("data-nl","1")}
-function blBind(sel,cb){blOpts(sel);sel.onchange=function(){BL=sel.value;ls("BL",BL);var o=document.querySelectorAll("select[data-nl]"),i;for(i=0;i<o.length;i++)if(o[i]!==sel)o[i].value=BL;if(!TD())loadTorah(cb);cb()}}
+function blBind(sel,cb){blOpts(sel);sel.onchange=function(){BL=sel.value;ls("BL",BL);applyBL();locAll();var o=document.querySelectorAll("select[data-nl]"),i;for(i=0;i<o.length;i++)if(o[i]!==sel)o[i].value=BL;if(!TD())loadTorah(cb);cb()}}
 function loadTorah(cb){if(TD()){cb();return}var sc=document.createElement("script");var k=tk();sc.src=k==="en"?"data/torah_en.js":(k==="hans"?"data/torah_hans.js":(k==="hant"?"data/torah.js":"data/bt/"+k+".law.js"));sc.onload=cb;document.body.appendChild(sc)}
 function blOptH(){var h='<option value="ui"'+(BL==="ui"?" selected":"")+'>🌐 '+(L==="en"?"Auto":lz("自動"))+'</option>',o=[["hant","繁體 和合本"],["hans","简体 和合本"],["en","English WEB"]],i;
  for(i=0;i<BTL.length;i++)o.push([BTL[i][0],BTL[i][1]]);
  for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(o[i][0]===BL?" selected":"")+'>'+esc(o[i][1])+'</option>';return h}
-function lgH(){return '<div class="lang" id="lg"><button data-l="hant" class="'+(L==="hant"?"on":"")+'">繁</button><button data-l="hans" class="'+(L==="hans"?"on":"")+'">简</button><button data-l="en" class="'+(L==="en"?"on":"")+'">EN</button><select class="lgsel" data-nl="1" aria-label="Bible language">'+blOptH()+'</select></div>'}
+function lgH(){return '<div class="lang" id="lg"><button data-l="hant" class="'+(L==="hant"?"on":"")+'">繁</button><button data-l="hans" class="'+(L==="hans"?"on":"")+'">简</button><button data-l="en" class="'+(L==="en"&&!UL?"on":"")+'">EN</button><select class="lgsel" data-nl="1" aria-label="Bible language">'+blOptH()+'</select></div>'}
+
+var TTS_FIX_MORE = [
+  [/(與主|與神|與祂|與他|與你|與我|一起|彼此|同心)同行/g, '$1同形'], [/(与主|与神|与祂|与他|与你|与我|一起|彼此|同心)同行/g, '$1同形'],
+  [/重生/g, '蟲生'], [/重擔/g, '眾擔'], [/重担/g, '众担'],
+  [/差遣/g, '拆遣'], [/差派/g, '拆派'], [/差役/g, '拆役'], [/([主神祂他])差([人我你])/g, '$1拆$2'],
+  [/背起/g, '揹起'], [/背負/g, '揹負'], [/背负/g, '揹负'], [/背著/g, '揹著'], [/背着/g, '揹着'],
+  [/得著/g, '得着'],
+  [/數算/g, '鼠算'], [/數到/g, '鼠到'], [/數一數/g, '鼠一鼠'], [/数算/g, '鼠算'], [/数到/g, '鼠到'], [/数一数/g, '鼠一鼠'],
+  [/朝拜/g, '潮拜'], [/朝见/g, '潮见'],
+  [/(長者|長輩|長進|長出|長執|成長|生長|年長|師長|兄長)/g, function(m){return m.replace('長', '掌')}],
+  [/(长者|长辈|长进|长出|长执|成长|生长|年长|师长|兄长|长老|长子|家长|长大)/g, function(m){return m.replace('长', '掌')}],
+  [/([組團校部首夫牧區會社])長/g, '$1掌'], [/([组团校部首夫牧区会社])长/g, '$1掌'],
+  [/行傳/g, '行賺'], [/傳記/g, '賺記'], [/行传/g, '行赚'], [/传记/g, '赚记'],
+  [/好施/g, '耗施'], [/年少/g, '年紹'],
+  [/行为/g, '行围'], [/为大/g, '围大'], [/教会/g, '叫会'], [/传道/g, '船道'],
+  [/应当/g, '英当'], [/应许/g, '英许'], [/相应/g, '相映'], [/种子/g, '肿子'], [/中间/g, '衷间'], [/分开/g, '芬开']
+];
+var TTS_FIX = [
+  [/長老/g, '掌老'], [/長子/g, '掌子'], [/家長/g, '家掌'], [/長大/g, '掌大'],
+  [/行為/g, '行圍'], [/為大/g, '圍大'], [/中了/g, '衷了'],
+  [/教會/g, '叫會'], [/傳道/g, '船道'], [/朝見/g, '潮見'],
+  [/應當/g, '英當'], [/應許/g, '英許'], [/相應/g, '相映'],
+  [/看守/g, '刊守'], [/種子/g, '腫子'], [/中間/g, '衷間'],
+  [/分開/g, '芬開'],           // 分：這裡要唸 fēn（分開），不是 fèn
+  /* 使用者回報：創世記8章「乾了」「鴿子」都唸錯。逐字掃過全本聖經（繁體5個檔案）核對：
+     「乾」全本共221次，全部都是「乾燥／枯乾／乾淨／乾渴…」這種唸 gān 的用法，沒有一次
+     是「乾坤」那種唸 qián 的用法（零例外，不用另外分情況）——這個字不常用，TTS容易照
+     「乾坤」的音誤讀成 qián，用常見同音字「甘」強制唸對。
+     「鴿」全本共45次，全部都是「鴿子／雛鴿」這種鳥，唸 gē；這個字的聲符是「合」(hé)，
+     TTS容易照聲符誤讀成 hé，用常見同音字「哥」強制唸對。
+     （這兩個字繁簡分屬不同碼位：簡體版對應的是「干」「鸽」，「干」本身就是常用字沒有
+     誤讀風險不用修；「鸽」使用者沒有回報過，先不動，之後真的回報再比照這裡加。） */
+  [/乾/g, '甘'], [/鴿/g, '哥']
+].concat(TTS_FIX_MORE);
+/* 「地」這個字有兩種讀音：當名詞（大地／土地／地方…）要唸 dì；
+   接在疊字形容詞或副詞後面、修飾後面動詞的「地」結構助詞（大大地、漸漸地、不住地…）要唸輕聲 de。
+   使用者回報好幾處 dì 被唸成了 de（「地發生」「地必為…受咒詛」「從地裡得吃的」…），
+   逐字加進 TTS_FIX 補不完──實際統計全本聖經「地」字出現 4683 次，其中唸 de 的疊字/副詞
+   用法只佔約一成（541次），dì（名詞）佔約九成，所以整段邏輯反過來做：預設全部強制唸 dì，
+   只有匹配到「疊字＋地」（大大地、遠遠地…，中文形容詞疊字是固定用法，結構上不會跟地名/名詞混淆）
+   或下面這個副詞清單（掃過全本聖經逐一核對過例句）的才保留原本的「地」讓 TTS 唸 de。
+   TTS_DE_OVERRIDE 是掃出來的兩個例外──「加利利地」（地名 Galilee）、「迦南南地」（南地＝
+   尼革夫地區的地名）剛好疊字規則會誤判成「利利地」「南南地」的疊字副詞，要先排除。
+   以後如果又抓到 dì／de 讀錯，優先考慮：是不是新的疊字或副詞用法要加進 TTS_DE_KEEP，
+   還是新的地名剛好疊字巧合要加進 TTS_DE_OVERRIDE，不要回頭去改這個開關的方向。 */
+var TTS_DE_OVERRIDE = [/加利利地/g, /迦南南地/g];
+var TTS_DE_KEEP = ['不住','合意','一味','何等','再三','極力','確實','無故','四次','加倍','殷勤',
+                      '樂意','同音','盡性','竭力','盡力','非常','不斷','分外','一直','成群','自語',
+                      '據實','急促','無理','無懼','無事','多方','戰兢','這樣','怎樣','同樣','照樣'];
+var TTS_DE_KEEP_RE = new RegExp('(' + TTS_DE_KEEP.join('|') + ')地', 'g');
+function ttsDiFix(s){
+  var MARK = '\u0001';
+  TTS_DE_OVERRIDE.forEach(function(re){ s = s.replace(re, function(m){return m.replace('地', '第')}); });
+  s = s.replace(/([一-龥])\1地/g, function(m, c){return c + c + MARK});           // 疊字＋地：保留 de（大大地、漸漸地…）
+  s = s.replace(/([〇一二三四五六七八九十百千兩幾])(.)[〇一二三四五六七八九十百千兩幾]\2地/g,
+    function(m, a, b){return m.slice(0, -1) + MARK});                                     // 數字＋量詞重疊＋地：保留 de（一對一對地、一次兩次地…）
+  s = s.replace(TTS_DE_KEEP_RE, function(m, w){return w + MARK});                         // 副詞清單＋地：保留 de
+  s = s.replace(/地/g, '第');                                                // 其餘一律強制 dì
+  return s.replace(new RegExp(MARK, 'g'), '地');
+}
+/* 「長」在「長＋數字＋肘／尺…度量衡單位」這種描述尺寸的地方（要長三百肘、長二十肘），
+   要唸長度的長（ㄔㄤˊ），不是族長／官長那種頭銜的長（ㄓㄤˇ）——使用者回報「要長三百肘」
+   （創世記6:15方舟的尺寸）唸錯了。
+   跟「地」字同一套方法：先掃過全本聖經驗證，全本「長」後面緊接數字的用法共96次，其中
+   89次後面接著肘／尺／丈／寸／虎口／竿等度量衡單位，全部是描述長度（要唸ㄔㄤˊ）；
+   另外7次（千夫長、百夫長、族長二十二人、祭司長十二人、官長一百五十人、膳長二人、
+   總長三人）後面接的是「人」，是頭銜＋人數不是長度——這條規則要求數字後面要緊接
+   度量衡單位才觸發，天然排除了這7個，不用另外列清單。 */
+var TTS_CHANG_RE = /長(?=[〇一二三四五六七八九十百千萬兩幾]+(?:肘|尺|丈|寸|虎口|竿|掌))/g;
+function ttsChangFix(s){ return s.replace(TTS_CHANG_RE, '常'); }
+
+var PRON321 = (function () {
+  'use strict';
+  var NUM = '[〇零一二三四五六七八九十百千萬万兩两幾几]+';
+  var UNIT = '(?:肘|尺|丈|寸|虎口|竿|掌|里|步)';
+  function R(s) { return new RegExp(s, 'g'); }
+  /* [pattern, 替代] —— 繁、简各一條（同形的只寫一次） */
+  var SHARED = [
+    /* 重 chóng／zhòng */
+    [R('重生'), '蟲生'], [R('重新'), '蟲新'], [R('重建'), '蟲建'],
+    [R('重擔'), '眾擔'], [R('重担'), '众担'],
+    /* 長 zhǎng：職稱、成長；長＋數字＋度量衡 cháng */
+    [R('長(?=' + NUM + UNIT + ')'), '常'], [R('长(?=' + NUM + UNIT + ')'), '常'],
+    [R('長(老|子|大|進|輩|執)'), '掌$1'],
+    [R('长(老|子|大|进|辈|执)'), '掌$1'],
+    [R('(成|生|年|家|族|官|兄|師|师|首|牧|夫|組|组|團|团|校|部|區|区|社)(長|长)(?![久遠远存期])'), '$1掌'],
+    /* 差 chāi */
+    [R('差(遣|派|役)'), '拆$1'],
+    [R('([主神祂他我])差(?=[人你我他門门使])'), '$1拆'],
+    /* 得著 dé zhuó */
+    [R('得[著着](?![急涼凉迷火慌])'), '得酌'],
+    /* 為 wèi：為主而活、為人禱告…（「成為」「以…為主」不在這些組合裡） */
+    [R('(^|[^成作行認认稱称以視视])([為为])(?=(?:主|神|祂|基督|耶穌|耶稣)(?:而活|而死|作工|做工|擺上|摆上|受苦|犧牲|牺牲|捨命|舍命|捨己|舍己|發熱心|发热心))'), '$1衛'],
+    [R('([為为])(?=(?:人|別人|别人|眾人|众人|你|你們|你们|我們|我们|他們|他们|弟兄姊妹)(?:禱告|祷告|代禱|代祷|代求|捨命|舍命))'), '衛'],
+    /* 給 jǐ */
+    [R('(供|補|补)[給给]'), '$1己'], [R('[給给]予'), '己予'],
+    /* 應 yìng／yīng */
+    [R('應許'), '映許'], [R('应许'), '映许'], [R('應驗'), '映驗'], [R('应验'), '映验'],
+    [R('應當'), '英當'], [R('应当'), '英当'],
+    /* 傳 chuán／zhuàn */
+    [R('傳道'), '船道'], [R('传道'), '船道'],
+    [R('(行|自)傳'), '$1賺'], [R('(行|自)传'), '$1赚'], [R('傳記'), '賺記'], [R('传记'), '赚记'],
+    /* 專名與聖經特殊詞 */
+    [R('沒藥'), '莫藥'], [R('没药'), '莫药'],
+    [R('嗎哪'), '馬哪'], [R('吗哪'), '马哪'],
+    [R('撒種'), '撒腫'], [R('撒种'), '撒肿'],
+    [R('撒但'), '仨但'],
+    [R('數一數'), '鼠一鼠'], [R('数一数'), '鼠一鼠'],
+    [R('數(點|算)'), '鼠$1'], [R('数(点|算)'), '鼠$1'],
+    [R('參孫'), '餐孫'], [R('参孙'), '餐孙'],
+    [R('阿們'), '阿門'], [R('阿们'), '阿门'],
+    [R('冠冕'), '官冕'],
+    [R('朝(見|拜)'), '潮$1'], [R('朝(见|拜)'), '潮$1'],
+    [R('背(起|負|负)'), '揹$1'],
+    [R('看守'), '刊守'],
+    [R('說客'), '稅客'], [R('说客'), '税客'],
+    [R('年少'), '年紹'], [R('(^|[^多不減减缺很太至最])少年'), '$1紹年'],
+    [R('盛(滿|满)'), '成$1'],
+    [R('([一兩两三那這这])宿(?![舍])'), '$1朽'],
+    [R('乾(?!坤)'), '甘'],
+    [R('鴿'), '哥']
+  ];
+  /* 臺灣國語（繁體介面＋大陸口音語音） */
+  var TW = [
+    [R('[說说]服'), '稅服'], [R('[遊游][說说]'), '遊稅'],
+    [R('期'), '奇'], [R('企'), '器'],
+    [R('[危微]'), '圍'], [R('寂'), '疾'],
+    [R('(^|[^人])[質质]'), '$1直'],
+    [R('[暫暂]'), '站'], [R('[攜携]'), '西'], [R('曝'), '瀑'],
+    [R('垃圾'), '樂色'], [R('[蝸蜗]'), '瓜'],
+    [R('[結结]果子'), '節果子']
+  ];
+  /* 普通話（简体介面＋臺灣口音語音）——講義 App 在简体模式送出的可能仍是繁體原文，所以兩種字形都要認 */
+  var CN = [
+    [R('期'), '七'], [R('企'), '起'],
+    [R('[危微]'), '威'], [R('寂'), '寄'],
+    [R('(^|[^人])[质質]'), '$1至'],
+    [R('[暂暫]'), '赞'], [R('[携攜]'), '鞋'], [R('曝光'), '爆光'],
+    [R('垃圾'), '拉鸡'], [R('[蜗蝸]'), '窝']
+  ];
+  function run(list, s) {
+    for (var i = 0; i < list.length; i++) s = s.replace(list[i][0], list[i][1]);
+    return s;
+  }
+  /* std：'tw'（臺灣國語）或 'cn'（普通話）；voice：語音名稱（zh-TW-… / zh-CN-…）或語系 */
+  function fix(s, std, voice) {
+    s = String(s == null ? '' : s);
+    if (!/[㐀-鿿]/.test(s)) return s;            // 英文不動
+    s = run(SHARED, s);
+    var v = String(voice || '');
+    var vTW = /zh[-_]TW|zh[-_]HK/i.test(v), vCN = /zh[-_]CN|cmn/i.test(v);
+    if (std === 'tw' && vCN) s = run(TW, s);
+    else if (std === 'cn' && vTW) s = run(CN, s);
+    return s;
+  }
+  /* 裝置內建語音（speechSynthesis）也走同一套 */
+  var stdNow = function () { return 'tw'; };
+  function hookNative(getStd) {
+    if (getStd) stdNow = getStd;
+    try {
+      var ss = window.speechSynthesis;
+      if (!ss || ss.__pron) return;
+      var sp = ss.speak.bind(ss);
+      ss.speak = function (u) {
+        try { if (u && u.text) u.text = fix(u.text, stdNow(), u.lang || ''); } catch (e) {}
+        return sp(u);
+      };
+      ss.__pron = 1;
+    } catch (e) {}
+  }
+  /* 只做兩岸差異那一段（給已經自己套過共用規則的引擎用，例如創世記的 TTS321） */
+  function fixDiff(s, std, voice) {
+    s = String(s == null ? '' : s);
+    var v = String(voice || '');
+    if (std === 'tw' && /zh[-_]CN|cmn/i.test(v)) return run(TW, s);
+    if (std === 'cn' && /zh[-_]TW|zh[-_]HK/i.test(v)) return run(CN, s);
+    return s;
+  }
+  return { fix: fix, fixDiff: fixDiff, hookNative: hookNative, SHARED: SHARED, TW: TW, CN: CN };
+})();
+
+
 
 var TTS_API="https://azure-tts.spch321.workers.dev",VOICES={"zh":[["雲哲","zh-TW-YunJheNeural"],["曉臻","zh-TW-HsiaoChenNeural"],["曉雨","zh-TW-HsiaoYuNeural"]],"zs":[["云帆","zh-CN-Yunfan:DragonHDLatestNeural"],["晓辰","zh-CN-Xiaochen:DragonHDLatestNeural"],["云哲","zh-TW-YunJheNeural"]],"en":[["Andrew","en-US-AndrewNeural"],["Emma","en-US-EmmaNeural"],["Brian","en-US-BrianNeural"]],"ru":[["Svetlana","ru-RU-SvetlanaNeural"],["Dmitry","ru-RU-DmitryNeural"]],"it":[["Elsa","it-IT-ElsaNeural"],["Diego","it-IT-DiegoNeural"]],"de":[["Katja","de-DE-KatjaNeural"],["Conrad","de-DE-ConradNeural"]],"fr":[["Denise","fr-FR-DeniseNeural"],["Henri","fr-FR-HenriNeural"]],"es":[["Dalia","es-MX-DaliaNeural"],["Jorge","es-MX-JorgeNeural"],["Elvira","es-ES-ElviraNeural"]],"ceb":[["Angelo","fil-PH-AngeloNeural"],["Blessica","fil-PH-BlessicaNeural"]],"ne":[["Hemkala","ne-NP-HemkalaNeural"],["Sagar","ne-NP-SagarNeural"]],"hi":[["Madhur","hi-IN-MadhurNeural"],["Swara","hi-IN-SwaraNeural"]],"bn":[["Nabanita","bn-BD-NabanitaNeural"],["Pradeep","bn-BD-PradeepNeural"]],"uk":[["Polina","uk-UA-PolinaNeural"],["Ostap","uk-UA-OstapNeural"]],"am":[["Mekdes","am-ET-MekdesNeural"],["Ameha","am-ET-AmehaNeural"]],"ta":[["Pallavi","ta-IN-PallaviNeural"],["Valluvar","ta-IN-ValluvarNeural"]],"sw":[["Zuri","sw-KE-ZuriNeural"],["Rafiki","sw-KE-RafikiNeural"]],"fa":[["Dilara","fa-IR-DilaraNeural"],["Farid","fa-IR-FaridNeural"]],"pt":[["Francisca","pt-BR-FranciscaNeural"],["Antonio","pt-BR-AntonioNeural"]],"el":[["Athina","el-GR-AthinaNeural"],["Nestoras","el-GR-NestorasNeural"]],"he":[["Avri","he-IL-AvriNeural"],["Hila","he-IL-HilaNeural"]],"ar":[["Hamed","ar-SA-HamedNeural"],["Zariyah","ar-SA-ZariyahNeural"]],"th":[["Niwat","th-TH-NiwatNeural"],["Premwadee","th-TH-PremwadeeNeural"]],"vi":[["Nam Minh","vi-VN-NamMinhNeural"],["Hoài My","vi-VN-HoaiMyNeural"]],"my":[["Thiha","my-MM-ThihaNeural"],["Nilar","my-MM-NilarNeural"]],"tl":[["Angelo","fil-PH-AngeloNeural"],["Blessica","fil-PH-BlessicaNeural"]],"id":[["Ardi","id-ID-ArdiNeural"],["Gadis","id-ID-GadisNeural"]],"ja":[["ケイタ","ja-JP-KeitaNeural"],["ナナミ","ja-JP-NanamiNeural"],["ダイチ","ja-JP-DaichiNeural"]],"ko":[["인준","ko-KR-InJoonNeural"],["선희","ko-KR-SunHiNeural"]]};
 var MV=parseFloat(ls("mv")||"0.22");if(!(MV>=0&&MV<=0.6))MV=0.22;
@@ -197,23 +392,40 @@ function vList(){return VOICES[vKey()]||VOICES.en}
 function vVoice(){var l=vList(),i=parseInt(ls("vc_"+vKey())||"0",10);if(!(i>=0&&i<l.length))i=0;return l[i][1]}
 function vRate(){var r=parseFloat(ls("vrate")||"1");return (r===0.85||r===1.2)?r:1}
 function vMax(){var k=vKey();return (k==="zh"||k==="zs"||k==="ja")?130:300}
+
+function vPrep(x){var k=vKey();x=String(x||"").replace(/〔[^〕]*〕/g,"").replace(/\[[^\]]*\]/g,"");
+ if(k==="he")x=x.replace(/[\u05BE\u05C0]/g," ").replace(/\u05C3/g,".").replace(/[\u0591-\u05C7]/g,"");
+ if(k!=="zh"&&k!=="zs")return x.replace(/\s+/g," ").trim();
+ x=x.replace(/[「」『』（）]/g,"");
+ x=PRON321.fix(x,k==="zs"?"cn":"tw",vVoice());
+ for(var i=0;i<TTS_FIX.length;i++)x=x.replace(TTS_FIX[i][0],TTS_FIX[i][1]);
+ x=ttsDiFix(x);x=ttsChangFix(x);return x.trim()}
+function vW(t){var cps=(vKey()==="zh"||vKey()==="zs")?4.6:14,m1=(t.match(/[，、；：,;:]/g)||[]).length,m2=(t.match(/[。！？.!?…]/g)||[]).length;return t.length+m1*0.14*cps+m2*0.26*cps}
 function vSegs(bi,c){var vs=(TD()&&TD()[bi]&&TD()[bi][c-1])||[],out=[],cur="",a=-1,b=-1,mx=vMax(),i,j=tJoin(),end=/[。！？.!?；;…]$/;
  for(i=0;i<vs.length;i++){if(!vs[i])continue;if(cur&&(cur.length+vs[i].length>mx)){out.push({t:cur,a:a,b:b});cur="";a=-1}
   if(a<0)a=i;cur+=(cur?j:"")+vs[i];b=i;if(cur.length>=mx*0.8&&end.test(cur)){out.push({t:cur,a:a,b:b});cur="";a=-1}}
- if(cur)out.push({t:cur,a:a,b:b});return out}
-function vFetch(it){if(it.p)return it.p;var body=JSON.stringify({voice:vVoice(),rate:"+0%",sil:140,silc:140,sile:260,text:it.t});
+ if(cur)out.push({t:cur,a:a,b:b});
+ for(i=0;i<out.length;i++){var it=out[i],w=[],tot=0,q;for(q=it.a;q<=it.b;q++){if(!vs[q])continue;var ww=vW(vs[q]);tot+=ww;w.push([q,tot])}it.w=w;it.tot=tot||1}
+ return out}
+function vFetch(it){if(it.p)return it.p;var body=JSON.stringify({voice:vVoice(),rate:"+0%",sil:140,silc:140,sile:260,text:vPrep(it.t)});
  it.p=new Promise(function(res,rej){var n=0;(function go(){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},20000);
   fetch(TTS_API,{method:"POST",headers:{"Content-Type":"application/json"},body:body,signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error("http "+r.status);return r.arrayBuffer()}).then(function(b){if(!b||b.byteLength<128)throw new Error("empty");res(URL.createObjectURL(new Blob([b],{type:"audio/mpeg"})))}).catch(function(e){clearTimeout(tm);if(++n<3)setTimeout(go,900*n);else{it.p=null;rej(e)}})})()});
  return it.p}
-function vHL(it){var d=$("rd");if(!d)return;var o=d.querySelectorAll(".vhl"),i;for(i=0;i<o.length;i++)o[i].className="";if(!it)return;
- var ps=d.querySelectorAll("p[data-v]"),first=null;for(i=0;i<ps.length;i++){var n=parseInt(ps[i].getAttribute("data-v"),10);if(n>=it.a&&n<=it.b){ps[i].className="vhl";if(!first)first=ps[i]}}
- if(first&&first.scrollIntoView){try{first.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){first.scrollIntoView()}}}
+function vHL(c,vi){var d=$("rd"),o,i,n;
+ if(d){o=d.querySelectorAll(".vhl");for(i=0;i<o.length;i++)o[i].className=""}
+ var tx=$("imtx");if(tx){o=tx.querySelectorAll(".ivh");for(i=0;i<o.length;i++)o[i].className="iv"}
+ if(vi==null)return;var el=null;
+ if(d){var ps=d.querySelectorAll("p[data-v]");for(i=0;i<ps.length;i++)if(parseInt(ps[i].getAttribute("data-v"),10)===vi){ps[i].className="vhl";el=ps[i];break}
+  if(el&&el.getBoundingClientRect){var r=el.getBoundingClientRect();if(r.top<80||r.bottom>window.innerHeight-120){try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){el.scrollIntoView()}}}}
+ if(tx&&$("imv").className.indexOf("on")>-1){var ss=tx.querySelectorAll("span.iv");for(i=0;i<ss.length;i++)if(parseInt(ss[i].getAttribute("data-c"),10)===c&&parseInt(ss[i].getAttribute("data-v"),10)===vi){ss[i].className="iv ivh";var bd=$("imbody"),rr=ss[i].getBoundingClientRect(),br=bd.getBoundingClientRect();bd.scrollTop+=rr.top-br.top-bd.clientHeight*0.38;bd._y=bd.scrollTop;break}}}
+function vTrack(it,g){var a=V.va;return function(){if(g!==V.gen||!a.duration)return;var f=a.currentTime/a.duration*it.tot,k,vi=it.w.length?it.w[it.w.length-1][0]:it.a;for(k=0;k<it.w.length;k++)if(f<=it.w[k][1]){vi=it.w[k][0];break}
+  if(it.cv!==vi){it.cv=vi;vHL(V.chs[V.ci],vi)}}}
 function vUI(){var a=[$("vb"),$("imvv")],i;for(i=0;i<a.length;i++)if(a[i]){if(a[i].id==="vb")a[i].textContent=V.on?lz("■ 停止朗讀"):lz("🔊 人聲朗讀本章（音樂變小聲）");else a[i].textContent=V.on?"■":"🔊"}}
-function vStop(){V.on=false;V.gen++;try{V.va.pause()}catch(e){}vHL(null);setMusicVol(1);vUI()}
+function vStop(){V.on=false;V.gen++;try{V.va.pause()}catch(e){}vHL(null,null);setMusicVol(1);vUI()}
 function vNext(g){if(!V.on||g!==V.gen)return;var it=V.q[V.i];
  if(!it){V.ci++;if(V.ci>=V.chs.length){vStop();return}V.bi=V.bi;vChap();return}
  vFetch(it).then(function(u){if(!V.on||g!==V.gen)return;V.err=0;V.va.src=u;V.va.playbackRate=vRate();V.va.defaultPlaybackRate=vRate();try{V.va.preservesPitch=true}catch(e){}
-  vHL(it);var p=V.va.play();if(p&&p.catch)p.catch(function(){vStop()});
+  it.cv=-1;V.va.ontimeupdate=vTrack(it,g);vHL(V.chs[V.ci],it.a);var p=V.va.play();if(p&&p.catch)p.catch(function(){vStop()});
   var n2=V.q[V.i+1],n3=V.q[V.i+2];if(n2)vFetch(n2)["catch"](function(){});if(n3)vFetch(n3)["catch"](function(){});
   V.va.onended=function(){if(g!==V.gen)return;V.i++;vNext(g)}})["catch"](function(){if(g!==V.gen)return;vStop();var u=$("upd");if(u){u.textContent=lz("朗讀連線失敗，稍後再試");u.style.display="block";u.onclick=function(){u.style.display="none"};setTimeout(function(){u.style.display="none"},4000)}})}
 function vChap(){var g=V.gen;V.q=vSegs(V.bi,V.chs[V.ci]);V.i=0;if(V.hook)V.hook(V.chs[V.ci]);vNext(g)}
@@ -223,8 +435,8 @@ function vToggle(s,bi,chs,ci,hook){if(V.on){vStop();return}
   vUI();vChap()};
  if(!TD())loadTorah(go);else go()}
 
-document.addEventListener("change",function(e){var t=e.target;if(t&&t.className==="lgsel"){BL=t.value;ls("BL",BL);route();locAll()}});
-function setLang(l){L=l;ls("L",l);route();locAll();if(cur){ms();ui()}}
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.className==="lgsel"){BL=t.value;ls("BL",BL);applyBL();route();locAll()}});
+function setLang(l){L0=l;L=l;BL="ui";ls("BL","ui");UL="";ls("L",l);try{document.documentElement.lang=l==="en"?"en":(l==="hans"?"zh-Hans":"zh-Hant")}catch(e){}route();locAll();if(cur){ms();ui()}}
 document.addEventListener("click",function(e){var b=e.target;while(b&&b!==document.body){if(b.getAttribute&&b.getAttribute("data-l")&&b.parentNode&&b.parentNode.id==="lg"){setLang(b.getAttribute("data-l"));return}b=b.parentNode}});
 
 function fmt(t){if(!isFinite(t))t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s}
@@ -332,7 +544,7 @@ function immersive(s,bi){var v=$("imv"),tx=$("imtx"),bd=$("imbody");
  function build(){tx.dir=tRtl()?"rtl":"ltr";tx.lang=tk()==="hant"?"zh-Hant":(tk()==="hans"?"zh-Hans":tk());if(!TD()){tx.innerHTML='<p>'+esc(lz("經文載入中…"))+'</p>';return}
   var ch=chNums(s),h='<h2>'+esc(sf(s,"title"))+'</h2>',i,j,k;
   for(i=0;i<ch.length;i++){var vs=TD()[bi][ch[i]-1]||[];if(i>0)h+='<p class="orn">· · ·</p>';
-   for(j=0;j<vs.length;j+=4){var t="";for(k=j;k<j+4&&k<vs.length;k++)if(vs[k])t+=vs[k]+tJoin();h+='<p>'+esc(t)+'</p>'}}
+   for(j=0;j<vs.length;j+=4){var t="";for(k=j;k<j+4&&k<vs.length;k++)if(vs[k])t+='<span class="iv" data-c="'+ch[i]+'" data-v="'+k+'">'+esc(vs[k])+'</span>'+tJoin();h+='<p>'+t+'</p>'}}
   tx.innerHTML=h}
  function theme(){v.className="imv on "+(imTheme==="paper"?"":imTheme)+(v._h?" hide":"");$("imt").textContent={paper:"紙頁",sepia:"護眼",night:"夜間"}[imTheme]}
  function fsz(){tx.style.setProperty("--ifs",imFs+"px")}
