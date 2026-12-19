@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.2150";
+var VER="2026.12.19.2225";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -454,7 +454,7 @@ function vNext(g){if(!V.on||g!==V.gen)return;var it=V.q[V.i];
  vFetch(it).then(function(u){if(!V.on||g!==V.gen)return;V.err=0;V.va.src=u;V.va.playbackRate=vRate();V.va.defaultPlaybackRate=vRate();try{V.va.preservesPitch=true}catch(e){}
   it.cv=-1;V.va.ontimeupdate=vTrack(it,g);vHL(V.chs[V.ci],it.a);var p=V.va.play();if(p&&p.catch)p.catch(function(){vStop()});
   var n2=V.q[V.i+1],n3=V.q[V.i+2];if(n2)vFetch(n2)["catch"](function(){});if(n3)vFetch(n3)["catch"](function(){});
-  V.va.onended=function(){if(g!==V.gen)return;V.i++;vNext(g)}})["catch"](function(){if(g!==V.gen)return;vStop();var u=$("upd");if(u){u.textContent=lz("朗讀連線失敗，稍後再試");u.style.display="block";u.onclick=function(){u.style.display="none"};setTimeout(function(){u.style.display="none"},4000)}})}
+  V.va.onended=function(){if(g!==V.gen)return;V.i++;vNext(g)}})["catch"](function(e){if(g!==V.gen)return;vStop();var u=$("upd");if(u){u.textContent=lz("朗讀連線失敗，稍後再試")+" ["+String(e&&e.message||e).slice(0,40)+" @"+location.host.slice(0,24)+"]";u.style.display="block";u.onclick=function(){u.style.display="none"};setTimeout(function(){u.style.display="none"},4000)}})}
 function vChap(){var g=V.gen;V.q=vSegs(V.bi,V.chs[V.ci]);V.i=0;if(V.hook)V.hook(V.chs[V.ci]);vNext(g)}
 function vToggle(s,bi,chs,ci,hook){if(V.on){vStop();return}
  var go=function(){V.on=true;V.gen++;V.bi=bi;V.chs=chs;V.ci=ci;V.hook=hook;setMusicVol(MV);
