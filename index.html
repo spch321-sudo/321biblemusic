@@ -86,11 +86,31 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .mini{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(20,32,54,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:8px 10px 8px 16px;display:none;align-items:center;gap:10px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:620px;margin:0 auto}
 .mini.show{display:flex}.mini a{flex:1;text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--serif);font-size:19px;color:#fff3cf}
 .mini button{border:0;background:linear-gradient(135deg,#f6d47c,#c9953a);color:#2b1d05;border-radius:50%;width:48px;height:48px;font-size:18px;font-weight:700}
+
+.imbtn{display:block;width:100%;margin:8px 0 6px;border:0;border-radius:14px;padding:12px;font-size:18px;font-weight:700;background:linear-gradient(135deg,#3a2a12,#6b4a14);color:#fff3cf}
+.imv{position:fixed;left:0;right:0;top:0;bottom:0;z-index:50;display:none;flex-direction:column;--bg:#fbf3df;--fg:#2b2118;--ac:#b9801f;background:var(--bg);color:var(--fg)}
+.imv.on{display:flex}
+.imv.night{--bg:#0b1220;--fg:#d9d2bd;--ac:#c9953a}
+.imv.sepia{--bg:#efe2c4;--fg:#3a2c1a;--ac:#a66f12}
+.imbar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;background:var(--bg);border-bottom:1px solid rgba(128,128,128,.2);transition:transform .25s,opacity .25s}
+.imv.hide .imbar,.imv.hide .imfoot{transform:translateY(-100%);opacity:0;pointer-events:none}
+.imv.hide .imfoot{transform:translateY(100%)}
+.imbar button,.imfoot button{border:1px solid rgba(128,128,128,.35);background:transparent;color:var(--fg);border-radius:18px;padding:7px 13px;font-size:16px;min-width:42px}
+.imbar button.on,.imfoot button.on{background:var(--ac);color:#fff;border-color:transparent}
+.imbar .sp{flex:1}
+.imbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 24px 120px}
+.imtx{max-width:600px;margin:0 auto;font-family:var(--serif);font-size:var(--ifs,24px);line-height:2.05;text-align:justify}
+.imtx h2{font-family:var(--serif);font-size:1.15em;text-align:center;margin:.5em 0 1.2em;color:var(--ac);letter-spacing:.2em;font-weight:700}
+.imtx p{margin:0 0 .9em;text-indent:2em}
+.imtx .orn{text-align:center;color:var(--ac);letter-spacing:.6em;margin:1.3em 0;text-indent:0;opacity:.7}
+.imfoot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid rgba(128,128,128,.2);transition:transform .25s,opacity .25s}
+.imfoot .lb{font-size:14px;opacity:.7}
 </style></head><body><div id="app"></div>
+<div class="imv" id="imv"><div class="imbar"><button id="imx">✕ 關閉</button><span class="sp"></span><button id="imt">背景</button><button id="ims">A−</button><button id="imb">A+</button></div><div class="imbody" id="imbody"><div class="imtx" id="imtx"></div></div><div class="imfoot"><button id="imp">♪ 暫停</button><span class="lb">自動捲動</span><button id="ia0">關</button><button id="ia1">慢</button><button id="ia2">中</button><button id="ia3">快</button></div></div>
 <div class="mini" id="mini"><a id="mt" href="#/"></a><button id="mb">▶</button></div>
 <script src="data/songs.js"></script>
 <script>
-var VER="2026.12.19.1105";
+var VER="2026.12.19.1140";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -104,15 +124,17 @@ function song(n){return SONGS[n-1]}
 function avail(){var a=[],i;for(i=0;i<SONGS.length;i++)if(SONGS[i].a)a.push(SONGS[i].n);return a}
 var MODES={one:"單曲循環",seq:"順序連播",shuf:"隨機連播"};
 function loadSong(n,play){var s=song(n);if(!s||!s.a)return;if(cur!==n){cur=n;au.src=s.f;}
- if(play){var p=au.play();if(p&&p.catch)p.catch(function(){})}
+ if(play){want=true;var p=au.play();if(p&&p.catch)p.catch(function(){})}
  ms();ui()}
-function toggle(){if(!cur)return;if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()}
+function toggle(){if(!cur)return;if(au.paused){want=true;var p=au.play();if(p&&p.catch)p.catch(function(){})}else{want=false;au.pause()}}
 function step(d){var a=avail();if(!a.length)return;var i=a.indexOf(cur);if(mode==="shuf"&&a.length>1){var j;do{j=Math.floor(Math.random()*a.length)}while(a[j]===cur);loadSong(a[j],true);return}
  i=(i+d+a.length)%a.length;loadSong(a[i],true)}
 au.addEventListener("ended",function(){if(mode==="one"){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}else step(1)});
-au.addEventListener("play",ui);au.addEventListener("pause",ui);
-au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime;sk.style.setProperty("--p",(au.currentTime/(au.duration||song(cur).d)*100)+"%")}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
- if(timerEnd){var left=timerEnd-Date.now();var tl=$("tl");if(tl)tl.textContent=left>0?"還有 "+Math.ceil(left/60000)+" 分鐘停止":"";if(left<=0){au.pause();setTimer(0)}else if(left<8000)au.volume=Math.max(0,left/8000)}});
+au.setAttribute("playsinline","");au.setAttribute("x-webkit-airplay","allow");
+au.addEventListener("play",function(){try{navigator.mediaSession.playbackState="playing"}catch(e){}ui()});au.addEventListener("pause",function(){try{navigator.mediaSession.playbackState="paused"}catch(e){}ui();if(want&&!au.ended){setTimeout(function(){if(want&&au.paused&&document.hidden){var p=au.play();if(p&&p.catch)p.catch(function(){})}},400)}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&want&&au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}});
+au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime;sk.style.setProperty("--p",(au.currentTime/(au.duration||song(cur).d)*100)+"%")}try{if(navigator.mediaSession&&navigator.mediaSession.setPositionState&&isFinite(au.duration)&&(!au._ps||Date.now()-au._ps>2000)){au._ps=Date.now();navigator.mediaSession.setPositionState({duration:au.duration,position:Math.min(au.currentTime,au.duration),playbackRate:1})}}catch(e){}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
+ if(timerEnd){var left=timerEnd-Date.now();var tl=$("tl");if(tl)tl.textContent=left>0?"還有 "+Math.ceil(left/60000)+" 分鐘停止":"";if(left<=0){want=false;au.pause();setTimer(0)}else if(left<8000)au.volume=Math.max(0,left/8000)}});
 function setTimer(m){timerEnd=m?Date.now()+m*60000:0;au.volume=1;var tl=$("tl");if(tl)tl.textContent=m?"還有 "+m+" 分鐘停止":"";ls("timer",m);ui()}
 function ms(){if(!("mediaSession" in navigator)||!cur)return;var s=song(cur);try{navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:"摩西五經讀經音樂・"+s.book+" "+s.ch+" 章",album:"摩西五經讀經音樂",artwork:[{src:"img/icon512.png",sizes:"512x512",type:"image/png"}]});
  navigator.mediaSession.setActionHandler("play",function(){toggle()});navigator.mediaSession.setActionHandler("pause",function(){toggle()});
@@ -144,7 +166,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
   '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
   '<div class="lbl">播放方式</div>'+segH()+'<div class="lbl">定時停止</div><div class="tm"><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
  else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。可以先用已完成的曲子襯底，或直接讀經。</p></div>';
- h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><div class="chs" id="chs"></div><div id="rd" class="read"></div>'+
+ h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="chs" id="chs"></div><div id="rd" class="read"></div>'+
   '<div class="nav"><button class="btn alt" id="rp">‹ 上一章</button><button class="btn alt" id="rn">下一章 ›</button></div>'+
   '<div class="chips"><span class="sm" style="align-self:center">字體</span><button class="chip" id="f1">小</button><button class="chip" id="f2">大</button><button class="chip" id="f3">特大</button></div></div>';
  h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(s.pic)+'</p></div><div class="card"><h3>朗讀建議</h3><p class="note">'+esc(s.tips)+'</p></div><div class="card"><h3>音樂設計</h3><p class="note">'+esc(s.design)+'</p><p class="meta" style="margin-top:10px">'+esc(s.key)+' · '+esc(s.meter)+' · '+s.bpm+' BPM<br>主奏：'+esc(s.lead)+'　襯底：'+esc(s.bed)+'</p></div>';
@@ -156,6 +178,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
  function jump(d){var i=ch.indexOf(rdCh)+d;if(i<0||i>=ch.length)return;rdCh=ch[i];drawChips();draw();$("rd").scrollIntoView({block:"start"})}
  $("rp").onclick=function(){jump(-1)};$("rn").onclick=function(){jump(1)};
  $("f1").onclick=function(){fs=19;ls("fs",fs);draw()};$("f2").onclick=function(){fs=24;ls("fs",fs);draw()};$("f3").onclick=function(){fs=30;ls("fs",fs);draw()};
+ $("im").onclick=function(){immersive(s,bi)};
  drawChips();draw();
  if(!window.TORAH){var sc=document.createElement("script");sc.src="data/torah.js";sc.onload=draw;document.body.appendChild(sc)}
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
@@ -165,10 +188,32 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
  ui()}
 var rdBook=-1;
 function about(){curView=0;var h='<div class="top"><a href="#/">‹ 曲目</a><h1>關於</h1></div><div class="card"><h3>摩西五經讀經音樂</h3><p class="note">創世記到申命記，二十首純音樂，讀到哪一卷哪一章，就放對應的那一首。沒有人聲、沒有鼓組，音樂放在經文底下，小到「關掉才發現剛才有音樂」。</p>'+
- '<p class="note" style="margin-top:10px">有些曲子在 Suno 生成了兩個版本，這裡把同曲名的兩個版本接在一起連續播放，中間輕輕交疊。</p><p class="note" style="margin-top:10px;color:#f0d9a0">耶和華啊，你的話安定在天，直到永遠。（詩篇 119:89）</p></div>'+
+ '<p class="note" style="margin-top:10px">有些曲子在 Suno 生成了兩個版本，這裡把同曲名的兩個版本接在一起連續播放，中間輕輕交疊。</p><p class="note" style="margin-top:10px">背景播放：按下播放後可切到別的 App 或鎖定螢幕，音樂會繼續，鎖屏畫面有上一首、下一首與快退快進。若手機因省電暫停，回到 App 會自動接續。</p><p class="note" style="margin-top:10px;color:#f0d9a0">耶和華啊，你的話安定在天，直到永遠。（詩篇 119:89）</p></div>'+
  '<div class="card"><h3>更新</h3><p class="note">版本 '+VER+'</p><div class="cta" style="padding:12px 0 0"><button class="btn" id="up">檢查更新</button></div><p class="note" id="us" style="margin-top:8px"></p></div>'+
  '<div class="card"><p class="sm">貴格會新埔教會（Xinpu Friend Church）<br>國度321空中團契（Kingdom 321 Air Fellowship）</p><p class="sm" style="margin-top:6px">音樂由 AI 工具生成，經人工挑選。</p></div>';
  $("app").innerHTML=h;$("up").onclick=function(){$("us").textContent="檢查中…";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v!==VER){$("us").textContent="有新版本 "+j.v+"，更新中…";var done=function(){location.reload()};if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done,done)}else done()}else $("us").textContent="已是最新版"}).catch(function(){$("us").textContent="沒有網路，稍後再試"})};ui()}
+var want=false,imTheme=ls("imtheme")||"paper",imFs=parseInt(ls("imfs")||"24",10),imAuto=0,imRaf=0,imLast=0;
+function immersive(s,bi){var v=$("imv"),tx=$("imtx"),bd=$("imbody");
+ function build(){if(!window.TORAH){tx.innerHTML='<p>經文載入中…</p>';return}
+  var ch=chNums(s),h='<h2>'+esc(s.title)+'</h2>',i,j,k;
+  for(i=0;i<ch.length;i++){var vs=TORAH[bi][ch[i]-1]||[];if(i>0)h+='<p class="orn">· · ·</p>';
+   for(j=0;j<vs.length;j+=4){var t="";for(k=j;k<j+4&&k<vs.length;k++)t+=vs[k];h+='<p>'+esc(t)+'</p>'}}
+  tx.innerHTML=h}
+ function theme(){v.className="imv on "+(imTheme==="paper"?"":imTheme)+(v._h?" hide":"");$("imt").textContent={paper:"紙頁",sepia:"護眼",night:"夜間"}[imTheme]}
+ function fsz(){tx.style.setProperty("--ifs",imFs+"px")}
+ function auto(m){imAuto=m;var sp=[0,18,34,60][m],b=["ia0","ia1","ia2","ia3"],i;for(i=0;i<4;i++)$(b[i]).className=i===m?"on":"";
+  if(imRaf){cancelAnimationFrame(imRaf);imRaf=0}if(!m)return;imLast=0;
+  function f(t){if(!imAuto)return;if(imLast){bd._y=(bd._y===undefined?bd.scrollTop:bd._y)+(t-imLast)/1000*sp*(imFs/24);bd.scrollTop=bd._y}imLast=t;imRaf=requestAnimationFrame(f)}
+  bd._y=bd.scrollTop;imRaf=requestAnimationFrame(f)}
+ build();fsz();theme();bd.scrollTop=0;bd._y=0;document.body.style.overflow="hidden";
+ if(!window.TORAH){var sc=document.createElement("script");sc.src="data/torah.js";sc.onload=build;document.body.appendChild(sc)}
+ function pl(){$("imp").textContent=cur?(au.paused?"▶ 播放":"♪ 暫停"):"（沒有音樂）"}pl();au.addEventListener("play",pl);au.addEventListener("pause",pl);
+ $("imp").onclick=function(){if(!cur){if(s.a)loadSong(s.n,true);else{var a=avail();if(a.length)loadSong(a[0],true)}}else toggle();pl()};
+ $("imx").onclick=function(){auto(0);v.className="imv";document.body.style.overflow="";au.removeEventListener("play",pl);au.removeEventListener("pause",pl)};
+ $("imt").onclick=function(){imTheme=imTheme==="paper"?"sepia":imTheme==="sepia"?"night":"paper";ls("imtheme",imTheme);theme()};
+ $("ims").onclick=function(){imFs=Math.max(17,imFs-2);ls("imfs",imFs);fsz()};$("imb").onclick=function(){imFs=Math.min(44,imFs+2);ls("imfs",imFs);fsz()};
+ $("ia0").onclick=function(){auto(0)};$("ia1").onclick=function(){auto(1)};$("ia2").onclick=function(){auto(2)};$("ia3").onclick=function(){auto(3)};
+ bd.onclick=function(){v._h=!v._h;theme()};bd.ontouchstart=function(){if(imAuto){imAuto=0;auto(0)}};bd.onwheel=bd.ontouchstart}
 function route(){var h=location.hash||"#/";var m=h.match(/^#\/t\/(\d+)/);if(m)track(parseInt(m[1],10));else if(h==="#/about")about();else home()}
 window.onhashchange=route;route();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});
