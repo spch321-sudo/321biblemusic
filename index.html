@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.1950";
+var VER="2026.12.19.2000";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -204,15 +204,17 @@ function tJoin(){var k=tk();return (k==="hant"||k==="hans"||k==="ja")?"":" "}
 function tLabel(){var k=tk();return k==="hant"||k==="hans"?"和合本":(k==="en"?"WEB":BTK[k][1])}
 function lz(t){return UL?uiX(t):L==="hans"?hs(t):(L==="en"?ens(t):t)}
 function nlOK(n){for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode)if(p.getAttribute&&p.getAttribute("data-nl"))return true;return false}
+var BOR="ja ko id ms tl ceb he my th fr de es it ar".split(" ");
+function bOrd(o){var j,i;for(j=0;j<BOR.length;j++)if(BTK[BOR[j]])o.push([BOR[j],BTK[BOR[j]][1]]);for(i=0;i<BTL.length;i++)if(BOR.indexOf(BTL[i][0])<0)o.push([BTL[i][0],BTL[i][1]])}
 function blOpts(sel){var o=[["ui",lz("跟隨介面語言")],["hant",lz("繁體中文和合本")],["hans",lz("简体中文和合本")],["en","English (WEB)"]],i,h="";
  if(L==="en"){o[0][1]="Follow interface language";o[1][1]="Chinese Union Version (Traditional)";o[2][1]="Chinese Union Version (Simplified)"}
- for(i=0;i<BTL.length;i++)o.push([BTL[i][0],BTL[i][1]]);
+ bOrd(o);
  for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(o[i][0]===BL?" selected":"")+'>'+esc(o[i][1])+'</option>';
  sel.innerHTML=h;sel.setAttribute("data-nl","1")}
 function blBind(sel,cb){blOpts(sel);sel.onchange=function(){BL=sel.value;ls("BL",BL);applyBL();locAll();var o=document.querySelectorAll("select[data-nl]"),i;for(i=0;i<o.length;i++)if(o[i]!==sel)o[i].value=BL;if(!TD())loadTorah(cb);cb()}}
 function loadTorah(cb){if(TD()){cb();return}var sc=document.createElement("script");var k=tk();sc.src=k==="en"?"data/torah_en.js":(k==="hans"?"data/torah_hans.js":(k==="hant"?"data/torah.js":"data/bt/"+k+".law.js"));sc.onload=cb;document.body.appendChild(sc)}
 function blOptH(){var h='<option value="ui"'+(BL==="ui"?" selected":"")+'>🌐 '+(L==="en"?"Auto":lz("自動"))+'</option>',o=[["hant","繁體 和合本"],["hans","简体 和合本"],["en","English WEB"]],i;
- for(i=0;i<BTL.length;i++)o.push([BTL[i][0],BTL[i][1]]);
+ bOrd(o);
  for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(o[i][0]===BL?" selected":"")+'>'+esc(o[i][1])+'</option>';return h}
 function lgH(){return '<div class="lang" id="lg"><button data-l="hant" class="'+(L==="hant"?"on":"")+'">繁</button><button data-l="hans" class="'+(L==="hans"?"on":"")+'">简</button><button data-l="en" class="'+(L==="en"&&!UL?"on":"")+'">EN</button><select class="lgsel" data-nl="1" aria-label="Bible language">'+blOptH()+'</select></div>'}
 
