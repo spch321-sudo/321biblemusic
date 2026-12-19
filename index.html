@@ -3,54 +3,94 @@
 <meta name="theme-color" content="#1b2a3a"><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon192.png"><title>摩西五經讀經音樂</title>
 <style>
+:root{--gold:#f0c565;--gold2:#c9953a;--ink:#101a2c;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--serif:"Songti TC","Noto Serif TC","PMingLiU","Source Han Serif TC",serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#101b28;color:#f2ead6;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.6}
-#app{max-width:640px;margin:0 auto;padding:0 0 90px}
-.top{position:sticky;top:0;z-index:10;background:#1b2a3a;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #2c4057}
-.top h1{margin:0;font-size:20px;color:#f3d98b;flex:1}
-.top a{color:#f3d98b;text-decoration:none;font-size:18px;padding:6px 10px}
-.hero{padding:16px 14px 6px;text-align:center}
-.hero img{width:62%;max-width:300px;border-radius:14px;box-shadow:0 6px 20px #0008}
-.hero p{margin:10px 0 0;color:#cfc6ad;font-size:16px}
-.btnrow{display:flex;gap:10px;padding:10px 14px}
-.btn{flex:1;border:0;border-radius:14px;padding:14px 8px;font-size:19px;background:#b8902f;color:#fff;font-weight:600}
-.btn.alt{background:#2c4057;color:#f2ead6}
-.book{margin:18px 14px 6px;color:#f3d98b;font-size:21px;border-bottom:1px solid #2c4057;padding-bottom:4px}
-.row{display:flex;align-items:center;gap:12px;margin:0 10px;padding:14px 10px;border-radius:12px;color:inherit;text-decoration:none}
-.row:active{background:#1b2a3a}
-.no{width:34px;height:34px;border-radius:50%;background:#2c4057;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;color:#f3d98b}
-.row.on .no{background:#b8902f;color:#fff}
-.tt{flex:1;min-width:0}.tt b{display:block;font-size:20px}.tt span{font-size:15px;color:#a9a18b}
-.st{font-size:14px;color:#8d8670;flex:none}.st.ok{color:#8fd1a1}
-.card{background:#1b2a3a;border-radius:16px;margin:12px 14px;padding:16px}
-.card h3{margin:0 0 6px;color:#f3d98b;font-size:18px}
-.verse{font-size:22px;color:#fff3cf;margin:8px 0 2px;line-height:1.7}
-.vref{color:#a9a18b;font-size:16px}
-.big{font-size:26px;margin:0;color:#f3d98b}
-.meta{color:#a9a18b;font-size:15px;margin:2px 0}
-.player{padding:6px 0}
-.ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
-.ctl button{border:0;color:#fff;background:#2c4057;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
-.ctl button.play{width:84px;height:84px;background:#b8902f}
-.ctl svg{width:28px;height:28px;fill:#fff}.ctl .play svg{width:38px;height:38px}
-input[type=range]{width:100%;accent-color:#f3d98b;height:34px}
-.time{display:flex;justify-content:space-between;color:#a9a18b;font-size:15px}
+html{background:#0d1626}
+body{margin:0;background:linear-gradient(180deg,#0e1a2e 0%,#17263f 42%,#2a2030 100%) fixed;color:#f4ecd8;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.65;min-height:100vh}
+#app{max-width:640px;margin:0 auto;padding:0 0 110px}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:10;padding:12px 16px;display:flex;align-items:center;gap:10px;background:rgba(14,26,46,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:19px;font-family:var(--serif);color:var(--gold);flex:1;font-weight:700}
+.top a{color:var(--gold);text-decoration:none;font-size:18px;padding:6px 4px}
+.hero{position:relative;text-align:center;padding:26px 20px 18px;overflow:hidden}
+.hero .bg{position:absolute;left:-10%;right:-10%;top:-10%;height:120%;background:center/cover url(img/cover.jpg);filter:blur(28px) saturate(1.2);opacity:.55;z-index:0}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,transparent,#17263f);z-index:1}
+.hero>*{position:relative;z-index:2}
+.hero .about{position:absolute;right:14px;top:12px;z-index:3;color:#fff;text-decoration:none;font-size:15px;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:5px 13px;border-radius:20px}
+.hero img{width:64%;max-width:290px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18);margin-top:18px}
+.hero h1{margin:18px 0 0;font-family:var(--serif);font-size:34px;line-height:1.25;color:#fff7de;letter-spacing:.08em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero .en{margin:4px 0 0;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#f0d9a0}
+.hero .sub{margin:10px 0 0;font-size:16px;color:#e9dfc6}
+.cta{display:flex;gap:10px;padding:4px 16px 4px;position:relative;z-index:3}
+.btn{flex:1;border:0;border-radius:16px;padding:15px 10px;font-size:19px;font-weight:700;background:linear-gradient(135deg,#f6d47c,#c9953a);color:#2b1d05;box-shadow:0 6px 18px rgba(201,149,58,.35)}
+.btn.alt{background:var(--glass);color:#f4ecd8;border:1px solid var(--line);box-shadow:none;font-weight:600}
+.seg{display:flex;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:3px;margin:12px 16px}
+.seg button{flex:1;border:0;background:transparent;color:#d8cfb8;font-size:16px;padding:10px 4px;border-radius:11px}
+.seg button.on{background:linear-gradient(135deg,#f6d47c,#c9953a);color:#2b1d05;font-weight:700}
+.card .seg{margin:12px 0 0}
+.book{display:flex;align-items:baseline;gap:10px;margin:26px 18px 8px;font-family:var(--serif);font-size:23px;color:var(--bc)}
+.book i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bc);box-shadow:0 0 12px var(--bc)}
+.book span{font-family:-apple-system,"PingFang TC",sans-serif;font-size:14px;color:#bfb69f}
+.row{display:flex;align-items:center;gap:13px;margin:8px 14px;padding:14px 14px;border-radius:18px;text-decoration:none;color:inherit;background:var(--glass);border:1px solid var(--line);position:relative;overflow:hidden}
+.row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bc)}
+.row:active{background:rgba(255,255,255,.13)}
+.row.off{opacity:.55}
+.no{width:40px;height:40px;border-radius:50%;background:var(--bc);color:#1d1606;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none}
+.tt{flex:1;min-width:0}.tt b{display:block;font-family:var(--serif);font-size:21px;color:#fff6dc;font-weight:700}.tt span{font-size:14.5px;color:#b9b09a}
+.st{font-size:14px;color:#cfc6ad;flex:none;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.08)}
+.st.ok{color:#bff0cf;background:rgba(111,191,142,.16)}
+.eq{display:none;gap:3px;align-items:flex-end;height:20px}.eq b{width:4px;background:var(--bc);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:.25s}.eq b:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:5px}50%{height:20px}}
+.row.on .eq{display:flex}.row.on .st{display:none}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;margin:14px 14px;padding:18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.card h3{margin:0 0 6px;font-family:var(--serif);font-size:19px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.card h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.tcard{position:relative;margin:14px;border-radius:26px;padding:22px 20px 20px;background:linear-gradient(145deg,color-mix(in srgb,var(--bc) 38%,#14213a),#14213a 70%);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.35);overflow:hidden}
+.tcard:before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+.tcard .no2{display:inline-block;font-size:14px;letter-spacing:.12em;color:var(--bc);border:1px solid var(--bc);border-radius:12px;padding:1px 10px}
+.big{font-family:var(--serif);font-size:32px;margin:8px 0 0;color:#fff6dc;font-weight:700;letter-spacing:.06em}
+.meta{color:#bdb49d;font-size:14.5px;margin:2px 0}
+.verse{font-family:var(--serif);font-size:21px;line-height:1.8;color:#fff3cf;margin:14px 0 4px}
+.vref{color:#d7c48e;font-size:15px}
+.player{padding:20px 18px 18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,255,255,.18) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff3cf;margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff3cf}
+.time{display:flex;justify-content:space-between;color:#c4bba4;font-size:15px}
+.ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin:14px 0 6px}
+.ctl button{border:1px solid var(--line);color:#fff;background:var(--glass);border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center}
+.ctl button.play{width:88px;height:88px;border:0;background:linear-gradient(135deg,#f6d47c,#c9953a);box-shadow:0 10px 28px rgba(201,149,58,.45)}
+.ctl svg{width:26px;height:26px;fill:#fff}.ctl .play svg{width:40px;height:40px;fill:#2b1d05}
+.lbl{font-size:14px;color:#bdb49d;margin:14px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{border:0;border-radius:20px;padding:9px 14px;font-size:16px;background:#2c4057;color:#f2ead6}
-.chip.on{background:#b8902f;color:#fff}
-.read{font-size:var(--fs,22px);line-height:1.95;color:#f6efdc}
-.read p{margin:0 0 .4em}.read sup{font-size:.55em;color:#d2a84a;margin-right:3px}
-.sm{font-size:15px;color:#a9a18b}
-.nav{display:flex;gap:10px;margin-top:12px}
-.note{font-size:16px;color:#cfc6ad}
-.mini{position:fixed;bottom:0;left:0;right:0;background:#1b2a3a;border-top:1px solid #2c4057;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;z-index:20}
-.mini.show{display:flex}.mini a{flex:1;color:#f2ead6;text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
-.mini button{border:0;background:#b8902f;color:#fff;border-radius:50%;width:48px;height:48px;font-size:20px}
+.chip{border:1px solid var(--line);border-radius:20px;padding:8px 15px;font-size:16px;background:var(--glass);color:#f4ecd8}
+.chip.on{background:linear-gradient(135deg,#f6d47c,#c9953a);color:#2b1d05;border-color:transparent;font-weight:700}
+.tm{display:flex;gap:8px;margin-top:6px}.tm .chip{flex:1;padding:10px 0;text-align:center}
+.paper{margin:14px;border-radius:24px;background:linear-gradient(180deg,#fbf3df,#f2e6c8);color:#2b2118;padding:20px 18px 18px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.paper h3{margin:0 0 4px;font-family:var(--serif);font-size:20px;color:#8a5a0f}
+.paper .sm{color:#8d7a58;font-size:14px}
+.paper .chip{background:rgba(138,90,15,.09);color:#6b4a14;border-color:rgba(138,90,15,.2)}
+.paper .chip.on{background:linear-gradient(135deg,#d9a441,#a66f12);color:#fff;border-color:transparent}
+.chs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;-webkit-overflow-scrolling:touch}.chs .chip{flex:none;min-width:46px;text-align:center}
+.read{font-family:var(--serif);font-size:var(--fs,22px);line-height:2;color:#2b2118;margin-top:10px}
+.read p{margin:0 0 .35em}.read sup{font-family:-apple-system,sans-serif;font-size:.5em;color:#b9801f;margin-right:4px;font-weight:700}
+.read .hd{font-family:-apple-system,"PingFang TC",sans-serif;font-size:14px;color:#8d7a58;text-align:center;letter-spacing:.1em;margin-bottom:8px}
+.nav{display:flex;gap:10px;margin-top:14px}
+.paper .btn.alt{background:rgba(138,90,15,.1);color:#6b4a14;border:1px solid rgba(138,90,15,.22)}
+.note{font-size:17px;color:#e4dac2;margin:0}
+.sm{font-size:14px;color:#bdb49d}
+.mini{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(20,32,54,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:8px 10px 8px 16px;display:none;align-items:center;gap:10px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:620px;margin:0 auto}
+.mini.show{display:flex}.mini a{flex:1;text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--serif);font-size:19px;color:#fff3cf}
+.mini button{border:0;background:linear-gradient(135deg,#f6d47c,#c9953a);color:#2b1d05;border-radius:50%;width:48px;height:48px;font-size:18px;font-weight:700}
 </style></head><body><div id="app"></div>
 <div class="mini" id="mini"><a id="mt" href="#/"></a><button id="mb">▶</button></div>
 <script src="data/songs.js"></script>
 <script>
-var VER="2026.12.19.0958";
+var VER="2026.12.19.1030";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -71,7 +111,7 @@ function step(d){var a=avail();if(!a.length)return;var i=a.indexOf(cur);if(mode=
  i=(i+d+a.length)%a.length;loadSong(a[i],true)}
 au.addEventListener("ended",function(){if(mode==="one"){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}else step(1)});
 au.addEventListener("play",ui);au.addEventListener("pause",ui);
-au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
+au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime;sk.style.setProperty("--p",(au.currentTime/(au.duration||song(cur).d)*100)+"%")}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
  if(timerEnd){var left=timerEnd-Date.now();var tl=$("tl");if(tl)tl.textContent=left>0?"還有 "+Math.ceil(left/60000)+" 分鐘停止":"";if(left<=0){au.pause();setTimer(0)}else if(left<8000)au.volume=Math.max(0,left/8000)}});
 function setTimer(m){timerEnd=m?Date.now()+m*60000:0;au.volume=1;var tl=$("tl");if(tl)tl.textContent=m?"還有 "+m+" 分鐘停止":"";ls("timer",m);ui()}
 function ms(){if(!("mediaSession" in navigator)||!cur)return;var s=song(cur);try{navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:"摩西五經讀經音樂・"+s.book+" "+s.ch+" 章",album:"摩西五經讀經音樂",artwork:[{src:"img/icon512.png",sizes:"512x512",type:"image/png"}]});
@@ -84,49 +124,50 @@ function ui(){var mb=$("mb"),mi=$("mini");if(cur){mi.className="mini show";$("mt
  var r=document.querySelectorAll(".row");for(var i=0;i<r.length;i++){r[i].className="row"+(parseInt(r[i].getAttribute("data-n"),10)===cur&&!au.paused?" on":"")}}
 $("mb").onclick=toggle;
 var curView=0,rdCh=0;
-function home(){curView=0;var h='<div class="top"><h1>摩西五經讀經音樂</h1><a href="#/about">關於</a></div>';
- h+='<div class="hero"><img src="img/cover.jpg" alt=""><p>讀到哪裡，就放哪一首。音樂是僕人，經文是主人。</p></div>';
- h+='<div class="btnrow"><button class="btn" id="pa">▶ 從頭連播</button><button class="btn alt" id="pm">'+MODES[mode]+'</button></div>';
- var b,i;for(b=0;b<5;b++){h+='<div class="book">'+BOOKS[b]+' <span class="sm">'+BOOKDESC[b]+'</span></div>';
+var BC=["#f0c565","#ee9a5c","#b79bea","#78cc9a","#e8806f"];
+function segH(){var h='<div class="seg" id="sg">',k;for(k in MODES)h+='<button data-md="'+k+'" class="'+(k===mode?"on":"")+'">'+MODES[k]+'</button>';return h+'</div>'}
+function bindSeg(){var b=document.querySelectorAll("#sg button"),i;for(i=0;i<b.length;i++)b[i].onclick=function(){mode=this.getAttribute("data-md");ls("mode",mode);var x=document.querySelectorAll("#sg button"),j;for(j=0;j<x.length;j++)x[j].className=x[j].getAttribute("data-md")===mode?"on":""}}
+function home(){curView=0;var h='<div class="hero"><div class="bg"></div><a class="about" href="#/about">關於</a><img src="img/cover.jpg" alt=""><h1>摩西五經<br>讀經音樂</h1><p class="en">Music for Reading the Torah</p><p class="sub">讀到哪裡，就放哪一首</p></div>';
+ h+='<div class="cta"><button class="btn" id="pa">▶ 從頭連播</button></div>'+segH();
+ var b,i;for(b=0;b<5;b++){h+='<div class="book" style="--bc:'+BC[b]+'"><i></i>'+BOOKS[b]+' <span>'+BOOKDESC[b]+'</span></div>';
   for(i=0;i<SONGS.length;i++){var s=SONGS[i];if(s.book!==BOOKS[b])continue;
-   h+='<a class="row" data-n="'+s.n+'" href="#/t/'+s.n+'"><div class="no">'+s.n+'</div><div class="tt"><b>'+esc(s.title)+'</b><span>'+s.ch+' 章</span></div><div class="st'+(s.a?' ok':'')+'">'+(s.a?fmt(s.d):'製作中')+'</div></a>'}}
+   h+='<a class="row'+(s.a?'':' off')+'" style="--bc:'+BC[b]+'" data-n="'+s.n+'" href="#/t/'+s.n+'"><div class="no">'+s.n+'</div><div class="tt"><b>'+esc(s.title)+'</b><span>'+s.ch+' 章</span></div><div class="eq"><b></b><b></b><b></b></div><div class="st'+(s.a?' ok':'')+'">'+(s.a?fmt(s.d):'製作中')+'</div></a>'}}
  $("app").innerHTML=h;
- $("pa").onclick=function(){mode=mode==="one"?"seq":mode;ls("mode",mode);loadSong(avail()[0],true);$("pm").textContent=MODES[mode]};
- $("pm").onclick=function(){mode=mode==="one"?"seq":mode==="seq"?"shuf":"one";ls("mode",mode);$("pm").textContent=MODES[mode]};ui()}
+ $("pa").onclick=function(){if(mode==="one"){mode="seq";ls("mode",mode);bindSegRefresh()}loadSong(avail()[0],true)};
+ function bindSegRefresh(){var x=document.querySelectorAll("#sg button"),j;for(j=0;j<x.length;j++)x[j].className=x[j].getAttribute("data-md")===mode?"on":""}
+ bindSeg();ui()}
 function chNums(s){var p=s.ch.split("–"),a=parseInt(p[0],10),z=parseInt(p[1]||p[0],10),r=[];for(;a<=z;a++)r.push(a);return r}
 function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var bi=BOOKS.indexOf(s.book);
  var h='<div class="top"><a href="#/">‹ 曲目</a><h1>'+esc(s.book)+' '+s.ch+' 章</h1></div>';
- h+='<div class="card"><p class="big">'+s.n+'．'+esc(s.title)+'</p><p class="meta">'+esc(s.en)+'</p><div class="verse">「'+esc(s.verse)+'」</div><div class="vref">'+esc(s.vref)+'</div></div>';
+ h+='<div class="tcard" style="--bc:'+BC[bi]+'"><span class="no2">第 '+s.n+' 首</span><p class="big">'+esc(s.title)+'</p><p class="meta">'+esc(s.en)+'</p><div class="verse">「'+esc(s.verse)+'」</div><div class="vref">— '+esc(s.vref)+'</div></div>';
  if(s.a){h+='<div class="card player"><input type="range" id="sk" min="0" max="'+(au.duration||s.d)+'" step="1" value="'+(cur===n?au.currentTime:0)+'"><div class="time"><span id="tm">'+fmt(cur===n?au.currentTime:0)+' / '+fmt(s.d)+'</span><span id="tl"></span></div>'+
   '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
-  '<div class="btnrow" style="padding:0"><button class="btn alt" id="pm">'+MODES[mode]+'</button></div>'+
-  '<div class="chips"><span class="sm" style="align-self:center">定時停止</span><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
- else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。這段經文可以先用旁邊已完成的曲子襯底，或直接讀經。</p></div>';
- h+='<div class="card"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><div class="chips" id="chs"></div><div id="rd" class="read" style="margin-top:14px"></div>'+
+  '<div class="lbl">播放方式</div>'+segH()+'<div class="lbl">定時停止</div><div class="tm"><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
+ else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。可以先用已完成的曲子襯底，或直接讀經。</p></div>';
+ h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><div class="chs" id="chs"></div><div id="rd" class="read"></div>'+
   '<div class="nav"><button class="btn alt" id="rp">‹ 上一章</button><button class="btn alt" id="rn">下一章 ›</button></div>'+
   '<div class="chips"><span class="sm" style="align-self:center">字體</span><button class="chip" id="f1">小</button><button class="chip" id="f2">大</button><button class="chip" id="f3">特大</button></div></div>';
- h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(s.pic)+'</p><h3 style="margin-top:12px">朗讀建議</h3><p class="note">'+esc(s.tips)+'</p><h3 style="margin-top:12px">音樂設計</h3><p class="note">'+esc(s.design)+'</p><p class="meta">'+esc(s.key)+' · '+esc(s.meter)+' · '+s.bpm+' BPM · 主奏：'+esc(s.lead)+' · 襯底：'+esc(s.bed)+'</p></div>';
+ h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(s.pic)+'</p></div><div class="card"><h3>朗讀建議</h3><p class="note">'+esc(s.tips)+'</p></div><div class="card"><h3>音樂設計</h3><p class="note">'+esc(s.design)+'</p><p class="meta" style="margin-top:10px">'+esc(s.key)+' · '+esc(s.meter)+' · '+s.bpm+' BPM<br>主奏：'+esc(s.lead)+'　襯底：'+esc(s.bed)+'</p></div>';
  $("app").innerHTML=h;window.scrollTo(0,0);
  var ch=chNums(s);if(!rdCh||ch.indexOf(rdCh)<0||rdBook!==bi)rdCh=ch[0];rdBook=bi;
  function drawChips(){var c="";for(var i=0;i<ch.length;i++)c+='<button class="chip'+(ch[i]===rdCh?" on":"")+'" data-c="'+ch[i]+'">'+ch[i]+'</button>';$("chs").innerHTML=c;var bs=$("chs").querySelectorAll("button");for(i=0;i<bs.length;i++)bs[i].onclick=function(){rdCh=parseInt(this.getAttribute("data-c"),10);drawChips();draw()}}
  function draw(){var v=(window.TORAH&&TORAH[bi]&&TORAH[bi][rdCh-1])||null;var d=$("rd");d.style.setProperty("--fs",fs+"px");
-  if(!v){d.innerHTML='<p class="sm">經文載入中…</p>';return}var t='<p class="sm">'+esc(s.book)+' 第 '+rdCh+' 章（和合本）</p>';for(var i=0;i<v.length;i++)t+='<p><sup>'+(i+1)+'</sup>'+esc(v[i])+'</p>';d.innerHTML=t}
+  if(!v){d.innerHTML='<p class="sm">經文載入中…</p>';return}var t='<div class="hd">'+esc(s.book)+' 第 '+rdCh+' 章 ・ 和合本</div>';for(var i=0;i<v.length;i++)t+='<p><sup>'+(i+1)+'</sup>'+esc(v[i])+'</p>';d.innerHTML=t}
  function jump(d){var i=ch.indexOf(rdCh)+d;if(i<0||i>=ch.length)return;rdCh=ch[i];drawChips();draw();$("rd").scrollIntoView({block:"start"})}
  $("rp").onclick=function(){jump(-1)};$("rn").onclick=function(){jump(1)};
  $("f1").onclick=function(){fs=19;ls("fs",fs);draw()};$("f2").onclick=function(){fs=24;ls("fs",fs);draw()};$("f3").onclick=function(){fs=30;ls("fs",fs);draw()};
  drawChips();draw();
  if(!window.TORAH){var sc=document.createElement("script");sc.src="data/torah.js";sc.onload=draw;document.body.appendChild(sc)}
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
-  $("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};
-  $("pm").onclick=function(){mode=mode==="one"?"seq":mode==="seq"?"shuf":"one";ls("mode",mode);$("pm").textContent=MODES[mode]};
-  var sk=$("sk");sk.oninput=function(){sk._d=1};sk.onchange=function(){if(cur===n)au.currentTime=parseFloat(sk.value);sk._d=0};
+  $("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};bindSeg();
+  var sk=$("sk");function pr(){var m=parseFloat(sk.max)||1;sk.style.setProperty("--p",(sk.value/m*100)+"%")}pr();sk.oninput=function(){sk._d=1;pr()};sk.onchange=function(){if(cur===n)au.currentTime=parseFloat(sk.value);sk._d=0};
   var cs=document.querySelectorAll(".chip[data-m]");for(var i=0;i<cs.length;i++)cs[i].onclick=function(){setTimer(parseInt(this.getAttribute("data-m"),10))}}
  ui()}
 var rdBook=-1;
 function about(){curView=0;var h='<div class="top"><a href="#/">‹ 曲目</a><h1>關於</h1></div><div class="card"><h3>摩西五經讀經音樂</h3><p class="note">創世記到申命記，二十首純音樂，讀到哪一卷哪一章，就放對應的那一首。沒有人聲、沒有鼓組，音樂放在經文底下，小到「關掉才發現剛才有音樂」。</p>'+
- '<p class="note">有些曲子在 Suno 生成了兩個版本，這裡把同曲名的兩個版本接在一起連續播放，中間輕輕交疊。</p><p class="note">耶和華啊，你的話安定在天，直到永遠。（詩篇 119:89）</p></div>'+
- '<div class="card"><h3>更新</h3><p class="note">版本 '+VER+'</p><button class="btn" id="up">檢查更新</button><p class="note" id="us"></p></div>'+
- '<div class="card"><p class="sm">貴格會新埔教會（Xinpu Friend Church）<br>國度321空中團契（Kingdom 321 Air Fellowship）</p><p class="sm">音樂由 AI 工具生成，經人工挑選。</p></div>';
+ '<p class="note" style="margin-top:10px">有些曲子在 Suno 生成了兩個版本，這裡把同曲名的兩個版本接在一起連續播放，中間輕輕交疊。</p><p class="note" style="margin-top:10px;color:#f0d9a0">耶和華啊，你的話安定在天，直到永遠。（詩篇 119:89）</p></div>'+
+ '<div class="card"><h3>更新</h3><p class="note">版本 '+VER+'</p><div class="cta" style="padding:12px 0 0"><button class="btn" id="up">檢查更新</button></div><p class="note" id="us" style="margin-top:8px"></p></div>'+
+ '<div class="card"><p class="sm">貴格會新埔教會（Xinpu Friend Church）<br>國度321空中團契（Kingdom 321 Air Fellowship）</p><p class="sm" style="margin-top:6px">音樂由 AI 工具生成，經人工挑選。</p></div>';
  $("app").innerHTML=h;$("up").onclick=function(){$("us").textContent="檢查中…";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v!==VER){$("us").textContent="有新版本 "+j.v+"，更新中…";var done=function(){location.reload()};if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done,done)}else done()}else $("us").textContent="已是最新版"}).catch(function(){$("us").textContent="沒有網路，稍後再試"})};ui()}
 function route(){var h=location.hash||"#/";var m=h.match(/^#\/t\/(\d+)/);if(m)track(parseInt(m[1],10));else if(h==="#/about")about();else home()}
 window.onhashchange=route;route();
