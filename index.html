@@ -123,6 +123,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .blsel select,.imbar select{flex:1;min-width:0;background:rgba(0,0,0,.08);color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:8px 8px;font-size:15px}
 .imbar select{flex:0 1 150px;font-size:13px;padding:5px 6px}.imbar select option,.blsel select option{color:#222}
 .read[dir=rtl],.imtx[dir=rtl]{text-align:right}.read .hd{direction:ltr;unicode-bidi:isolate;text-align:center}
+.lang select.lgsel{border:0;border-left:1px solid var(--line);background:transparent;color:#fff;font-size:14px;padding:5px 6px;max-width:112px;-webkit-appearance:none;appearance:none}
+.lang select.lgsel option{color:#222}.card .lang select.lgsel{font-size:16px;padding:8px 10px;max-width:150px;color:#f4ecd8}
+.lgrow{padding:10px 16px 0}.lgrow .lang{position:static;display:inline-flex}
 </style></head><body><div id="app"></div>
 <div class="imv" id="imv"><div class="imbar"><button id="imx">✕ 關閉</button><span class="sp"></span><select id="imbl" data-nl="1"></select><button id="imt">背景</button><button id="ims">A−</button><button id="imb">A+</button></div><div class="imbody" id="imbody"><div class="imtx" id="imtx" data-nl="1"></div></div><div class="imfoot"><button id="imp">♪ 暫停</button><span class="lb">自動捲動</span><button id="ia0">關</button><button id="ia1">慢</button><button id="ia2">中</button><button id="ia3">快</button></div></div>
 <div class="upd" id="upd">有新版本，點此更新</div>
@@ -130,7 +133,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/bible.js"></script>
 <script src="data/songs.js"></script>
 <script>
-var VER="2026.12.19.1600";
+var VER="2026.12.19.1630";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -175,7 +178,11 @@ function blOpts(sel){var o=[["ui",lz("跟隨介面語言")],["hant",lz("繁體�
  sel.innerHTML=h;sel.setAttribute("data-nl","1")}
 function blBind(sel,cb){blOpts(sel);sel.onchange=function(){BL=sel.value;ls("BL",BL);var o=document.querySelectorAll("select[data-nl]"),i;for(i=0;i<o.length;i++)if(o[i]!==sel)o[i].value=BL;if(!TD())loadTorah(cb);cb()}}
 function loadTorah(cb){if(TD()){cb();return}var sc=document.createElement("script");var k=tk();sc.src=k==="en"?"data/torah_en.js":(k==="hans"?"data/torah_hans.js":(k==="hant"?"data/torah.js":"data/bt/"+k+".law.js"));sc.onload=cb;document.body.appendChild(sc)}
-function lgH(){return '<div class="lang" id="lg"><button data-l="hant" class="'+(L==="hant"?"on":"")+'">繁</button><button data-l="hans" class="'+(L==="hans"?"on":"")+'">简</button><button data-l="en" class="'+(L==="en"?"on":"")+'">EN</button></div>'}
+function blOptH(){var h='<option value="ui"'+(BL==="ui"?" selected":"")+'>🌐 '+(L==="en"?"Auto":lz("自動"))+'</option>',o=[["hant","繁體 和合本"],["hans","简体 和合本"],["en","English WEB"]],i;
+ for(i=0;i<BTL.length;i++)o.push([BTL[i][0],BTL[i][1]]);
+ for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(o[i][0]===BL?" selected":"")+'>'+esc(o[i][1])+'</option>';return h}
+function lgH(){return '<div class="lang" id="lg"><button data-l="hant" class="'+(L==="hant"?"on":"")+'">繁</button><button data-l="hans" class="'+(L==="hans"?"on":"")+'">简</button><button data-l="en" class="'+(L==="en"?"on":"")+'">EN</button><select class="lgsel" data-nl="1" aria-label="Bible language">'+blOptH()+'</select></div>'}
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.className==="lgsel"){BL=t.value;ls("BL",BL);route();locAll()}});
 function setLang(l){L=l;ls("L",l);route();locAll();if(cur){ms();ui()}}
 document.addEventListener("click",function(e){var b=e.target;while(b&&b!==document.body){if(b.getAttribute&&b.getAttribute("data-l")&&b.parentNode&&b.parentNode.id==="lg"){setLang(b.getAttribute("data-l"));return}b=b.parentNode}});
 
@@ -227,10 +234,10 @@ function home(){curView=0;var h='<div class="hero"><div class="bg"></div>'+lgH()
  $("pa").onclick=function(){if(!avail().length)return;if(mode==="one"){mode="seq";ls("mode",mode)}loadSong(avail()[0],true)};
  ui()}
 function partPage(pi){curView=0;var p=PARTS[pi];if(!p){location.hash="#/";return}
- if(pi!==0){var h='<div class="top"><a href="#/">‹ 首頁</a><h1>'+pn(p)+'</h1></div><div class="card"><h3>這一部分的讀經音樂籌備中</h3><p class="note">音樂完成後，會依書卷與章節放在這裡，讀到哪一章就播放對應的那一首。</p></div><div class="sec">書卷</div>',i;
+ if(pi!==0){var h='<div class="top"><a href="#/">‹ 首頁</a><h1>'+pn(p)+'</h1></div><div class="lgrow">'+lgH()+'</div><div class="card"><h3>這一部分的讀經音樂籌備中</h3><p class="note">音樂完成後，會依書卷與章節放在這裡，讀到哪一章就播放對應的那一首。</p></div><div class="sec">書卷</div>',i;
   for(i=p.a;i<=p.z;i++)h+='<div class="pbk"><b style="font-weight:500">'+bn(i)+'</b><span>'+BIBLE[i][2]+' 章</span></div>';
   $("app").innerHTML=h;ui();return}
- var h='<div class="top"><a href="#/">‹ 首頁</a><h1>'+pn(p)+'</h1></div>';
+ var h='<div class="top"><a href="#/">‹ 首頁</a><h1>'+pn(p)+'</h1></div><div class="lgrow">'+lgH()+'</div>';
  h+='<div class="cta"><button class="btn" id="pa">▶ 從頭連播</button></div>'+segH();
  var b,i;for(b=0;b<5;b++){h+='<div class="book" style="--bc:'+BC[b]+'"><i></i>'+BOOKS[b]+' <span>'+(L==="en"?BOOKDESC_EN[b]:BOOKDESC[b])+'</span></div>';
   for(i=0;i<SONGS.length;i++){var s=SONGS[i];if(s.book!==BOOKS[b])continue;
@@ -242,13 +249,13 @@ function partPage(pi){curView=0;var p=PARTS[pi];if(!p){location.hash="#/";return
 function btlH(){var h="",i,b;for(i=0;i<BTL.length;i++){b=BTL[i];h+='<p class="sm" style="margin-top:6px"><b data-nl="1">'+esc(b[1])+'</b>　'+esc(L==="en"?b[4]:b[3])+'</p>'}return h}
 function chNums(s){var p=s.ch.split("–"),a=parseInt(p[0],10),z=parseInt(p[1]||p[0],10),r=[];for(;a<=z;a++)r.push(a);return r}
 function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var bi=BOOKS.indexOf(s.book);
- var h='<div class="top"><a href="#/p/0">‹ 曲目</a><h1>'+esc(s.book)+' '+s.ch+' 章</h1></div>';
+ var h='<div class="top"><a href="#/p/0">‹ 曲目</a><h1>'+esc(s.book)+' '+s.ch+' 章</h1></div><div class="lgrow">'+lgH()+'</div>';
  h+='<div class="tcard" style="--bc:'+BC[bi]+'"><span class="no2">第 '+s.n+' 首</span><p class="big">'+esc(sf(s,"title"))+'</p><p class="meta">'+esc(L==="en"?s.title:s.en)+'</p><div class="verse">'+(L==="en"?'“'+esc(sf(s,"verse"))+'”':'「'+esc(s.verse)+'」')+'</div><div class="vref">— '+esc(sf(s,"vref"))+'</div></div>';
  if(s.a){h+='<div class="card player"><input type="range" id="sk" min="0" max="'+(au.duration||s.d)+'" step="1" value="'+(cur===n?au.currentTime:0)+'"><div class="time"><span id="tm">'+fmt(cur===n?au.currentTime:0)+' / '+fmt(s.d)+'</span><span id="tl"></span></div>'+
   '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
   '<div class="lbl">播放方式</div>'+segH()+'<div class="lbl">定時停止</div><div class="tm"><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
  else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。可以先用已完成的曲子襯底，或直接讀經。</p></div>';
- h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="blsel"><span class="sm">經文語言</span><select id="bl"></select></div><div class="chs" id="chs"></div><div id="rd" class="read"></div>'+
+ h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="chs" id="chs"></div><div id="rd" class="read"></div>'+
   '<div class="nav"><button class="btn alt" id="rp">‹ 上一章</button><button class="btn alt" id="rn">下一章 ›</button></div>'+
   '<div class="chips"><span class="sm" style="align-self:center">字體</span><button class="chip" id="f1">小</button><button class="chip" id="f2">大</button><button class="chip" id="f3">特大</button></div></div>';
  h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(sf(s,"pic"))+'</p></div><div class="card"><h3>朗讀建議</h3><p class="note">'+esc(sf(s,"tips"))+'</p></div><div class="card"><h3>音樂設計</h3><p class="note">'+esc(sf(s,"design"))+'</p><p class="meta" style="margin-top:10px">'+esc(sf(s,"key"))+' · '+esc(s.meter)+' · '+s.bpm+' BPM<br>主奏：'+esc(sf(s,"lead"))+'　襯底：'+esc(sf(s,"bed"))+'</p></div>';
@@ -261,7 +268,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
  function jump(d){var i=ch.indexOf(rdCh)+d;if(i<0||i>=ch.length)return;rdCh=ch[i];drawChips();draw();$("rd").scrollIntoView({block:"start"})}
  $("rp").onclick=function(){jump(-1)};$("rn").onclick=function(){jump(1)};
  $("f1").onclick=function(){fs=19;ls("fs",fs);draw()};$("f2").onclick=function(){fs=24;ls("fs",fs);draw()};$("f3").onclick=function(){fs=30;ls("fs",fs);draw()};
- $("im").onclick=function(){immersive(s,bi)};blBind($("bl"),draw);
+ $("im").onclick=function(){immersive(s,bi)};
  drawChips();draw();
  if(!TD())loadTorah(draw)
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
