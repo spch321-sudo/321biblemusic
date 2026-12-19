@@ -145,7 +145,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.1925";
+var VER="2026.12.19.1930";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -185,7 +185,7 @@ function sf(s,k){if(UL&&(k==="title"||k==="verse"||k==="vref")){var u=sfU(s,k);i
 var BL=ls("BL")||"ui";var BTK={};(function(){for(var i=0;i<BTL.length;i++)BTK[BTL[i][0]]=BTL[i]})();if(BL!=="ui"&&BL!=="hant"&&BL!=="hans"&&BL!=="en"&&!BTK[BL])BL="ui";
 var L0=L,UL="",UK={};(function(){for(var i=0;i<UITR.K.length;i++)UK[UITR.K[i]]=i})();
 function applyBL(){UL="";L=L0;if(BL==="hant"||BL==="hans"||BL==="en")L=BL;else if(BTK[BL]&&UITR.T[BL]){UL=BL;L="en"}
- if(UL)setTimeout(function(){try{if(!(BT[UL]&&BT[UL].law))loadTorah(function(){if(UL)route()})}catch(e){}},0);
+ if(UL)setTimeout(function(){try{if(!(window.BT&&BT[UL]&&BT[UL].law))loadTorah(function(){if(UL)route()})}catch(e){}},0);
  try{document.documentElement.lang=UL||(L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant"))}catch(e){}}
 function chw(T,n){return (UL==="ja"||UL==="ko")?n+T[20]:T[20]+" "+n}
 function uiX(o){var T=UITR.T[UL],m=/^(\s*(?:▶|‹|🔊|■|☀|✕|♪)?\s*)([\s\S]*?)(\s*›?\s*)$/.exec(o),k=m[2],i=UK[k],r;
