@@ -133,6 +133,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .paper input[type=range]::-moz-range-track{background:rgba(70,50,15,.28)}
 .paper input[type=range]::-webkit-slider-thumb{background:#8a5d12;box-shadow:0 1px 6px rgba(0,0,0,.4)}
 .paper input[type=range]{touch-action:pan-y}
+#mvv{height:10px!important;border-radius:5px;margin:10px 0;border:1px solid rgba(70,50,15,.35);background:linear-gradient(90deg,#c8922e var(--p),rgba(70,50,15,.18) var(--p))!important}
+#mvv::-webkit-slider-runnable-track{background:transparent!important;height:10px}
+#mvv::-webkit-slider-thumb{width:26px;height:26px;margin-top:-9px;background:#8a5d12;border:2px solid #fff3cf}
+#mvv::-moz-range-track{background:transparent!important}
 </style></head><body><div id="app"></div>
 <div class="imv" id="imv"><div class="imbar"><button id="imx">✕ 關閉</button><span class="sp"></span><select id="imbl" data-nl="1"></select><button id="imt">背景</button><button id="ims">A−</button><button id="imb">A+</button></div><div class="imbody" id="imbody"><div class="imtx" id="imtx" data-nl="1"></div></div><div class="imfoot"><button id="imvv">🔊</button><button id="imp">♪ 暫停</button><span class="lb">自動捲動</span><button id="ia0">關</button><button id="ia1">慢</button><button id="ia2">中</button><button id="ia3">快</button></div></div>
 <div class="upd" id="upd">有新版本，點此更新</div>
@@ -141,7 +145,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.1850";
+var VER="2026.12.19.1900";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
