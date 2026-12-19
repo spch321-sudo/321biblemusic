@@ -118,13 +118,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .sec{padding:14px 18px 4px;font-size:13px;color:#9fb0c6;letter-spacing:.12em}
 .pbk{display:flex;justify-content:space-between;padding:13px 16px;margin:0 16px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#dbe3ee}
 .pbk span{color:#8fa0b6;font-size:14px}
+.upd{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;background:linear-gradient(135deg,#f6d47c,#c9953a);color:#2b1d05;font-weight:700;text-align:center;padding:12px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:15px;display:none}
 </style></head><body><div id="app"></div>
 <div class="imv" id="imv"><div class="imbar"><button id="imx">✕ 關閉</button><span class="sp"></span><button id="imt">背景</button><button id="ims">A−</button><button id="imb">A+</button></div><div class="imbody" id="imbody"><div class="imtx" id="imtx"></div></div><div class="imfoot"><button id="imp">♪ 暫停</button><span class="lb">自動捲動</span><button id="ia0">關</button><button id="ia1">慢</button><button id="ia2">中</button><button id="ia3">快</button></div></div>
+<div class="upd" id="upd">有新版本，點此更新</div>
 <div class="mini" id="mini"><a id="mt" href="#/"></a><button id="mb">▶</button></div>
 <script src="data/bible.js"></script>
 <script src="data/songs.js"></script>
 <script>
-var VER="2026.12.19.1450";
+var VER="2026.12.19.1500";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -135,7 +137,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorag
 var L=ls("L");if(L!=="hant"&&L!=="hans"&&L!=="en"){var nl=(navigator.language||"zh-TW");L=nl.indexOf("zh")===0?(/CN|SG|Hans/i.test(nl)?"hans":"hant"):"en"}
 var HM={};(function(){for(var i=0;i<HK.length;i++)HM[HK.charAt(i)]=HV.charAt(i)})();
 function hs(t){var r="",i,c;for(i=0;i<t.length;i++){c=t.charAt(i);r+=HM[c]||c}return r}
-var EXACT={"從創世記到啟示錄，分成九個部分，一部分一部分製作。目前先完成摩西五經：二十首純音樂，讀到哪一卷哪一章，就放對應的那一首。沒有人聲、沒有鼓組，音樂放在經文底下，小到「關掉才發現剛才有音樂」。":"From Genesis to Revelation, in nine parts made one at a time. First comes the Torah: twenty pieces of instrumental music. Wherever you are reading, play the matching piece. No voices and no drum kit: the music sits beneath the text, so quiet that you only notice it when it stops.","小":"S","大":"L","特大":"XL","關":"Off","慢":"Slow","中":"Med","快":"Fast","紙頁":"Paper","護眼":"Sepia","夜間":"Night","背景":"Theme","更新":"Update","取消":"Cancel","關於":"About","讀經":"Read","畫面":"Scene","音樂設計":"Music design","朗讀建議":"Reading tips","播放方式":"Play mode","定時停止":"Sleep timer","字體":"Text","單曲循環":"Repeat one","順序連播":"In order","隨機連播":"Shuffle","製作中":"Coming soon","摩西五經":"Five Books of Moses","讀經音樂":"Reading Music","321 讀經音樂":"321 Bible Reading Music","舊約":"Old Testament","新約":"New Testament","書卷":"Books","▶ 播放已完成的曲子":"▶ Play finished pieces","即將推出":"Coming soon","‹ 首頁":"‹ Home","這一部分的讀經音樂籌備中":"Music for this part is in preparation","音樂完成後，會依書卷與章節放在這裡，讀到哪一章就播放對應的那一首。":"When the music is ready it will appear here by book and chapter, and the piece for the chapter you are reading will play.","摩西五經讀經音樂":"Torah Reading Music","檢查更新":"Check for updates","檢查中…":"Checking…","已是最新版":"You have the latest version","沒有網路，稍後再試":"No connection, try again later","經文載入中…":"Loading text…","語言 / Language":"Language",
+var EXACT={"從創世記到啟示錄，分成九個部分，一部分一部分製作。目前先完成摩西五經：二十首純音樂，讀到哪一卷哪一章，就放對應的那一首。沒有人聲、沒有鼓組，音樂放在經文底下，小到「關掉才發現剛才有音樂」。":"From Genesis to Revelation, in nine parts made one at a time. First comes the Torah: twenty pieces of instrumental music. Wherever you are reading, play the matching piece. No voices and no drum kit: the music sits beneath the text, so quiet that you only notice it when it stops.","小":"S","大":"L","特大":"XL","關":"Off","慢":"Slow","中":"Med","快":"Fast","紙頁":"Paper","護眼":"Sepia","夜間":"Night","背景":"Theme","更新":"Update","取消":"Cancel","關於":"About","有新版本，點此更新":"New version available. Tap to update","讀經":"Read","畫面":"Scene","音樂設計":"Music design","朗讀建議":"Reading tips","播放方式":"Play mode","定時停止":"Sleep timer","字體":"Text","單曲循環":"Repeat one","順序連播":"In order","隨機連播":"Shuffle","製作中":"Coming soon","摩西五經":"Five Books of Moses","讀經音樂":"Reading Music","321 讀經音樂":"321 Bible Reading Music","舊約":"Old Testament","新約":"New Testament","書卷":"Books","▶ 播放已完成的曲子":"▶ Play finished pieces","即將推出":"Coming soon","‹ 首頁":"‹ Home","這一部分的讀經音樂籌備中":"Music for this part is in preparation","音樂完成後，會依書卷與章節放在這裡，讀到哪一章就播放對應的那一首。":"When the music is ready it will appear here by book and chapter, and the piece for the chapter you are reading will play.","摩西五經讀經音樂":"Torah Reading Music","檢查更新":"Check for updates","檢查中…":"Checking…","已是最新版":"You have the latest version","沒有網路，稍後再試":"No connection, try again later","經文載入中…":"Loading text…","語言 / Language":"Language",
 "創世記到申命記，二十首純音樂，讀到哪一卷哪一章，就放對應的那一首。沒有人聲、沒有鼓組，音樂放在經文底下，小到「關掉才發現剛才有音樂」。":"Twenty pieces of instrumental music from Genesis to Deuteronomy. Wherever you are reading, play the matching piece. No voices and no drum kit: the music sits beneath the text, so quiet that you only notice it when it stops.",
 "有些曲子在 Suno 生成了兩個版本，這裡把同曲名的兩個版本接在一起連續播放，中間輕輕交疊。":"Some pieces were generated in two versions with Suno. Here the two versions of the same piece are joined and play one after the other, overlapping gently in the middle.",
 "背景播放：按下播放後可切到別的 App 或鎖定螢幕，音樂會繼續，鎖屏畫面有上一首、下一首與快退快進。若手機因省電暫停，回到 App 會自動接續。":"Background play: after you press play you can switch to another app or lock the screen and the music continues, with previous, next and skip controls on the lock screen. If the phone pauses it to save power, it resumes when you return to the app.",
@@ -278,5 +280,19 @@ function immersive(s,bi){var v=$("imv"),tx=$("imtx"),bd=$("imbody");
  bd.onclick=function(){v._h=!v._h;theme()};bd.ontouchstart=function(){if(imAuto){imAuto=0;auto(0)}};bd.onwheel=bd.ontouchstart}
 function route(){var h=location.hash||"#/";var m=h.match(/^#\/t\/(\d+)/),q=h.match(/^#\/p\/(\d+)/);if(m)track(parseInt(m[1],10));else if(q)partPage(parseInt(q[1],10));else if(h==="#/about")about();else home()}
 window.onhashchange=route;obsOn();route();locAll();
+var updBusy=false;
+function applyUpd(j){var done=function(){location.reload()};try{sessionStorage.setItem("updTry",j)}catch(e){}
+ var go=function(){if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches["delete"](k)}))}).then(done,done)}else done()};
+ if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()["catch"](function(){})}))}).then(go,go)}else go()}
+function chkUpd(){if(updBusy||!navigator.onLine)return;updBusy=true;
+ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){updBusy=false;if(!j||!j.v||j.v===VER)return;
+  var tried=null;try{tried=sessionStorage.getItem("updTry")}catch(e){}
+  var playing=cur&&!au.paused;
+  if(playing||tried===j.v){var u=$("upd");u.style.display="block";u.onclick=function(){applyUpd(j.v)};if(L!=="hant")locWalk(u)}
+  else applyUpd(j.v)}).catch(function(){updBusy=false})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chkUpd()});
+window.addEventListener("online",chkUpd);window.addEventListener("focus",chkUpd);
+setInterval(chkUpd,600000);setTimeout(chkUpd,1500);
+
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});
 </script></body></html>
