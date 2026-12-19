@@ -132,7 +132,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .paper input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#b8862b var(--p),rgba(70,50,15,.28) var(--p))}
 .paper input[type=range]::-moz-range-track{background:rgba(70,50,15,.28)}
 .paper input[type=range]::-webkit-slider-thumb{background:#8a5d12;box-shadow:0 1px 6px rgba(0,0,0,.4)}
-.paper input[type=range]{touch-action:pan-y}
 #mvv{height:10px!important;border-radius:5px;margin:10px 0;border:1px solid rgba(70,50,15,.35);background:linear-gradient(90deg,#c8922e var(--p),rgba(70,50,15,.18) var(--p))!important}
 #mvv::-webkit-slider-runnable-track{background:transparent!important;height:10px}
 #mvv::-webkit-slider-thumb{width:26px;height:26px;margin-top:-9px;background:#8a5d12;border:2px solid #fff3cf}
@@ -145,7 +144,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.1930";
+var VER="2026.12.19.1950";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -402,9 +401,13 @@ var PRON321 = (function () {
 var TTS_API="https://azure-tts.spch321.workers.dev",VOICES={"zh":[["雲哲","zh-TW-YunJheNeural"],["曉臻","zh-TW-HsiaoChenNeural"],["曉雨","zh-TW-HsiaoYuNeural"]],"zs":[["云帆","zh-CN-Yunfan:DragonHDLatestNeural"],["晓辰","zh-CN-Xiaochen:DragonHDLatestNeural"],["云哲","zh-TW-YunJheNeural"]],"en":[["Andrew","en-US-AndrewNeural"],["Emma","en-US-EmmaNeural"],["Brian","en-US-BrianNeural"]],"ru":[["Svetlana","ru-RU-SvetlanaNeural"],["Dmitry","ru-RU-DmitryNeural"]],"it":[["Elsa","it-IT-ElsaNeural"],["Diego","it-IT-DiegoNeural"]],"de":[["Katja","de-DE-KatjaNeural"],["Conrad","de-DE-ConradNeural"]],"fr":[["Denise","fr-FR-DeniseNeural"],["Henri","fr-FR-HenriNeural"]],"es":[["Dalia","es-MX-DaliaNeural"],["Jorge","es-MX-JorgeNeural"],["Elvira","es-ES-ElviraNeural"]],"ceb":[["Angelo","fil-PH-AngeloNeural"],["Blessica","fil-PH-BlessicaNeural"]],"ne":[["Hemkala","ne-NP-HemkalaNeural"],["Sagar","ne-NP-SagarNeural"]],"hi":[["Madhur","hi-IN-MadhurNeural"],["Swara","hi-IN-SwaraNeural"]],"bn":[["Nabanita","bn-BD-NabanitaNeural"],["Pradeep","bn-BD-PradeepNeural"]],"uk":[["Polina","uk-UA-PolinaNeural"],["Ostap","uk-UA-OstapNeural"]],"am":[["Mekdes","am-ET-MekdesNeural"],["Ameha","am-ET-AmehaNeural"]],"ta":[["Pallavi","ta-IN-PallaviNeural"],["Valluvar","ta-IN-ValluvarNeural"]],"sw":[["Zuri","sw-KE-ZuriNeural"],["Rafiki","sw-KE-RafikiNeural"]],"fa":[["Dilara","fa-IR-DilaraNeural"],["Farid","fa-IR-FaridNeural"]],"pt":[["Francisca","pt-BR-FranciscaNeural"],["Antonio","pt-BR-AntonioNeural"]],"el":[["Athina","el-GR-AthinaNeural"],["Nestoras","el-GR-NestorasNeural"]],"he":[["Avri","he-IL-AvriNeural"],["Hila","he-IL-HilaNeural"]],"ar":[["Hamed","ar-SA-HamedNeural"],["Zariyah","ar-SA-ZariyahNeural"]],"th":[["Niwat","th-TH-NiwatNeural"],["Premwadee","th-TH-PremwadeeNeural"]],"vi":[["Nam Minh","vi-VN-NamMinhNeural"],["Hoài My","vi-VN-HoaiMyNeural"]],"my":[["Thiha","my-MM-ThihaNeural"],["Nilar","my-MM-NilarNeural"]],"tl":[["Angelo","fil-PH-AngeloNeural"],["Blessica","fil-PH-BlessicaNeural"]],"id":[["Ardi","id-ID-ArdiNeural"],["Gadis","id-ID-GadisNeural"]],"ja":[["ケイタ","ja-JP-KeitaNeural"],["ナナミ","ja-JP-NanamiNeural"],["ダイチ","ja-JP-DaichiNeural"]],"ko":[["인준","ko-KR-InJoonNeural"],["선희","ko-KR-SunHiNeural"]]};
 var MV=parseFloat(ls("mv")||"0.22");if(!(MV>=0&&MV<=0.6))MV=0.22;
 var aCtx=null,aGain=null;
-function setMusicVol(v){try{au.volume=v}catch(e){}
- if(Math.abs(au.volume-v)>0.01&&!aGain){try{var C=window.AudioContext||window.webkitAudioContext;aCtx=new C();var sr=aCtx.createMediaElementSource(au);aGain=aCtx.createGain();sr.connect(aGain);aGain.connect(aCtx.destination)}catch(e){aGain=null}}
- if(aGain){aGain.gain.value=v;if(aCtx.state==="suspended")aCtx.resume()}}
+var volCap="";
+function setMusicVol(v){volCap="native";try{au.volume=v}catch(e){}
+ if(Math.abs(au.volume-v)>0.01){volCap="gain";
+  if(!aGain&&!aGainTry){aGainTry=1;try{var C=window.AudioContext||window.webkitAudioContext;aCtx=new C();var sr=aCtx.createMediaElementSource(au);aGain=aCtx.createGain();sr.connect(aGain);aGain.connect(aCtx.destination)}catch(e){aGain=null}}
+  if(aGain){aGain.gain.value=v;try{if(aCtx.state!=="running")aCtx.resume()}catch(e){}}else volCap="none"}
+ var e=document.getElementById("mvp");if(e)e.textContent=Math.round(v*100)+"%"+(volCap==="none"?" ⚠ 此裝置無法調整，請用手機音量鍵":"")}
+var aGainTry=0;
 var V={on:false,gen:0,q:[],i:0,chs:[],ci:0,bi:0,va:new Audio(),hook:null,err:0};
 function vKey(){var k=tk();return k==="hans"?"zs":(k==="hant"?"zh":k)}
 function vList(){return VOICES[vKey()]||VOICES.en}
@@ -490,8 +493,8 @@ var curView=0,rdCh=0;
 var BC=["#f0c565","#ee9a5c","#b79bea","#78cc9a","#e8806f"];
 function segH(){var h='<div class="seg" id="sg">',k;for(k in MODES)h+='<button data-md="'+k+'" class="'+(k===mode?"on":"")+'">'+MODES[k]+'</button>';return h+'</div>'}
 function bindSeg(){var b=document.querySelectorAll("#sg button"),i;for(i=0;i<b.length;i++)b[i].onclick=function(){mode=this.getAttribute("data-md");ls("mode",mode);var x=document.querySelectorAll("#sg button"),j;for(j=0;j<x.length;j++)x[j].className=x[j].getAttribute("data-md")===mode?"on":""}}
-function bn(i){return L==="en"?BIBLE[i][1]:BIBLE[i][0]}
-function pn(p){return L==="en"?p.e:p.n}
+function bn(i){if(UL&&UITR.B[UL])return UITR.B[UL][i];return L==="en"?BIBLE[i][1]:BIBLE[i][0]}
+function pn(p){if(UL&&UITR.T[UL])return UITR.T[UL][5+PARTS.indexOf(p)];return L==="en"?p.e:p.n}
 function partSongs(pi){var a=[],i;for(i=0;i<SONGS.length;i++)if(PARTS[pi].live&&pi===0)a.push(SONGS[i]);return a}
 function home(){curView=0;var h='<div class="hero"><div class="bg"></div>'+lgH()+'<a class="about" href="#/about">關於</a><img src="img/cover.jpg" alt=""><h1>321 讀經音樂</h1><p class="en">Music for Reading the Whole Bible</p><p class="sub">讀到哪裡，就放哪一首</p></div>';
  h+='<div class="cta"><button class="btn" id="pa">▶ 播放已完成的曲子</button></div><div class="sec">舊約</div><div class="pg">';
@@ -527,7 +530,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
   '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
   '<div class="lbl">播放方式</div>'+segH()+'<div class="lbl">定時停止</div><div class="tm"><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
  else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。可以先用已完成的曲子襯底，或直接讀經。</p></div>';
- h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="tts"><button class="btn" id="vb">🔊 人聲朗讀本章（音樂變小聲）</button><div class="vrow"><span class="sm">聲音</span><select id="vs" data-nl="1"></select><span class="sm">語速</span><select id="vr"><option value="0.85">慢</option><option value="1">標準</option><option value="1.2">快</option></select></div><div class="vrow"><span class="sm">音樂音量</span><input type="range" id="mvv" min="0" max="60" step="2"></div></div><div class="chs" id="chs"></div><div id="rd" class="read"></div>'+
+ h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="tts"><button class="btn" id="vb">🔊 人聲朗讀本章（音樂變小聲）</button><div class="vrow"><span class="sm">聲音</span><select id="vs" data-nl="1"></select><span class="sm">語速</span><select id="vr"><option value="0.85">慢</option><option value="1">標準</option><option value="1.2">快</option></select></div><div class="vrow"><span class="sm">音樂音量</span><span id="mvp" class="sm"></span><input type="range" id="mvv" min="0" max="60" step="2"></div></div><div class="chs" id="chs"></div><div id="rd" class="read"></div>'+
   '<div class="nav"><button class="btn alt" id="rp">‹ 上一章</button><button class="btn alt" id="rn">下一章 ›</button></div>'+
   '<div class="chips"><span class="sm" style="align-self:center">字體</span><button class="chip" id="f1">小</button><button class="chip" id="f2">大</button><button class="chip" id="f3">特大</button></div></div>';
  h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(sf(s,"pic"))+'</p></div><div class="card"><h3>朗讀建議</h3><p class="note">'+esc(sf(s,"tips"))+'</p></div><div class="card"><h3>音樂設計</h3><p class="note">'+esc(sf(s,"design"))+'</p><p class="meta" style="margin-top:10px">'+esc(sf(s,"key"))+' · '+esc(s.meter)+' · '+s.bpm+' BPM<br>主奏：'+esc(sf(s,"lead"))+'　襯底：'+esc(sf(s,"bed"))+'</p></div>';
@@ -544,7 +547,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
  drawChips();draw();
  (function(){var vs=$("vs"),vr=$("vr"),mv=$("mvv"),l=vList(),h="",i;for(i=0;i<l.length;i++)h+='<option value="'+i+'">'+esc(l[i][0])+'</option>';vs.innerHTML=h;vs.value=ls("vc_"+vKey())||"0";
   vs.onchange=function(){ls("vc_"+vKey(),vs.value)};vr.value=String(vRate());vr.onchange=function(){ls("vrate",vr.value);if(V.on)V.va.playbackRate=vRate()};
-  mv.value=Math.round(MV*100);var mpr=function(){mv.style.setProperty("--p",(mv.value/60*100)+"%")};mpr();mv.oninput=function(){MV=parseInt(mv.value,10)/100;ls("mv",MV);mpr();setMusicVol(MV)};mv.onchange=function(){if(!V.on)setTimeout(function(){if(!V.on)setMusicVol(1)},1800)};
+  mv.value=Math.round(MV*100);var mpr=function(){mv.style.setProperty("--p",(mv.value/60*100)+"%")};mpr();var mpc=function(){var e=$("mvp");if(e)e.textContent=Math.round(MV*100)+"%"+(volCap==="none"?" ⚠":"")};mpc();mv.oninput=function(){MV=parseInt(mv.value,10)/100;ls("mv",MV);mpr();setMusicVol(MV);mpc()};mv.onchange=function(){if(!V.on)setTimeout(function(){if(!V.on)setMusicVol(1)},1800)};
   $("vb").onclick=function(){vToggle(s,bi,ch,ch.indexOf(rdCh),function(c){if(rdCh!==c){rdCh=c;drawChips();draw()}})};vUI()})();
  if(!TD())loadTorah(draw)
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
