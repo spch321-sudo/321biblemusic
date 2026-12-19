@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.2350";
+var VER="2026.12.20.0750";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -467,14 +467,14 @@ function vTrack(it,g){var a=V.va;return function(){if(g!==V.gen||!a.duration)ret
 function vUI(){var a=[$("vb"),$("imvv")],i;for(i=0;i<a.length;i++)if(a[i]){if(a[i].id==="vb")a[i].textContent=V.on?lz("■ 停止朗讀"):lz("🔊 人聲朗讀本章（音樂變小聲）");else a[i].textContent=V.on?"■":"🔊"}}
 function vStop(){V.on=false;V.gen++;try{V.va.pause()}catch(e){}vHL(null,null);setMusicVol(1);vUI()}
 function vNext(g){if(!V.on||g!==V.gen)return;var it=V.q[V.i];
- if(!it){V.ci++;if(V.ci>=V.chs.length){vStop();return}V.bi=V.bi;vChap();return}
+ if(!it){V.ci++;if(V.ci>=V.chs.length){vEnd();return}V.bi=V.bi;vChap();return}
  vFetch(it).then(function(u){if(!V.on||g!==V.gen)return;V.err=0;V.va.src=u;V.va.playbackRate=vRate();V.va.defaultPlaybackRate=vRate();try{V.va.preservesPitch=true}catch(e){}
   it.cv=-1;V.va.ontimeupdate=vTrack(it,g);vHL(V.chs[V.ci],it.a);var p=V.va.play();if(p&&p.catch)p.catch(function(){vStop()});
   var n2=V.q[V.i+1],n3=V.q[V.i+2];if(n2)vFetch(n2)["catch"](function(){});if(n3)vFetch(n3)["catch"](function(){});
   V.va.onended=function(){if(g!==V.gen)return;V.i++;vNext(g)}})["catch"](function(e){if(g!==V.gen)return;vStop();var u=$("upd");if(u){u.textContent=lz("朗讀連線失敗，稍後再試")+" ["+String(e&&e.message||e).slice(0,40)+" @"+location.host.slice(0,24)+"]";u.style.display="block";u.onclick=function(){u.style.display="none"};setTimeout(function(){u.style.display="none"},4000)}})}
 function vChap(){var g=V.gen;V.q=vSegs(V.bi,V.chs[V.ci]);V.i=0;if(V.hook)V.hook(V.chs[V.ci]);vNext(g)}
 function vToggle(s,bi,chs,ci,hook){if(V.on){vStop();return}
- var go=function(){V.on=true;V.gen++;V.bi=bi;V.chs=chs;V.ci=ci;V.hook=hook;setMusicVol(MV);
+ var go=function(){V.on=true;V.gen++;V.sn=s.n;V.bi=bi;V.chs=chs;V.ci=ci;V.hook=hook;setMusicVol(MV);
   if(s.a&&(!cur||au.paused)){loadSong(s.n,true);setMusicVol(MV)}
   vUI();vChap()};
  if(!TD())loadTorah(go);else go()}
@@ -501,7 +501,10 @@ au.addEventListener("play",function(){try{navigator.mediaSession.playbackState="
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&want&&au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}});
 au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime;sk.style.setProperty("--p",(au.currentTime/(au.duration||song(cur).d)*100)+"%")}try{if(navigator.mediaSession&&navigator.mediaSession.setPositionState&&isFinite(au.duration)&&(!au._ps||Date.now()-au._ps>2000)){au._ps=Date.now();navigator.mediaSession.setPositionState({duration:au.duration,position:Math.min(au.currentTime,au.duration),playbackRate:1})}}catch(e){}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
  if(timerEnd)tmTick()});
-var tmI=0,tmSel=0;
+var tmI=0,tmSel=0,AN=ls("an")!=="0",AUTOV=false,AUTOM=0;
+function anUI(){var l=$("anl"),b=$("anb");if(l)l.textContent=lt("自動接下一章","Auto next chapter");if(b){b.textContent=AN?lt("開","On"):lt("關","Off");b.style.opacity=AN?"1":".55"}}
+function vEnd(){var n=V.sn,hk=V.hook,s2=song(n+1);vStop();if(AN&&hk&&s2){AUTOV=true;AUTOM=s2.a?s2.n:0;location.hash="#/t/"+s2.n}}
+function autoStart(n){AUTOV=false;if(AUTOM===n){AUTOM=0;loadSong(n,true)}setTimeout(function(){var b=$("vb");if(b&&!V.on)b.onclick()},400)}
 function tmUpd(){var tl=$("tl"),l,cs=document.querySelectorAll(".chip[data-m]"),k;if(tl){if(timerEnd){l=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));var mm=Math.floor(l/60),ss=l%60;tl.textContent=lt("⏲ 還有 "+mm+":"+(ss<10?"0":"")+ss+" 後停止","⏲ Stops in "+mm+":"+(ss<10?"0":"")+ss)}else tl.textContent=""}
  for(k=0;k<cs.length;k++)cs[k].className="chip"+(timerEnd&&parseInt(cs[k].getAttribute("data-m"),10)===tmSel?" on":"")}
 function tmTick(){if(!timerEnd)return;var left=timerEnd-Date.now();
@@ -558,7 +561,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=p
   '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
   '<div class="lbl">播放方式</div>'+segH()+'<div class="lbl">定時停止</div><div class="tm"><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
  else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。可以先用已完成的曲子襯底，或直接讀經。</p></div>';
- h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="tts"><button class="btn" id="vb">🔊 人聲朗讀本章（音樂變小聲）</button><div class="vrow"><span class="sm">聲音</span><select id="vs" data-nl="1"></select><span class="sm">語速</span><select id="vr"><option value="0.85">慢</option><option value="1">標準</option><option value="1.2">快</option></select></div><div class="vrow"><span class="sm">音樂音量</span><span id="mvp" class="sm"></span><input type="range" id="mvv" min="0" max="60" step="2"></div></div><div class="chs" id="chs"></div><div class="vrow"><span class="sm">字體大小</span><button class="btn" id="rfm" style="width:auto;padding:6px 16px;font-size:15px">A−</button><button class="btn" id="rfp" style="width:auto;padding:6px 16px;font-size:18px">A+</button><span id="rfv" class="sm"></span></div><div id="rd" class="read"></div>'+
+ h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="tts"><button class="btn" id="vb">🔊 人聲朗讀本章（音樂變小聲）</button><div class="vrow"><span class="sm">聲音</span><select id="vs" data-nl="1"></select><span class="sm">語速</span><select id="vr"><option value="0.85">慢</option><option value="1">標準</option><option value="1.2">快</option></select></div><div class="vrow"><span class="sm">音樂音量</span><span id="mvp" class="sm"></span><input type="range" id="mvv" min="0" max="60" step="2"></div></div><div class="chs" id="chs"></div><div class="vrow"><span class="sm">字體大小</span><button class="btn" id="rfm" style="width:auto;padding:6px 16px;font-size:15px">A−</button><button class="btn" id="rfp" style="width:auto;padding:6px 16px;font-size:18px">A+</button><span id="rfv" class="sm"></span></div><div class="vrow"><span class="sm" id="anl"></span><button class="btn" id="anb" style="width:auto;padding:6px 16px;font-size:15px"></button></div><div id="rd" class="read"></div>'+
   '<div class="nav"><button class="btn alt" id="rp">‹ 上一章</button><button class="btn alt" id="rn">下一章 ›</button></div>'+
   '<div class="chips"><span class="sm" style="align-self:center">字體</span><button class="chip" id="f1">小</button><button class="chip" id="f2">大</button><button class="chip" id="f3">特大</button></div></div>';
  h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(sf(s,"pic"))+'</p></div><div class="card"><h3>朗讀建議</h3><p class="note">'+esc(sf(s,"tips"))+'</p></div><div class="card"><h3>音樂設計</h3><p class="note">'+esc(sf(s,"design"))+'</p><p class="meta" style="margin-top:10px">'+esc(sf(s,"key"))+' · '+esc(s.meter)+' · '+s.bpm+' BPM<br>主奏：'+esc(sf(s,"lead"))+'　襯底：'+esc(sf(s,"bed"))+'</p></div>';
@@ -577,7 +580,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=p
   vs.onchange=function(){ls("vc_"+vKey(),vs.value)};vr.value=String(vRate());vr.onchange=function(){ls("vrate",vr.value);if(V.on)V.va.playbackRate=vRate()};
   mv.value=Math.round(MV*100);var mpr=function(){mv.style.setProperty("--p",(mv.value/60*100)+"%")};mpr();var rfa=function(d){var f=parseInt(ls("rfs")||"22",10)||22;if(d)f=Math.max(14,Math.min(44,f+d));ls("rfs",f);var r=$("rd");if(r)r.style.setProperty("--fs",f+"px");var v=$("rfv");if(v)v.textContent=f};rfa(0);$("rfm").onclick=function(){rfa(-2)};$("rfp").onclick=function(){rfa(2)};
  var mpc=function(){var e=$("mvp");if(e)e.textContent=Math.round(MV*100)+"%"+(volCap==="none"?" ⚠":"")};mpc();mv.oninput=function(){MV=parseInt(mv.value,10)/100;ls("mv",MV);mpr();setMusicVol(MV);mpc()};mv.onchange=function(){if(!V.on)setTimeout(function(){if(!V.on)setMusicVol(1)},1800)};
-  $("vb").onclick=function(){vToggle(s,bi,ch,ch.indexOf(rdCh),function(c){if(rdCh!==c){rdCh=c;drawChips();draw()}})};vUI()})();
+  $("vb").onclick=function(){vToggle(s,bi,ch,ch.indexOf(rdCh),function(c){if(rdCh!==c){rdCh=c;drawChips();draw()}})};vUI();anUI();$("anb").onclick=function(){AN=!AN;ls("an",AN?"1":"0");anUI()}})();if(AUTOV)autoStart(n);
  if(!TD())loadTorah(draw)
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
   $("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};bindSeg();
