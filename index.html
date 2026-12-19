@@ -129,6 +129,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .tts{margin:6px 0 10px}.tts .btn{width:100%;padding:11px 12px;font-size:15px}.vrow{display:flex;align-items:center;gap:8px;margin-top:8px}.vrow select{flex:1;min-width:0;background:rgba(0,0,0,.08);color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:7px 6px;font-size:14px}.vrow input[type=range]{flex:1}
 .read p.vhl{background:rgba(240,197,101,.32);border-radius:8px;box-shadow:0 0 0 4px rgba(240,197,101,.32)}
 .imtx span.ivh{background:rgba(240,197,101,.38);border-radius:6px;box-shadow:0 0 0 3px rgba(240,197,101,.38)}
+.paper input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#b8862b var(--p),rgba(70,50,15,.28) var(--p))}
+.paper input[type=range]::-moz-range-track{background:rgba(70,50,15,.28)}
+.paper input[type=range]::-webkit-slider-thumb{background:#8a5d12;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.paper input[type=range]{touch-action:pan-y}
 </style></head><body><div id="app"></div>
 <div class="imv" id="imv"><div class="imbar"><button id="imx">✕ 關閉</button><span class="sp"></span><select id="imbl" data-nl="1"></select><button id="imt">背景</button><button id="ims">A−</button><button id="imb">A+</button></div><div class="imbody" id="imbody"><div class="imtx" id="imtx" data-nl="1"></div></div><div class="imfoot"><button id="imvv">🔊</button><button id="imp">♪ 暫停</button><span class="lb">自動捲動</span><button id="ia0">關</button><button id="ia1">慢</button><button id="ia2">中</button><button id="ia3">快</button></div></div>
 <div class="upd" id="upd">有新版本，點此更新</div>
@@ -137,7 +141,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.1810";
+var VER="2026.12.19.1850";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -171,20 +175,23 @@ var BL=ls("BL")||"ui";var BTK={};(function(){for(var i=0;i<BTL.length;i++)BTK[BT
 var L0=L,UL="",UK={};(function(){for(var i=0;i<UITR.K.length;i++)UK[UITR.K[i]]=i})();
 function applyBL(){UL="";L=L0;if(BL==="hant"||BL==="hans"||BL==="en")L=BL;else if(BTK[BL]&&UITR.T[BL]){UL=BL;L="en"}
  try{document.documentElement.lang=UL||(L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant"))}catch(e){}}
+function chw(T,n){return (UL==="ja"||UL==="ko")?n+T[20]:T[20]+" "+n}
 function uiX(o){var T=UITR.T[UL],m=/^(\s*(?:▶|‹|🔊|■|☀|✕|♪)?\s*)([\s\S]*?)(\s*›?\s*)$/.exec(o),k=m[2],i=UK[k],r;
  if(i!==undefined&&T[i])return m[1]+T[i]+m[3];
  if((r=/^(\d+) 卷$/.exec(k)))return r[1]+" "+T[19];
- if((r=/^(\d+(?:–\d+)?) 章$/.exec(k)))return T[20]+" "+r[1];
+ if((r=/^(\d+(?:–\d+)?) 章$/.exec(k)))return chw(T,r[1]);
  if((r=/^可聽 (\d+\/\d+)$/.exec(k)))return T[15]+" "+r[1];
  if((r=/^第 (\d+) 首$/.exec(k)))return "#"+r[1];
+ var bk=bkRe();if(bk&&(r=bk.exec(k))){var nm=UITR.B[UL]?UITR.B[UL][BKI[r[1]]]:"",rest=r[2].replace(/第 (\d+) 章/g,function(x,n){return chw(T,n)}).replace(/(\d+(?:–\d+)?) 章/g,function(x,n){return chw(T,n)}).replace(/ ・ 和合本/g,"");return m[1]+nm+(/[\u3400-\u9fff]/.test(rest)?ens(rest):rest)+m[3]}
  return ens(o)}
+var BKI={},bkR=null;function bkRe(){if(bkR)return bkR;var a=[],i;for(i=0;i<BIBLE.length;i++){BKI[BIBLE[i][0]]=i;a.push(BIBLE[i][0])}a.sort(function(x,y){return y.length-x.length});bkR=new RegExp("^("+a.join("|")+")([\\s\\S]*)$");return bkR}
 applyBL();
 function tk(){return BL==="ui"?L:BL}
 function TD(){var k=tk();if(k==="hant")return window.TORAH;if(k==="hans")return window.TORAHHANS;if(k==="en")return window.TORAHEN;return window.BT&&BT[k]&&BT[k].law}
 function tRtl(){var k=tk();return !!(BTK[k]&&BTK[k][2]===1)}
 function tJoin(){var k=tk();return (k==="hant"||k==="hans"||k==="ja")?"":" "}
 function tLabel(){var k=tk();return k==="hant"||k==="hans"?"和合本":(k==="en"?"WEB":BTK[k][1])}
-function lz(t){return L==="hans"?hs(t):(L==="en"?ens(t):t)}
+function lz(t){return UL?uiX(t):L==="hans"?hs(t):(L==="en"?ens(t):t)}
 function nlOK(n){for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode)if(p.getAttribute&&p.getAttribute("data-nl"))return true;return false}
 function blOpts(sel){var o=[["ui",lz("跟隨介面語言")],["hant",lz("繁體中文和合本")],["hans",lz("简体中文和合本")],["en","English (WEB)"]],i,h="";
  if(L==="en"){o[0][1]="Follow interface language";o[1][1]="Chinese Union Version (Traditional)";o[2][1]="Chinese Union Version (Simplified)"}
@@ -517,7 +524,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
  function drawChips(){var c="";for(var i=0;i<ch.length;i++)c+='<button class="chip'+(ch[i]===rdCh?" on":"")+'" data-c="'+ch[i]+'">'+ch[i]+'</button>';$("chs").innerHTML=c;var bs=$("chs").querySelectorAll("button");for(i=0;i<bs.length;i++)bs[i].onclick=function(){rdCh=parseInt(this.getAttribute("data-c"),10);drawChips();draw()}}
  function draw(){var v=(TD()&&TD()[bi]&&TD()[bi][rdCh-1])||null;var d=$("rd");d.style.setProperty("--fs",fs+"px");
   d.dir=tRtl()?"rtl":"ltr";d.lang=tk()==="hant"?"zh-Hant":(tk()==="hans"?"zh-Hans":tk());d.setAttribute("data-nl","1");
-  if(!v){d.innerHTML='<p class="sm">'+esc(lz("經文載入中…"))+'</p>';return}var t='<div class="hd">'+esc(L==="en"?BOOKEN[bi]+" "+rdCh+" · "+(tLabel()==="和合本"?"CUV":tLabel()):lz(s.book+" 第 "+rdCh+" 章 ・ "+(tLabel()==="和合本"?"和合本":""))+(tLabel()==="和合本"?"":tLabel()))+'</div>';for(var i=0;i<v.length;i++)if(v[i])t+='<p data-v="'+i+'"><sup>'+(i+1)+'</sup>'+esc(v[i])+'</p>';d.innerHTML=t}
+  if(!v){d.innerHTML='<p class="sm">'+esc(lz("經文載入中…"))+'</p>';return}var t='<div class="hd">'+esc(L==="en"?(UL&&UITR.B[UL]?UITR.B[UL][bi]:BOOKEN[bi])+" "+rdCh+" · "+(tLabel()==="和合本"?"CUV":tLabel()):lz(s.book+" 第 "+rdCh+" 章 ・ "+(tLabel()==="和合本"?"和合本":""))+(tLabel()==="和合本"?"":tLabel()))+'</div>';for(var i=0;i<v.length;i++)if(v[i])t+='<p data-v="'+i+'"><sup>'+(i+1)+'</sup>'+esc(v[i])+'</p>';d.innerHTML=t}
  function jump(d){var i=ch.indexOf(rdCh)+d;if(i<0||i>=ch.length)return;rdCh=ch[i];drawChips();draw();$("rd").scrollIntoView({block:"start"})}
  $("rp").onclick=function(){jump(-1)};$("rn").onclick=function(){jump(1)};
  $("f1").onclick=function(){fs=19;ls("fs",fs);draw()};$("f2").onclick=function(){fs=24;ls("fs",fs);draw()};$("f3").onclick=function(){fs=30;ls("fs",fs);draw()};
@@ -525,7 +532,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;var b
  drawChips();draw();
  (function(){var vs=$("vs"),vr=$("vr"),mv=$("mvv"),l=vList(),h="",i;for(i=0;i<l.length;i++)h+='<option value="'+i+'">'+esc(l[i][0])+'</option>';vs.innerHTML=h;vs.value=ls("vc_"+vKey())||"0";
   vs.onchange=function(){ls("vc_"+vKey(),vs.value)};vr.value=String(vRate());vr.onchange=function(){ls("vrate",vr.value);if(V.on)V.va.playbackRate=vRate()};
-  mv.value=Math.round(MV*100);mv.oninput=function(){MV=parseInt(mv.value,10)/100;ls("mv",MV);if(V.on)setMusicVol(MV)};
+  mv.value=Math.round(MV*100);var mpr=function(){mv.style.setProperty("--p",(mv.value/60*100)+"%")};mpr();mv.oninput=function(){MV=parseInt(mv.value,10)/100;ls("mv",MV);mpr();setMusicVol(MV)};mv.onchange=function(){if(!V.on)setTimeout(function(){if(!V.on)setMusicVol(1)},1800)};
   $("vb").onclick=function(){vToggle(s,bi,ch,ch.indexOf(rdCh),function(c){if(rdCh!==c){rdCh=c;drawChips();draw()}})};vUI()})();
  if(!TD())loadTorah(draw)
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
