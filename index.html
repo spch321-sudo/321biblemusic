@@ -145,7 +145,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.1900";
+var VER="2026.12.19.1925";
 var BOOKS=["創世記","出埃及記","利未記","民數記","申命記"];
 var BOOKEN=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"];
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
@@ -174,10 +174,18 @@ function locText(n){if(nlOK(n))return;var cur=n.nodeValue,o;if(n._t!==undefined&
 function locWalk(root){if(root.nodeType===3){locText(root);return}if(root.nodeType!==1)return;var tg=root.tagName;if(tg==="SCRIPT"||tg==="STYLE")return;var w=document.createTreeWalker(root,4,null,false),n,a=[];while((n=w.nextNode()))a.push(n);for(var i=0;i<a.length;i++)locText(a[i])}
 var obs=null;function obsOn(){if(window.MutationObserver){obs=new MutationObserver(function(ms){obs.disconnect();var i,j;for(i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData"){if(m.target._t===undefined||m.target.nodeValue!==m.target._t)locText(m.target)}else for(j=0;j<m.addedNodes.length;j++)locWalk(m.addedNodes[j])}obs.observe(document.body,{childList:true,subtree:true,characterData:true})});obs.observe(document.body,{childList:true,subtree:true,characterData:true})}}
 function locAll(){if(obs)obs.disconnect();locWalk(document.body);if(obs)obs.observe(document.body,{childList:true,subtree:true,characterData:true});document.title=UL?UITR.T[UL][0]:L==="en"?"321 Bible Reading Music":(L==="hans"?hs("321 讀經音樂"):"321 讀經音樂");document.documentElement.lang=L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant")}
-function sf(s,k){if(L==="en"&&s.e&&s.e[k]!==undefined)return s.e[k];if(L==="hans"&&s.h&&s.h[k]!==undefined)return s.h[k];return s[k]}
+function sfU(s,k){var r=/^(\S+) (\d+):(\d+)/.exec(s.vref||"");bkRe();
+ if(k==="title"&&UITR.ST[UL])return UITR.ST[UL][s.n-1];
+ if(r&&BKI[r[1]]!==undefined){var bi=BKI[r[1]];
+  if(k==="vref")return UITR.B[UL][bi]+" "+r[2]+":"+r[3];
+  if(k==="verse"){try{var v=BT[UL].law[bi][+r[2]-1][+r[3]-1];if(v)return v}catch(e){}}}
+ return undefined}
+function sf(s,k){if(UL&&(k==="title"||k==="verse"||k==="vref")){var u=sfU(s,k);if(u)return u}
+ if(L==="en"&&s.e&&s.e[k]!==undefined)return s.e[k];if(L==="hans"&&s.h&&s.h[k]!==undefined)return s.h[k];return s[k]}
 var BL=ls("BL")||"ui";var BTK={};(function(){for(var i=0;i<BTL.length;i++)BTK[BTL[i][0]]=BTL[i]})();if(BL!=="ui"&&BL!=="hant"&&BL!=="hans"&&BL!=="en"&&!BTK[BL])BL="ui";
 var L0=L,UL="",UK={};(function(){for(var i=0;i<UITR.K.length;i++)UK[UITR.K[i]]=i})();
 function applyBL(){UL="";L=L0;if(BL==="hant"||BL==="hans"||BL==="en")L=BL;else if(BTK[BL]&&UITR.T[BL]){UL=BL;L="en"}
+ if(UL)setTimeout(function(){try{if(!(BT[UL]&&BT[UL].law))loadTorah(function(){if(UL)route()})}catch(e){}},0);
  try{document.documentElement.lang=UL||(L==="en"?"en":(L==="hans"?"zh-Hans":"zh-Hant"))}catch(e){}}
 function chw(T,n){return (UL==="ja"||UL==="ko")?n+T[20]:T[20]+" "+n}
 function uiX(o){var T=UITR.T[UL],m=/^(\s*(?:▶|‹|🔊|■|☀|✕|♪)?\s*)([\s\S]*?)(\s*›?\s*)$/.exec(o),k=m[2],i=UK[k],r;
