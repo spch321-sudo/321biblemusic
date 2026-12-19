@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.19.2340";
+var VER="2026.12.19.2350";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -500,8 +500,14 @@ au.setAttribute("playsinline","");au.setAttribute("x-webkit-airplay","allow");
 au.addEventListener("play",function(){try{navigator.mediaSession.playbackState="playing"}catch(e){}ui()});au.addEventListener("pause",function(){try{navigator.mediaSession.playbackState="paused"}catch(e){}ui();if(want&&!au.ended){setTimeout(function(){if(want&&au.paused&&document.hidden){var p=au.play();if(p&&p.catch)p.catch(function(){})}},400)}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&want&&au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}});
 au.addEventListener("timeupdate",function(){var sk=$("sk");if(sk&&!sk._d){sk.max=au.duration||song(cur).d;sk.value=au.currentTime;sk.style.setProperty("--p",(au.currentTime/(au.duration||song(cur).d)*100)+"%")}try{if(navigator.mediaSession&&navigator.mediaSession.setPositionState&&isFinite(au.duration)&&(!au._ps||Date.now()-au._ps>2000)){au._ps=Date.now();navigator.mediaSession.setPositionState({duration:au.duration,position:Math.min(au.currentTime,au.duration),playbackRate:1})}}catch(e){}var t=$("tm");if(t)t.textContent=fmt(au.currentTime)+" / "+fmt(au.duration||song(cur).d);
- if(timerEnd){var left=timerEnd-Date.now();var tl=$("tl");if(tl)tl.textContent=left>0?"還有 "+Math.ceil(left/60000)+" 分鐘停止":"";if(left<=0){want=false;au.pause();setTimer(0)}else if(left<8000)au.volume=Math.max(0,left/8000)}});
-function setTimer(m){timerEnd=m?Date.now()+m*60000:0;au.volume=1;var tl=$("tl");if(tl)tl.textContent=m?"還有 "+m+" 分鐘停止":"";ls("timer",m);ui()}
+ if(timerEnd)tmTick()});
+var tmI=0,tmSel=0;
+function tmUpd(){var tl=$("tl"),l,cs=document.querySelectorAll(".chip[data-m]"),k;if(tl){if(timerEnd){l=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));var mm=Math.floor(l/60),ss=l%60;tl.textContent=lt("⏲ 還有 "+mm+":"+(ss<10?"0":"")+ss+" 後停止","⏲ Stops in "+mm+":"+(ss<10?"0":"")+ss)}else tl.textContent=""}
+ for(k=0;k<cs.length;k++)cs[k].className="chip"+(timerEnd&&parseInt(cs[k].getAttribute("data-m"),10)===tmSel?" on":"")}
+function tmTick(){if(!timerEnd)return;var left=timerEnd-Date.now();
+ if(left<=0){timerEnd=0;tmSel=0;clearInterval(tmI);want=false;try{au.pause()}catch(e){}if(V.on)vStop();setMusicVol(1);ls("timer",0);tmUpd();ui();toast2(lt("時間到，已停止播放","Time is up. Playback stopped"));return}
+ if(left<8000)setMusicVol((V.on?MV:1)*left/8000);tmUpd()}
+function setTimer(m){clearInterval(tmI);timerEnd=m?Date.now()+m*60000:0;tmSel=m||0;ls("timer",m);if(!V.on)setMusicVol(1);if(m)tmI=setInterval(tmTick,1000);tmUpd();toast2(m?lt("已設定："+m+" 分鐘後停止播放","Timer set: stops in "+m+" min"):lt("已取消定時","Timer cancelled"));ui()}
 function ms(){if(!("mediaSession" in navigator)||!cur)return;var s=song(cur);try{navigator.mediaSession.metadata=new MediaMetadata({title:sf(s,"title"),artist:(L==="en"?"321 Bible Reading Music · "+ens(s.book)+" ch. "+s.ch:hs("321 讀經音樂")+"・"+s.book+" "+s.ch+" 章"),album:(L==="en"?"321 Bible Reading Music":"321 讀經音樂"),artwork:[{src:"img/icon512.png",sizes:"512x512",type:"image/png"}]});
  navigator.mediaSession.setActionHandler("play",function(){toggle()});navigator.mediaSession.setActionHandler("pause",function(){toggle()});
  navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)});navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});
@@ -576,7 +582,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=p
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
   $("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};bindSeg();
   var sk=$("sk");function pr(){var m=parseFloat(sk.max)||1;sk.style.setProperty("--p",(sk.value/m*100)+"%")}pr();sk.oninput=function(){sk._d=1;pr()};sk.onchange=function(){if(cur===n)au.currentTime=parseFloat(sk.value);sk._d=0};
-  var cs=document.querySelectorAll(".chip[data-m]");for(var i=0;i<cs.length;i++)cs[i].onclick=function(){setTimer(parseInt(this.getAttribute("data-m"),10))}}
+  var cs=document.querySelectorAll(".chip[data-m]");for(var i=0;i<cs.length;i++)cs[i].onclick=function(){setTimer(parseInt(this.getAttribute("data-m"),10))};tmUpd()}
  ui()}
 var rdBook=-1;
 function about(){curView=0;var h='<div class="top"><a href="#/m">‹ 讀經音樂</a><h1>關於</h1></div><div class="card"><h3>321 讀經音樂</h3><p class="note">從創世記到啟示錄，分成九個部分，一部分一部分製作。目前先完成摩西五經：二十首純音樂，讀到哪一卷哪一章，就放對應的那一首。沒有人聲、沒有鼓組，音樂放在經文底下，小到「關掉才發現剛才有音樂」。</p>'+
