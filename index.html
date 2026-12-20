@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.20.1100";
+var VER="2026.12.20.1130";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -424,11 +424,11 @@ var volCap="",IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platf
 function ensureGraph(){if(aGain||aGainTry)return;aGainTry=1;try{var C=window.AudioContext||window.webkitAudioContext;aCtx=new C();var sr=aCtx.createMediaElementSource(au);aGain=aCtx.createGain();aGain.gain.value=1;sr.connect(aGain);aGain.connect(aCtx.destination)}catch(e){aGain=null}}
 function gResume(){try{if(aCtx&&aCtx.state!=="running")aCtx.resume()}catch(e){}}
 function setMusicVol(v){
- if(IOS){ensureGraph();if(aGain){aGain.gain.value=v;gResume();volCap="gain"}else volCap="none"}
+ if(IOS){if(!aGain&&(v>=1||!V.on)){volCap="gain";var e0=document.getElementById("mvp");if(e0)e0.textContent=Math.round(v*100)+"%";return}ensureGraph();if(aGain){aGain.gain.value=v;gResume();volCap="gain"}else volCap="none"}
  else{volCap="native";try{au.volume=v}catch(e){}
   if(Math.abs(au.volume-v)>0.01){ensureGraph();if(aGain){aGain.gain.value=v;gResume();volCap="gain"}else volCap="none"}}
  var e=document.getElementById("mvp");if(e)e.textContent=Math.round(v*100)+"%"+(volCap==="none"?" ⚠ 此裝置無法調整，請用手機音量鍵":"")}
-if(IOS){["touchend","click"].forEach(function(n){document.addEventListener(n,function(){ensureGraph();gResume()},true)});document.addEventListener("visibilitychange",gResume)}
+if(IOS){document.addEventListener("visibilitychange",gResume)}
 var aGainTry=0;
 var V={on:false,gen:0,q:[],i:0,chs:[],ci:0,bi:0,va:new Audio(),hook:null,err:0};
 function vKey(){var k=tk();return k==="hans"?"zs":(k==="hant"?"zh":k)}
@@ -477,7 +477,7 @@ function vNext(g){if(!V.on||g!==V.gen)return;var it=V.q[V.i];
   V.va.onended=function(){if(g!==V.gen)return;V.i++;vNext(g)}})["catch"](function(e){if(g!==V.gen)return;vStop();var u=$("upd");if(u){u.textContent=lz("朗讀連線失敗，稍後再試")+" ["+String(e&&e.message||e).slice(0,40)+" @"+location.host.slice(0,24)+"]";u.style.display="block";u.onclick=function(){u.style.display="none"};setTimeout(function(){u.style.display="none"},4000)}})}
 function vChap(){var g=V.gen;V.q=vSegs(V.bi,V.chs[V.ci]);V.i=0;if(V.st!=null){var k;for(k=0;k<V.q.length;k++)if(V.q[k].a<=V.st)V.i=k;V.st=null}if(V.hook)V.hook(V.chs[V.ci]);vNext(g)}
 function vToggle(s,bi,chs,ci,hook){if(V.on){vStop();return}
- var go=function(){var vp=vPos();V.st=null;if(vp&&vp.n===s.n&&chs.indexOf(vp.c)>=0){ci=chs.indexOf(vp.c);V.st=vp.a}V.on=true;V.gen++;V.sn=s.n;V.bi=bi;V.chs=chs;V.ci=ci;V.hook=hook;setMusicVol(MV);
+ var go=function(){var vp=vPos();V.st=null;if(vp&&vp.n===s.n&&chs.indexOf(vp.c)>=0){ci=chs.indexOf(vp.c);V.st=vp.a}V.on=true;if(IOS)ensureGraph();V.gen++;V.sn=s.n;V.bi=bi;V.chs=chs;V.ci=ci;V.hook=hook;setMusicVol(MV);
   if(s.a&&(!cur||au.paused)){loadSong(s.n,true);setMusicVol(MV)}
   vUI();vChap()};
  if(!TD())loadTorah(go);else go()}
@@ -664,7 +664,7 @@ function playN(){return V.on&&V.sn?V.sn:((!au.paused&&cur)?cur:0)}
 function saveRS(){var pn=playN(),n=pn||curView;if(!n)return;var same=n===curView,c=(V.on&&V.chs&&V.chs[V.ci])||(same?rdCh:0);try{ls("rs",JSON.stringify({n:n,c:c,y:same&&!V.on?(window.pageYOffset||0):0,pl:(pn||RSF)?1:0,t:Date.now()}))}catch(e){}}
 au.addEventListener("timeupdate",function(){if(Date.now()-rsT>4000){rsT=Date.now();saveRS()}});
 function goPlaying(){var pn=playN();if(!pn)return;if(V.on){var e=document.querySelector("#rd p.vhl");if(e&&e.scrollIntoView)try{e.scrollIntoView({block:"center"})}catch(x){e.scrollIntoView()}return}if(location.hash!=="#/t/"+pn)location.hash="#/t/"+pn}
-document.addEventListener("visibilitychange",function(){if(document.hidden){RSF=!au.paused||V.on;saveRS()}else{RSF=false;setTimeout(goPlaying,200)}});
+document.addEventListener("visibilitychange",function(){if(document.hidden){RSF=!au.paused||V.on;saveRS();if(want&&au.paused&&!au.ended)setTimeout(function(){if(want&&au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}},300)}else{RSF=false;setTimeout(goPlaying,200)}});
 window.addEventListener("pagehide",function(){RSF=!au.paused||V.on;saveRS()});
 window.addEventListener("scroll",function(){if(Date.now()-rsT>1500){rsT=Date.now();saveRS()}},{passive:true});
 function route(){if(V.on)vStop();var h=location.hash||"#/";var m=h.match(/^#\/t\/(\d+)/),q=h.match(/^#\/p\/(\d+)/);if(m)track(parseInt(m[1],10));else if(q)partPage(parseInt(q[1],10));else if(h==="#/about")about();else if(h==="#/m")home();else landing()}
