@@ -11,13 +11,13 @@ var BIBLE=[
 var PARTS=[
 {n:"摩西五經",e:"The Five Books of Moses",a:0,z:4,c:"#f0c565",ot:1,live:1},
 {n:"歷史書",e:"Historical Books",a:5,z:16,c:"#ee9a5c",ot:1,live:1},
-{n:"詩歌智慧書",e:"Poetry & Wisdom",a:17,z:21,c:"#b79bea",ot:1},
-{n:"大先知書",e:"Major Prophets",a:22,z:26,c:"#78cc9a",ot:1},
-{n:"小先知書",e:"Minor Prophets",a:27,z:38,c:"#e8806f",ot:1},
-{n:"福音書與使徒行傳",e:"Gospels & Acts",a:39,z:43,c:"#6fb7e8"},
-{n:"保羅書信",e:"Paul's Letters",a:44,z:56,c:"#e68fb4"},
-{n:"一般書信",e:"General Letters",a:57,z:64,c:"#c6d16a"},
-{n:"啟示錄",e:"Revelation",a:65,z:65,c:"#9aa6ff"}];
+{n:"詩歌智慧書",e:"Poetry & Wisdom",a:17,z:21,c:"#b79bea",ot:1,live:1},
+{n:"大先知書",e:"Major Prophets",a:22,z:26,c:"#78cc9a",ot:1,live:1},
+{n:"小先知書",e:"Minor Prophets",a:27,z:38,c:"#e8806f",ot:1,live:1},
+{n:"福音書與使徒行傳",e:"Gospels & Acts",a:39,z:43,c:"#6fb7e8",live:1},
+{n:"保羅書信",e:"Paul's Letters",a:44,z:56,c:"#e68fb4",live:1},
+{n:"一般書信",e:"General Letters",a:57,z:64,c:"#c6d16a",live:1},
+{n:"啟示錄",e:"Revelation",a:65,z:65,c:"#9aa6ff",live:1}];
 var BTL=[
 ["am","አማርኛ",0,"1962 海爾·塞拉西版阿姆哈拉語聖經（版權屬衣索比亞聖經公會，僅供免費、非商業的團契使用）","Amharic Bible, Haile Selassie 1962 (Ethiopian Bible Society; free, non-commercial fellowship use only)"],
 ["ar","العربية",1,"范戴克譯本（公有領域）","Smith-Van Dyck (public domain)"],
