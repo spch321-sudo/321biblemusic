@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.20.0830";
+var VER="2026.12.20.0900";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -658,14 +658,14 @@ function landing(){curView=0;
 function route(){if(V.on)vStop();var h=location.hash||"#/";var m=h.match(/^#\/t\/(\d+)/),q=h.match(/^#\/p\/(\d+)/);if(m)track(parseInt(m[1],10));else if(q)partPage(parseInt(q[1],10));else if(h==="#/about")about();else if(h==="#/m")home();else landing()}
 window.onhashchange=route;obsOn();route();locAll();
 var updBusy=false;
-function applyUpd(j){var done=function(){location.reload()};try{sessionStorage.setItem("updTry",j)}catch(e){}
- var go=function(){if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches["delete"](k)}))}).then(done,done)}else done()};
+function applyUpd(j){var u0=$("upd");if(u0){u0.textContent="更新中…";u0.onclick=null}var done=function(){var b=location.href.split("#")[0].split("?")[0];try{location.replace(b+"?u="+j+(location.hash||""))}catch(e){location.reload()}};try{sessionStorage.setItem("updTry",j)}catch(e){}
+ var go=function(){var fr=function(){return Promise.all(["index.html","sw.js","data/songs.js","data/bible.js"].map(function(f){return fetch(f+"?t="+Date.now(),{cache:"reload"})["catch"](function(){})}))};fr().then(function(){if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches["delete"](k)}))}).then(done,done)}else done()},done)};
  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()["catch"](function(){})}))}).then(go,go)}else go()}
 function chkUpd(){if(updBusy||!navigator.onLine)return;updBusy=true;
  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){updBusy=false;if(!j||!j.v||j.v===VER)return;
   var tried=null;try{tried=sessionStorage.getItem("updTry")}catch(e){}
   var playing=cur&&!au.paused;
-  if(playing||tried===j.v){var u=$("upd");u.style.display="block";u.onclick=function(){applyUpd(j.v)};if(L!=="hant")locWalk(u)}
+  if(playing||tried===j.v){var u=$("upd");u.style.display="block";u.textContent=tried===j.v?"仍是舊版，請完全關閉 App 後重開（或再點一次）":"有新版本，點此更新";u.onclick=function(){applyUpd(j.v)};if(L!=="hant")locWalk(u)}
   else applyUpd(j.v)}).catch(function(){updBusy=false})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chkUpd()});
 window.addEventListener("online",chkUpd);window.addEventListener("focus",chkUpd);
