@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.20.0930";
+var VER="2026.12.20.1000";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -580,7 +580,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=p
  $("rp").onclick=function(){jump(-1)};$("rn").onclick=function(){jump(1)};
  $("f1").onclick=function(){fs=19;ls("fs",fs);draw()};$("f2").onclick=function(){fs=24;ls("fs",fs);draw()};$("f3").onclick=function(){fs=30;ls("fs",fs);draw()};
  $("im").onclick=function(){immersive(s,bi)};
- drawChips();draw();
+ if(RS&&RS.n===n){var rr=RS;RS=null;if(rr.c&&ch.indexOf(rr.c)>=0)rdCh=rr.c;drawChips();draw();setTimeout(function(){window.scrollTo(0,rr.y||0)},250);setTimeout(function(){window.scrollTo(0,rr.y||0)},900);if(s.a&&cur!==n){cur=n;au.src=s.f;ms();ui()}}else{drawChips();draw()}
  (function(){var vs=$("vs"),vr=$("vr"),mv=$("mvv"),l=vList(),h="",i;for(i=0;i<l.length;i++)h+='<option value="'+i+'">'+esc(l[i][0])+'</option>';vs.innerHTML=h;vs.value=String(vIdx(l));
   vs.onchange=function(){ls("vc_"+vKey(),vs.value)};vr.value=String(vRate());vr.onchange=function(){ls("vrate",vr.value);if(V.on)V.va.playbackRate=vRate()};
   mv.value=Math.round(MV*100);var mpr=function(){mv.style.setProperty("--p",(mv.value/60*100)+"%")};mpr();var rfa=function(d){var f=parseInt(ls("rfs")||"22",10)||22;if(d)f=Math.max(14,Math.min(44,f+d));ls("rfs",f);var r=$("rd");if(r)r.style.setProperty("--fs",f+"px");var v=$("rfv");if(v)v.textContent=f};rfa(0);$("rfm").onclick=function(){rfa(-2)};$("rfp").onclick=function(){rfa(2)};
@@ -656,6 +656,13 @@ function landing(){curView=0;
  var b=$("app").querySelectorAll("[data-copy]"),k;for(k=0;k<b.length;k++)b[k].onclick=function(){copyTxt(OFFERING[+this.getAttribute("data-copy")].a)};
  clearInterval(mtTimer);mtTimer=setInterval(function(){var n=$("mtNext"),r=$("mtRows");if(!n||!r){clearInterval(mtTimer);return}n.innerHTML=mtNextCard();r.innerHTML=mtRows()},30000);
  ui()}
+var RS=null,RSF=false,rsT=0;try{RS=JSON.parse(ls("rs")||"null")}catch(e){RS=null}
+if(RS&&!(RS.pl&&RS.n&&Date.now()-RS.t<43200000))RS=null;
+if(RS&&(!location.hash||location.hash==="#/"))location.hash="#/t/"+RS.n;else if(RS&&location.hash!=="#/t/"+RS.n)RS=null;
+function saveRS(){if(!curView)return;try{ls("rs",JSON.stringify({n:curView,c:rdCh,y:window.pageYOffset||0,pl:(!au.paused||V.on||RSF)?1:0,t:Date.now()}))}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(document.hidden){RSF=!au.paused||V.on;saveRS()}else RSF=false});
+window.addEventListener("pagehide",function(){RSF=!au.paused||V.on;saveRS()});
+window.addEventListener("scroll",function(){if(Date.now()-rsT>1500){rsT=Date.now();saveRS()}},{passive:true});
 function route(){if(V.on)vStop();var h=location.hash||"#/";var m=h.match(/^#\/t\/(\d+)/),q=h.match(/^#\/p\/(\d+)/);if(m)track(parseInt(m[1],10));else if(q)partPage(parseInt(q[1],10));else if(h==="#/about")about();else if(h==="#/m")home();else landing()}
 window.onhashchange=route;obsOn();route();locAll();
 var updBusy=false;
