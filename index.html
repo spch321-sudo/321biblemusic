@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.20.0900";
+var VER="2026.12.20.0930";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<17;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){return b<5?BC[b]:HBC[(b-5)%12]}function pkOf(s){return s&&s.p===1?"hist":"law"}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -494,7 +494,8 @@ var MODES={one:"單曲循環",seq:"順序連播",shuf:"隨機連播"};
 function loadSong(n,play){var s=song(n);if(!s||!s.a)return;if(cur!==n){cur=n;au.src=s.f;}
  if(play){want=true;var p=au.play();if(p&&p.catch)p.catch(function(){})}
  ms();ui()}
-function toggle(){if(!cur)return;if(au.paused){want=true;var p=au.play();if(p&&p.catch)p.catch(function(){})}else{want=false;au.pause()}}
+function stopAll(){want=false;AUTOV=false;AUTOM=0;try{au.pause()}catch(e){}if(V.on)vStop();else{try{V.va.pause()}catch(e){}}setMusicVol(1);try{navigator.mediaSession.playbackState="paused"}catch(e){}ui()}
+function toggle(){if(!cur)return;if(V.on||!au.paused){stopAll();return}if(au.paused){want=true;var p=au.play();if(p&&p.catch)p.catch(function(){})}else{want=false;au.pause()}}
 function step(d){var a=avail();if(!a.length)return;var i=a.indexOf(cur);if(mode==="shuf"&&a.length>1){var j;do{j=Math.floor(Math.random()*a.length)}while(a[j]===cur);loadSong(a[j],true);return}
  i=(i+d+a.length)%a.length;loadSong(a[i],true)}
 au.addEventListener("ended",function(){if(mode==="one"){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}else step(1)});
@@ -516,7 +517,7 @@ function tmTick(){if(!timerEnd)return;var left=timerEnd-Date.now();
  if(left<8000)setMusicVol((V.on?MV:1)*left/8000);tmUpd()}
 function setTimer(m){clearInterval(tmI);timerEnd=m?Date.now()+m*60000:0;tmSel=m||0;ls("timer",m);if(!V.on)setMusicVol(1);if(m)tmI=setInterval(tmTick,1000);tmUpd();toast2(m?lt("已設定："+m+" 分鐘後停止播放","Timer set: stops in "+m+" min"):lt("已取消定時","Timer cancelled"));ui()}
 function ms(){if(!("mediaSession" in navigator)||!cur)return;var s=song(cur);try{navigator.mediaSession.metadata=new MediaMetadata({title:sf(s,"title"),artist:(L==="en"?"321 Bible Reading Music · "+ens(s.book)+" ch. "+s.ch:hs("321 讀經音樂")+"・"+s.book+" "+s.ch+" 章"),album:(L==="en"?"321 Bible Reading Music":"321 讀經音樂"),artwork:[{src:"img/icon512.png",sizes:"512x512",type:"image/png"}]});
- navigator.mediaSession.setActionHandler("play",function(){toggle()});navigator.mediaSession.setActionHandler("pause",function(){toggle()});
+ navigator.mediaSession.setActionHandler("play",function(){toggle()});navigator.mediaSession.setActionHandler("pause",function(){stopAll()});navigator.mediaSession.setActionHandler("stop",function(){stopAll()});
  navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)});navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});
  navigator.mediaSession.setActionHandler("seekbackward",function(){au.currentTime=Math.max(0,au.currentTime-15)});navigator.mediaSession.setActionHandler("seekforward",function(){au.currentTime=Math.min(au.duration||1e9,au.currentTime+15)})}catch(e){}}
 var IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',prev:'<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg>'};
