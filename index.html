@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.21.2110";
+var VER="2026.12.22.0750";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<66;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){if(b<5)return BC[b];if(b<17)return HBC[(b-5)%12];for(var i=2;i<PARTS.length;i++)if(b>=PARTS[i].a&&b<=PARTS[i].z)return PARTS[i].c;return "#ccc"}var PKP=["law","hist","poet","proph","proph","nt","nt","nt","nt"];function pkOf(s){return PKP[(s&&s.p)||0]}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -237,7 +237,7 @@ function blOptH(){var h='<option value="ui"'+(BL==="ui"?" selected":"")+'>🌐 '
 function lgH(){return '<div class="lang" id="lg"><button data-l="hant" class="'+(L==="hant"?"on":"")+'">繁</button><button data-l="hans" class="'+(L==="hans"?"on":"")+'">简</button><button data-l="en" class="'+(L==="en"&&!UL?"on":"")+'">EN</button><select class="lgsel" data-nl="1" aria-label="Bible language">'+blOptH()+'</select></div>'}
 
 var TTS_FIX_MORE = [
-  [/(與主|與神|與祂|與他|與你|與我|一起|彼此|同心)同行/g, '$1同形'], [/(与主|与神|与祂|与他|与你|与我|一起|彼此|同心)同行/g, '$1同形'],
+  [/多行(?=神蹟|神迹|奇事|奇蹟|奇迹|不義|不义|善事)/g, '多形'], [/(與主|與神|與祂|與他|與你|與我|一起|彼此|同心)同行/g, '$1同形'], [/(与主|与神|与祂|与他|与你|与我|一起|彼此|同心)同行/g, '$1同形'],
   [/重生/g, '蟲生'], [/重擔/g, '眾擔'], [/重担/g, '众担'],
   [/差遣/g, '拆遣'], [/差派/g, '拆派'], [/差役/g, '拆役'], [/([主神祂他])差([人我你])/g, '$1拆$2'],
   [/背起/g, '揹起'], [/背負/g, '揹負'], [/背负/g, '揹负'], [/背著/g, '揹著'], [/背着/g, '揹着'],
@@ -440,7 +440,7 @@ function vVoice(){var l=vList();return l[vIdx(l)][1]}
 function vRate(){var r=parseFloat(ls("vrate")||"1");return (r===0.85||r===1.2)?r:1}
 function vMax(){var k=vKey();return (k==="zh"||k==="zs"||k==="ja")?130:300}
 
-var TTS_PRE=[[/同行/g,"同形"],
+var TTS_PRE=[[/多行(?=神蹟|神迹|奇事|奇蹟|奇迹|不義|不义|善事)/g,"多形"],[/同行/g,"同形"],
  [/倒嚼/g,"倒叫"],
  [/切切/g,"怯怯"],
  [/(本|名|身|福|[緣缘])分/g,"$1份"],
