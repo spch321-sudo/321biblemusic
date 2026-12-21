@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
 <script>
-var VER="2026.12.21.2005";
+var VER="2026.12.21.2110";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<66;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){if(b<5)return BC[b];if(b<17)return HBC[(b-5)%12];for(var i=2;i<PARTS.length;i++)if(b>=PARTS[i].a&&b<=PARTS[i].z)return PARTS[i].c;return "#ccc"}var PKP=["law","hist","poet","proph","proph","nt","nt","nt","nt"];function pkOf(s){return PKP[(s&&s.p)||0]}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -422,7 +422,7 @@ var TTS_API="https://azure-tts.spch321.workers.dev",VOICES={"zh":[["雲哲","zh-
 var MV=parseFloat(ls("mv")||"0.26");if(!(MV>=0&&MV<=0.6))MV=0.26;if(ls("mvd")!=="26"){MV=0.26;ls("mv",MV);ls("mvd","26")}
 var aCtx=null,aGain=null;
 var volCap="",IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-function ensureGraph(){if(aGain||aGainTry)return;aGainTry=1;try{var C=window.AudioContext||window.webkitAudioContext;aCtx=new C();var sr=aCtx.createMediaElementSource(au);aGain=aCtx.createGain();aGain.gain.value=1;sr.connect(aGain);aGain.connect(aCtx.destination)}catch(e){aGain=null}}
+function ensureGraph(){if(aGain||aGainTry)return;aGainTry=1;try{var C=window.AudioContext||window.webkitAudioContext;aCtx=new C();aCtx.onstatechange=function(){if((want||V.on)&&aCtx.state!=="running")gResume()};var sr=aCtx.createMediaElementSource(au);aGain=aCtx.createGain();aGain.gain.value=1;sr.connect(aGain);aGain.connect(aCtx.destination)}catch(e){aGain=null}}
 function gResume(){try{if(aCtx&&aCtx.state!=="running")aCtx.resume()}catch(e){}}
 function setMusicVol(v){
  if(IOS){if(!aGain&&(v>=1||!V.on)){volCap="gain";var e0=document.getElementById("mvp");if(e0)e0.textContent=Math.round(v*100)+"%";return}ensureGraph();if(aGain){aGain.gain.value=v;gResume();volCap="gain"}else volCap="none"}
@@ -544,9 +544,9 @@ function vStop(){if(V.on&&V.q&&V.q[V.i]&&V.chs&&V.chs[V.ci])try{ls("vpos",JSON.s
 function vNext(g){if(!V.on||g!==V.gen)return;var it=V.q[V.i];
  if(!it){V.ci++;if(V.ci>=V.chs.length){vEnd();return}V.bi=V.bi;vChap();return}
  vFetch(it).then(function(u){if(!V.on||g!==V.gen)return;V.err=0;V.va.src=u;V.va.playbackRate=vRate();V.va.defaultPlaybackRate=vRate();try{V.va.preservesPitch=true}catch(e){}
-  it.cv=-1;V.va.ontimeupdate=vTrack(it,g);vHL(V.chs[V.ci],it.a);var p=V.va.play();if(p&&p.catch)p.catch(function(){vStop()});
-  var n2=V.q[V.i+1],n3=V.q[V.i+2];if(n2)vFetch(n2)["catch"](function(){});if(n3)vFetch(n3)["catch"](function(){});
-  V.va.onended=function(){if(g!==V.gen)return;V.i++;vNext(g)}})["catch"](function(e){if(g!==V.gen)return;vStop();var u=$("upd");if(u){u.textContent=lz("朗讀連線失敗，稍後再試")+" ["+String(e&&e.message||e).slice(0,40)+" @"+location.host.slice(0,24)+"]";u.style.display="block";u.onclick=function(){u.style.display="none"};setTimeout(function(){u.style.display="none"},4000)}})}
+  it.cv=-1;V.va.ontimeupdate=vTrack(it,g);vHL(V.chs[V.ci],it.a);var p=V.va.play();if(p&&p.catch)p.catch(function(){if(document.hidden&&V.on&&g===V.gen)setTimeout(function(){if(V.on&&g===V.gen&&V.va.paused){var q=V.va.play();if(q&&q.catch)q.catch(function(){vStop()})}},800);else vStop()});
+  var pf;for(pf=1;pf<=4;pf++)if(V.q[V.i+pf])vFetch(V.q[V.i+pf])["catch"](function(){});try{navigator.mediaSession.playbackState="playing"}catch(e){}
+  V.va.onended=function(){if(g!==V.gen)return;V.i++;vNext(g)}})["catch"](function(e){if(g!==V.gen)return;if(document.hidden&&V.on&&(V.err=(V.err||0)+1)<=6){it.p=null;setTimeout(function(){vNext(g)},1500);return}vStop();var u=$("upd");if(u){u.textContent=lz("朗讀連線失敗，稍後再試")+" ["+String(e&&e.message||e).slice(0,40)+" @"+location.host.slice(0,24)+"]";u.style.display="block";u.onclick=function(){u.style.display="none"};setTimeout(function(){u.style.display="none"},4000)}})}
 function vChap(){var g=V.gen;V.q=vSegs(V.bi,V.chs[V.ci]);V.i=0;if(V.st!=null){var k;for(k=0;k<V.q.length;k++)if(V.q[k].a<=V.st)V.i=k;V.st=null}if(V.hook)V.hook(V.chs[V.ci]);vNext(g)}
 function vToggle(s,bi,chs,ci,hook){if(V.on){vStop();return}
  var go=function(){var vp=vPos();V.st=null;if(vp&&vp.n===s.n&&chs.indexOf(vp.c)>=0){ci=chs.indexOf(vp.c);V.st=vp.a}V.on=true;if(IOS)ensureGraph();V.gen++;V.sn=s.n;V.bi=bi;V.chs=chs;V.ci=ci;V.hook=hook;setMusicVol(MV);
@@ -591,7 +591,7 @@ function tmTick(){if(!timerEnd)return;var left=timerEnd-Date.now();
 function setTimer(m){clearInterval(tmI);timerEnd=m?Date.now()+m*60000:0;tmSel=m||0;ls("timer",m);if(!V.on)setMusicVol(1);if(m)tmI=setInterval(tmTick,1000);tmUpd();toast2(m?lt("已設定："+m+" 分鐘後停止播放","Timer set: stops in "+m+" min"):lt("已取消定時","Timer cancelled"));ui()}
 function ms(){if(!("mediaSession" in navigator)||!cur)return;var s=song(cur);try{navigator.mediaSession.metadata=new MediaMetadata({title:sf(s,"title"),artist:(L==="en"?"321 Bible Reading Music · "+ens(s.book)+" ch. "+s.ch:hs("321 讀經音樂")+"・"+s.book+" "+s.ch+" 章"),album:(L==="en"?"321 Bible Reading Music":"321 讀經音樂"),artwork:[{src:"img/icon512.png",sizes:"512x512",type:"image/png"}]});
  navigator.mediaSession.setActionHandler("play",function(){toggle()});navigator.mediaSession.setActionHandler("pause",function(){stopAll()});navigator.mediaSession.setActionHandler("stop",function(){stopAll()});
- navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)});navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});
+ navigator.mediaSession.setActionHandler("previoustrack",function(){if(V.on){V.i=Math.max(0,V.i-1);vNext(V.gen)}else step(-1)});navigator.mediaSession.setActionHandler("nexttrack",function(){if(V.on){V.i++;vNext(V.gen)}else step(1)});
  navigator.mediaSession.setActionHandler("seekbackward",function(){au.currentTime=Math.max(0,au.currentTime-15)});navigator.mediaSession.setActionHandler("seekforward",function(){au.currentTime=Math.min(au.duration||1e9,au.currentTime+15)})}catch(e){}}
 var IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',prev:'<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg>'};
 function ui(){var mb=$("mb"),mi=$("mini");if(cur){mi.className="mini show";$("mt").textContent=(au.paused?"":"♪ ")+sf(song(cur),"title");$("mt").href="#/t/"+cur;mb.textContent=au.paused?"▶":"❚❚"}
@@ -752,6 +752,7 @@ function chkUpd(){if(updBusy||!navigator.onLine)return;updBusy=true;
   if(playing||tried===j.v){var u=$("upd");u.style.display="block";u.textContent=tried===j.v?"仍是舊版，請完全關閉 App 後重開（或再點一次）":"有新版本，點此更新";u.onclick=function(){applyUpd(j.v)};if(L!=="hant")locWalk(u)}
   else applyUpd(j.v)}).catch(function(){updBusy=false})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chkUpd()});
+setInterval(function(){if(!document.hidden)return;gResume();if(want&&au.paused&&!au.ended){var p=au.play();if(p&&p.catch)p.catch(function(){})}if(V.on&&V.va.paused&&!V.va.ended&&V.va.src){var q=V.va.play();if(q&&q.catch)q.catch(function(){})}},1500);
 window.addEventListener("online",chkUpd);window.addEventListener("focus",chkUpd);
 setInterval(chkUpd,600000);setTimeout(chkUpd,1500);
 
