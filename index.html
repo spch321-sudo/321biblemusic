@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<script>/* xc321-native：裝置語音，中文優先曉辰 */(function(){try{var ss=window.speechSynthesis;if(!ss||ss.__xc)return;var sp=ss.speak.bind(ss);ss.__xc=1;ss.speak=function(u){try{if(u&&!u.voice&&/^zh/i.test(u.lang||'')){var vs=ss.getVoices()||[];for(var i=0;i<vs.length;i++){if(/曉辰|晓辰|Xiaochen/i.test(vs[i].name||'')){u.voice=vs[i];u.lang=vs[i].lang||u.lang;break;}}}}catch(e){}return sp(u);};}catch(e){}})();</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2a3a"><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon192.png"><title>321 讀經音樂</title>
@@ -160,9 +162,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/bible.js"></script>
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
-<script src="pron321.js?v=2026.12.23.1330"></script>
+<script src="pron321.js?v=2026.12.23.1330-xc1224"></script>
 <script>
-var VER="2026.12.23.1330";
+var VER="2026.12.23.1330-xc1224";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<66;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){if(b<5)return BC[b];if(b<17)return HBC[(b-5)%12];for(var i=2;i<PARTS.length;i++)if(b>=PARTS[i].a&&b<=PARTS[i].z)return PARTS[i].c;return "#ccc"}var PKP=["law","hist","poet","proph","proph","nt","nt","nt","nt"];function pkOf(s){return PKP[(s&&s.p)||0]}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
