@@ -162,9 +162,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <script src="data/bible.js"></script>
 <script src="data/songs.js"></script>
 <script src="data/uitr.js"></script>
-<script src="pron321.js?v=2026.12.23.1330-xc1224"></script>
+<script src="geo321.js?v=2026.12.26.2210-geo1226"></script>
+<script src="pron321.js?v=2026.12.26.2210-geo1226"></script>
 <script>
-var VER="2026.12.23.1330-xc1224";
+var VER="2026.12.26.2210-geo1226";
 var BOOKS=[],BOOKEN=[];(function(){for(var i=0;i<66;i++){BOOKS.push(BIBLE[i][0]);BOOKEN.push(BIBLE[i][1])}})();var CPK="law",HBC=["#ee9a5c","#e8a96a","#f0b878","#e59870","#ea8f62","#dca06a","#e8b070","#e2956c","#eba26a","#d9a066","#e5aa78","#ecb27c"];function bcol(b){if(b<5)return BC[b];if(b<17)return HBC[(b-5)%12];for(var i=2;i<PARTS.length;i++)if(b>=PARTS[i].a&&b<=PARTS[i].z)return PARTS[i].c;return "#ccc"}var PKP=["law","hist","poet","proph","proph","nt","nt","nt","nt"];function pkOf(s){return PKP[(s&&s.p)||0]}
 var BOOKDESC=["清晨：從第一道光到約瑟的眼淚","曠野的風：嘆息、出發、被托著飛、聖所","聖所裡的安靜：最慢、最靜，最後吹響禧年","走路：隊伍、繞行、仰望、河邊","黃昏的講道：回憶、叮嚀、筵席、告別"];
 function $(i){return document.getElementById(i)}
@@ -383,6 +384,11 @@ function btlH(){var h="",i,b;for(i=0;i<BTL.length;i++){b=BTL[i];h+='<p class="sm
 function chLab(s){return (s.sub?sf(s,"sub"):(/[:節]/.test(s.ch)?s.ch:s.ch+" 章"))+(s.side?" · "+sf(s,"side"):"")}
 function chNums(s){if(/節/.test(s.ch))return [1];var r=[],ps=String(s.ch).split("、"),k,p,a,z;for(k=0;k<ps.length;k++){p=ps[k].split("–");a=parseInt(p[0],10);z=parseInt(p[1]||p[0],10);for(;a<=z;a++)r.push(a)}return r}
 (function(){var i,j,s,cov={},c;for(i=0;i<SONGS.length;i++){s=SONGS[i];if(s.bor||!s.a)continue;c=cov[s.book]=cov[s.book]||{};var ns=chNums(s);for(j=0;j<ns.length;j++)c[ns[j]]=1}for(i=0;i<SONGS.length;i++){s=SONGS[i];if(!s.bor)continue;c=cov[s.book]||{};var ok=1,ns2=chNums(s);for(j=0;j<ns2.length;j++)if(!c[ns2[j]]){ok=0;break}if(ok)s.hid=1}})();
+/* 地名連結（geo321.js）：點經文裡的地名，打開「321世界地理」 */
+var GEO=ls("geo")!=="0";
+function gl(){var k=tk();return k==="hant"?"zh":k==="hans"?"zs":k}
+function gw(t,b,c,v){var h=esc(t);if(!GEO||!window.GEO321||!GEO321.has(gl()))return h;try{return GEO321.wrap(h,b,c,v,gl())}catch(e){return h}}
+function gLoad(cb){if(GEO&&window.GEO321&&GEO321.has(gl())&&!GEO321.ready(gl()))GEO321.load(gl(),function(){if(GEO321.ready(gl()))cb()})}
 function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=pkOf(s);var bi=BOOKS.indexOf(s.book);
  var h='<div class="top"><a href="#/p/'+(s.p||0)+'">‹ 曲目</a><h1>'+(s.sub?esc(chLab(s)):esc(s.book)+' '+esc(chLab(s)))+'</h1></div><div class="lgrow">'+lgH()+'</div>';
  h+='<div class="tcard" style="--bc:'+bcol(bi)+'"><span class="no2">第 '+(s.no||s.n)+' 首</span><p class="big">'+esc(sf(s,"title"))+'</p><p class="meta">'+esc(L==="en"?s.title:s.en)+'</p><div class="verse">'+(L==="en"?'“'+esc(sf(s,"verse"))+'”':'「'+esc(s.verse)+'」')+'</div><div class="vref">— '+esc(sf(s,"vref"))+'</div></div>';
@@ -390,7 +396,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=p
   '<div class="ctl"><button id="pv">'+IC.prev+'</button><button class="play" id="pb">'+IC.play+'</button><button id="nx">'+IC.next+'</button></div>'+
   '<div class="lbl">播放方式</div>'+segH()+'<div class="lbl">定時停止</div><div class="tm"><button class="chip" data-m="15">15 分</button><button class="chip" data-m="30">30 分</button><button class="chip" data-m="60">60 分</button><button class="chip" data-m="0">取消</button></div></div>'}
  else h+='<div class="card"><h3>這一首還在製作中</h3><p class="note">音檔完成後會放在這裡。可以先用已完成的曲子襯底，或直接讀經。</p></div>';
- h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="tts"><button class="btn" id="vb">🔊 人聲朗讀本章（音樂變小聲）</button><div class="vrow"><span class="sm">聲音</span><select id="vs" data-nl="1"></select><span class="sm">語速</span><select id="vr"><option value="0.85">慢</option><option value="1">標準</option><option value="1.2">快</option></select></div><div class="vrow"><span class="sm">音樂音量</span><span id="mvp" class="sm"></span><input type="range" id="mvv" min="0" max="60" step="2"></div></div><div class="chs" id="chs"></div><div class="vrow"><span class="sm">字體大小</span><button class="btn" id="rfm" style="width:auto;padding:6px 16px;font-size:15px">A−</button><button class="btn" id="rfp" style="width:auto;padding:6px 16px;font-size:18px">A+</button><span id="rfv" class="sm"></span></div><div class="vrow"><span class="sm" id="anl"></span><button class="btn" id="anb" style="width:auto;padding:6px 16px;font-size:15px"></button></div><div id="rd" class="read"></div>'+
+ h+='<div class="paper"><h3>讀經　<span class="sm">音樂繼續播放</span></h3><button class="imbtn" id="im">☀ 沉浸式讀經（沒有章節與節號）</button><div class="tts"><button class="btn" id="vb">🔊 人聲朗讀本章（音樂變小聲）</button><div class="vrow"><span class="sm">聲音</span><select id="vs" data-nl="1"></select><span class="sm">語速</span><select id="vr"><option value="0.85">慢</option><option value="1">標準</option><option value="1.2">快</option></select></div><div class="vrow"><span class="sm">音樂音量</span><span id="mvp" class="sm"></span><input type="range" id="mvv" min="0" max="60" step="2"></div></div><div class="chs" id="chs"></div><div class="vrow"><span class="sm">字體大小</span><button class="btn" id="rfm" style="width:auto;padding:6px 16px;font-size:15px">A−</button><button class="btn" id="rfp" style="width:auto;padding:6px 16px;font-size:18px">A+</button><span id="rfv" class="sm"></span></div><div class="vrow"><span class="sm" id="anl"></span><button class="btn" id="anb" style="width:auto;padding:6px 16px;font-size:15px"></button></div><div class="vrow"><span class="sm" id="gol"></span><button class="btn" id="gob" style="width:auto;padding:6px 16px;font-size:15px"></button></div><div id="rd" class="read"></div>'+
   '<div class="nav"><button class="btn alt" id="rp">‹ 上一章</button><button class="btn alt" id="rn">下一章 ›</button></div>'+
   '<div class="chips"><span class="sm" style="align-self:center">字體</span><button class="chip" id="f1">小</button><button class="chip" id="f2">大</button><button class="chip" id="f3">特大</button></div></div>';
  if(s.gen)h+='<div class="card"><h3>背景音樂</h3><p class="note">'+esc(L==="en"||UL?"Its own music is still being made. For now it borrows “"+song(s.bor).e.title+"” to keep you company.":lz('這一首的專屬配樂還在製作中，先借用《'+song(s.bor).title+'》陪你讀經。'))+'</p></div>';else h+='<div class="card"><h3>畫面</h3><p class="note">'+esc(sf(s,"pic"))+'</p></div><div class="card"><h3>朗讀建議</h3><p class="note">'+esc(sf(s,"tips"))+'</p></div><div class="card"><h3>音樂設計</h3><p class="note">'+esc(sf(s,"design"))+'</p><p class="meta" style="margin-top:10px">'+esc(sf(s,"key"))+' · '+esc(s.meter)+' · '+s.bpm+' BPM<br>主奏：'+esc(sf(s,"lead"))+'　襯底：'+esc(sf(s,"bed"))+'</p></div>';
@@ -399,7 +405,7 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=p
  function drawChips(){var c="";for(var i=0;i<ch.length;i++)c+='<button class="chip'+(ch[i]===rdCh?" on":"")+'" data-c="'+ch[i]+'">'+ch[i]+'</button>';$("chs").innerHTML=c;var bs=$("chs").querySelectorAll("button");for(i=0;i<bs.length;i++)bs[i].onclick=function(){rdCh=parseInt(this.getAttribute("data-c"),10);drawChips();draw()}}
  function draw(){var v=(TD()&&TD()[bi]&&TD()[bi][rdCh-1])||null;var d=$("rd");d.style.setProperty("--fs",fs+"px");
   d.dir=tRtl()?"rtl":"ltr";d.lang=tk()==="hant"?"zh-Hant":(tk()==="hans"?"zh-Hans":tk());d.setAttribute("data-nl","1");
-  if(!v){d.innerHTML='<p class="sm">'+esc(lz("經文載入中…"))+'</p>';return}var t='<div class="hd">'+esc(L==="en"?(UL&&UITR.B[UL]?UITR.B[UL][bi]:BOOKEN[bi])+" "+rdCh+" · "+(tLabel()==="和合本"?"CUV":tLabel()):lz(s.book+" 第 "+rdCh+" 章 ・ "+(tLabel()==="和合本"?"和合本":""))+(tLabel()==="和合本"?"":tLabel()))+'</div>';for(var i=0;i<v.length;i++)if(v[i])t+='<p data-v="'+i+'"><sup>'+(i+1)+'</sup>'+esc(v[i])+'</p>';d.innerHTML=t}
+  if(!v){d.innerHTML='<p class="sm">'+esc(lz("經文載入中…"))+'</p>';return}var t='<div class="hd">'+esc(L==="en"?(UL&&UITR.B[UL]?UITR.B[UL][bi]:BOOKEN[bi])+" "+rdCh+" · "+(tLabel()==="和合本"?"CUV":tLabel()):lz(s.book+" 第 "+rdCh+" 章 ・ "+(tLabel()==="和合本"?"和合本":""))+(tLabel()==="和合本"?"":tLabel()))+'</div>';for(var i=0;i<v.length;i++)if(v[i])t+='<p data-v="'+i+'"><sup>'+(i+1)+'</sup>'+gw(v[i],bi,rdCh,i+1)+'</p>';d.innerHTML=t}
  function jump(d){var i=ch.indexOf(rdCh)+d;if(i<0||i>=ch.length)return;rdCh=ch[i];drawChips();draw();$("rd").scrollIntoView({block:"start"})}
  $("rp").onclick=function(){jump(-1)};$("rn").onclick=function(){jump(1)};
  $("f1").onclick=function(){fs=19;ls("fs",fs);draw()};$("f2").onclick=function(){fs=24;ls("fs",fs);draw()};$("f3").onclick=function(){fs=30;ls("fs",fs);draw()};
@@ -410,7 +416,8 @@ function track(n){var s=song(n);if(!s){location.hash="#/";return}curView=n;CPK=p
   mv.value=Math.round(MV*100);var mpr=function(){mv.style.setProperty("--p",(mv.value/60*100)+"%")};mpr();var rfa=function(d){var f=parseInt(ls("rfs")||"22",10)||22;if(d)f=Math.max(14,Math.min(44,f+d));ls("rfs",f);var r=$("rd");if(r)r.style.setProperty("--fs",f+"px");var v=$("rfv");if(v)v.textContent=f};rfa(0);$("rfm").onclick=function(){rfa(-2)};$("rfp").onclick=function(){rfa(2)};
  var mpc=function(){var e=$("mvp");if(e)e.textContent=Math.round(MV*100)+"%"+(volCap==="none"?" ⚠":"")};mpc();mv.oninput=function(){MV=parseInt(mv.value,10)/100;ls("mv",MV);mpr();setMusicVol(MV);mpc()};mv.onchange=function(){if(!V.on)setTimeout(function(){if(!V.on)setMusicVol(1)},1800)};
   $("vb").onclick=function(){vToggle(s,bi,ch,ch.indexOf(rdCh),function(c){if(rdCh!==c){rdCh=c;drawChips();draw()}})};vUI();anUI();$("anb").onclick=function(){AN=!AN;ls("an",AN?"1":"0");anUI()}})();if(AUTOV)autoStart(n);
- if(!TD())loadTorah(draw)
+ if(!TD())loadTorah(draw);gLoad(draw);
+ (function(){var b=$("gob"),l=$("gol");if(!b)return;function p(){l.textContent=lt("地名連結（點地名看地圖）","Place links (tap to see the map)");b.textContent=GEO?lt("開","On"):lt("關","Off");b.style.display=l.style.display=window.GEO321&&GEO321.has(gl())?"":"none"}p();b.onclick=function(){GEO=!GEO;ls("geo",GEO?"1":"0");p();draw();gLoad(draw)}})();
  if(s.a){$("pb").onclick=function(){if(cur!==n)loadSong(n,true);else toggle()};
   $("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};bindSeg();
   var sk=$("sk");function pr(){var m=parseFloat(sk.max)||1;sk.style.setProperty("--p",(sk.value/m*100)+"%")}pr();sk.oninput=function(){sk._d=1;pr()};sk.onchange=function(){if(cur===n)au.currentTime=parseFloat(sk.value);sk._d=0};
@@ -427,7 +434,7 @@ function immersive(s,bi){var v=$("imv"),tx=$("imtx"),bd=$("imbody");
  function build(){tx.dir=tRtl()?"rtl":"ltr";tx.lang=tk()==="hant"?"zh-Hant":(tk()==="hans"?"zh-Hans":tk());if(!TD()){tx.innerHTML='<p>'+esc(lz("經文載入中…"))+'</p>';return}
   var ch=chNums(s),h='<h2>'+esc(sf(s,"title"))+'</h2>',i,j,k;
   for(i=0;i<ch.length;i++){var vs=TD()[bi][ch[i]-1]||[];if(i>0)h+='<p class="orn">· · ·</p>';
-   for(j=0;j<vs.length;j+=4){var t="";for(k=j;k<j+4&&k<vs.length;k++)if(vs[k])t+='<span class="iv" data-c="'+ch[i]+'" data-v="'+k+'">'+esc(vs[k])+'</span>'+tJoin();h+='<p>'+t+'</p>'}}
+   for(j=0;j<vs.length;j+=4){var t="";for(k=j;k<j+4&&k<vs.length;k++)if(vs[k])t+='<span class="iv" data-c="'+ch[i]+'" data-v="'+k+'">'+gw(vs[k],bi,ch[i],k+1)+'</span>'+tJoin();h+='<p>'+t+'</p>'}}
   tx.innerHTML=h}
  function theme(){v.className="imv on "+(imTheme==="paper"?"":imTheme)+(v._h?" hide":"");$("imt").textContent={paper:"紙頁",sepia:"護眼",night:"夜間"}[imTheme]}
  function fsz(){tx.style.setProperty("--ifs",imFs+"px")}
@@ -436,7 +443,7 @@ function immersive(s,bi){var v=$("imv"),tx=$("imtx"),bd=$("imbody");
   function f(t){if(!imAuto)return;if(imLast){bd._y=(bd._y===undefined?bd.scrollTop:bd._y)+(t-imLast)/1000*sp*(imFs/24);bd.scrollTop=bd._y}imLast=t;imRaf=requestAnimationFrame(f)}
   bd._y=bd.scrollTop;imRaf=requestAnimationFrame(f)}
  $("imvv").onclick=function(){vToggle(s,bi,chNums(s),0,null)};vUI();blBind($("imbl"),function(){build();bd.scrollTop=0;bd._y=0});build();fsz();theme();bd.scrollTop=0;bd._y=0;document.body.style.overflow="hidden";
- if(!TD())loadTorah(build);
+ if(!TD())loadTorah(build);gLoad(function(){var y=bd.scrollTop;build();bd.scrollTop=y});
  function pl(){$("imp").textContent=cur?(au.paused?"▶ 播放":"♪ 暫停"):"（沒有音樂）"}pl();au.addEventListener("play",pl);au.addEventListener("pause",pl);
  $("imp").onclick=function(){if(!cur){if(s.a)loadSong(s.n,true);else{var a=avail();if(a.length)loadSong(a[0],true)}}else toggle();pl()};
  $("imx").onclick=function(){auto(0);v.className="imv";document.body.style.overflow="";au.removeEventListener("play",pl);au.removeEventListener("pause",pl)};
